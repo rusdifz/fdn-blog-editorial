@@ -1,0 +1,17 @@
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: {{ include "fdn-blog-editorial.fullname" . }}-vs
+  labels:
+    app.kubernetes.io/name: {{ include "fdn-blog-editorial.name" . }}
+    helm.sh/chart: {{ include "fdn-blog-editorial.chart" . }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  hosts:
+  - {{ .Values.host }}
+  gateways:
+  - {{ .Values.env }}/{{ .Values.domain }}-{{ .Values.comnet }}-gw
+  http:
+  - route:
+    - destination:
+        host: {{ include "fdn-blog-editorial.fullname" . }}

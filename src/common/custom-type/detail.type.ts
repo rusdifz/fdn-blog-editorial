@@ -1,0 +1,1 @@
+export type SlugOrId = string | number

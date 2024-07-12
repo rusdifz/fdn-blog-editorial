@@ -1,0 +1,40 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { ScheduleModule } from '@nestjs/schedule';
+
+import { 
+  WpPosts, 
+  WpPostMeta, 
+  PostJoinTable 
+} from '../article/entities/posts.entity';
+
+import { WpUsers } from '../../common/entities/author.entity';
+
+import { WpYoastIndexable } from '../../common/entities/yoast.entity';
+
+import { SyncDataRepository } from './sync-data.repository';
+import { SyncDataService } from './sync-data.service';
+import { SyncDataController } from './sync-data.controller';
+
+import { ElasticSearchModule } from '../../lib/elasticsearch/elasticsearch.module';
+import { TaxonomyModule } from '../taxonomy/taxonomy.module';
+
+@Module({
+  imports: [
+    ScheduleModule.forRoot(),
+    TypeOrmModule.forFeature([ 
+      WpPosts,
+      WpPostMeta,
+      WpUsers,
+      WpYoastIndexable,
+    ]),
+    ElasticSearchModule,
+    TaxonomyModule
+  ],
+  providers: [
+    SyncDataRepository,
+    SyncDataService
+  ],
+  controllers: [SyncDataController]
+})
+export class SyncDataModule {}

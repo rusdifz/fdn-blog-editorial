@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "fdn-blog-editorial.fullname" . }}
+  labels:
+    {{- include "fdn-blog-editorial.labels" . | nindent 4 }}
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "fdn-blog-editorial.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "fdn-blog-editorial.selectorLabels" . | nindent 8 }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      serviceAccountName: {{ include "fdn-blog-editorial.serviceAccountName" . }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: {{ .Chart.Name }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 3000
+              protocol: TCP
+          env:
+            - name: ENV
+              value: "{{ .Values.ENV }}"
+            - name: DB_HOST
+              value: "{{ .Values.DB_HOST }}"
+            - name: DB_PORT
+              value: "{{ .Values.DB_PORT }}"
+            - name: DB_NAME
+              value: "{{ .Values.DB_NAME }}"
+            - name: DB_USERNAME
+              value: "{{ .Values.DB_USERNAME }}"
+            - name: DB_PASSWORD
+              value: "{{ .Values.DB_PASSWORD }}"
+            - name: ES_HOST
+              value: "{{ .Values.ES_HOST }}"
+            - name: ES_INDEX_EDITORIAL
+              value: "{{ .Values.ES_INDEX_EDITORIAL }}"
+            - name: REDIS_HOST
+              value: "{{ .Values.REDIS_HOST }}"
+            - name: REDIS_PORT
+              value: "{{ .Values.REDIS_PORT }}"
+            - name: REDIS_PASSWORD
+              value: "{{ .Values.REDIS_PASSWORD }}"
+            - name: REDIS_HOST_SLAVE
+              value: "{{ .Values.REDIS_HOST_SLAVE }}"
+            - name: REDIS_PORT_SLAVE
+              value: "{{ .Values.REDIS_PORT_SLAVE }}"
+            - name: REDIS_PASSWORD_SLAVE
+              value: "{{ .Values.REDIS_PASSWORD_SLAVE }}"
+            - name: BLOG_HOSTNAME
+              value: "{{ .Values.BLOG_HOSTNAME }}"
+            - name: URL_ANTHOS_V1
+              value: "{{ .Values.URL_ANTHOS_V1 }}"
+            - name: AUTH_EMAIL_GOOGLE
+              value: "{{ .Values.AUTH_EMAIL_GOOGLE }}"
+#          livenessProbe:
+#            httpGet:
+#              path: /
+#              port: http
+#          readinessProbe:
+#            httpGet:
+#              path: /
+#              port: http
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

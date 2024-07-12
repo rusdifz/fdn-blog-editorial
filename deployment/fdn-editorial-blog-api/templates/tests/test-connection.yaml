@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "fdn-blog-editorial.fullname" . }}-test-connection"
+  labels:
+    {{- include "fdn-blog-editorial.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+spec:
+  containers:
+    - name: wget
+      image: busybox
+      command: ['wget']
+      args: ['{{ include "fdn-blog-editorial.fullname" . }}:{{ .Values.service.port }}']
+  restartPolicy: Never

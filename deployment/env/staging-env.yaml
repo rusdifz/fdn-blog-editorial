@@ -1,0 +1,23 @@
+ENV: staging
+
+ES_HOST: https://search-fdnsearchstag-hwnrz4esq2pm4cspfso7cejz24.ap-southeast-1.es.amazonaws.com
+ES_INDEX_EDITORIAL: article
+
+DB_HOST: fdb1-canary.femaledaily.com
+DB_PORT: 3306
+DB_USERNAME: webfdwp
+DB_PASSWORD: DDKW31Kr31
+DB_NAME: internal_prod_fdwp
+
+REDIS_HOST: localhost
+REDIS_PORT: 6379
+REDIS_PASSWORD: B3F19zqNyY
+
+REDIS_HOST_SLAVE: localhost
+REDIS_PORT_SLAVE: 6379
+REDIS_PASSWORD_SLAVE: B3F19zqNyY
+
+BLOG_HOSTNAME: https://canaryeditorial.femaledaily.com
+URL_ANTHOS_V1: https://api-canary-new.femaledaily.com/app/v1
+
+AUTH_EMAIL_GOOGLE: api-analytic@fabled-imagery-316912.iam.gserviceaccount.com

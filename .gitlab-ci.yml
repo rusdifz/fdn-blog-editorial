@@ -1,0 +1,154 @@
+stages:
+  - build-docker
+  - deploy-dev
+  - deploy-stag
+  - deploy-prod
+
+build-docker:
+  stage: build-docker
+  image: docker:19.03.0
+  services:
+    - docker:19.03.0-dind
+  before_script:
+    - docker info
+  tags:
+    - fdn
+  only:
+    - development
+    - staging
+    - master
+  script:
+    - docker build --build-arg reqs=dev -t registry.gitlab.com/fdnetworks/api/fdn-blog-editorial:$CI_COMMIT_SHORT_SHA .
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker push registry.gitlab.com/fdnetworks/api/fdn-blog-editorial:$CI_COMMIT_SHORT_SHA
+
+deploy_dev:
+  stage: deploy-dev
+  when: on_success
+  image: alpine:latest
+  tags:
+    - fdn
+  only:
+    - development
+  script:
+    - install_dependencies
+    - deploy_dev
+
+deploy_stag:
+  stage: deploy-stag
+  when: on_success
+  image: alpine:latest
+  tags:
+    - fdn
+  only:
+    - staging
+  script:
+    - install_dependencies
+    - deploy_stag
+
+deploy_prod:
+  stage: deploy-prod
+  when: on_success
+  image: alpine:latest
+  tags:
+    - fdn
+  only:
+    - master
+  script:
+    - install_dependencies
+    - deploy_prod
+
+.deploy_helper: &deploy_helper |
+  [[ "$TRACE" ]] && set -x
+  export kube_url=$FDN_KUBE_ANTHOS_SERVER
+  export kube_password=$FDN_KUBE_ANTHOS_PASSWORD
+  export kube_username=$FDN_KUBE_ANTHOS_USER
+  export image_tag=$CI_COMMIT_SHORT_SHA
+  export chart_url=$FDN_CHART_URL
+  export repo_name=$FDN_REPO_NAME
+  export helm_version=$HELM_VERSION
+  export helm_user=$HELM_USER
+  export helm_pass=$HELM_PASS
+  export gsa_key=$FDN_GSA_KEY
+  export kubeconfig=$FDN_ANTHOS_KUBECONFIG
+
+  function install_dependencies() {
+    echo "========================================================"
+    echo "Installing and setting up dependencies..."
+    echo "========================================================"
+    apk add -U openssl curl tar gzip bash ca-certificates git wget
+    wget -q -O /etc/apk/keys/sgerrand.rsa.pub https://alpine-pkgs.sgerrand.com/sgerrand.rsa.pub
+    wget https://github.com/sgerrand/alpine-pkg-glibc/releases/download/2.35-r1/glibc-2.35-r1.apk
+    apk add glibc-2.35-r1.apk
+    
+    echo "========================================================"
+    echo "Installing and setting up dependencies..."
+    echo "Setting up kubectl..."
+    echo "========================================================"
+    curl -LO https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt)/bin/linux/amd64/kubectl
+    chmod +x ./kubectl
+    mv ./kubectl /usr/local/bin/kubectl
+
+    echo "$gsa_key" > $(pwd)/gsa_key.json
+    echo "$kubeconfig" > $(pwd)/kubeconfig.yaml
+
+    export GOOGLE_APPLICATION_CREDENTIALS=$(pwd)/gsa_key.json
+    export KUBECONFIG=$(pwd)/kubeconfig.yaml
+
+    echo "========================================================"
+    echo "Installing and setting up dependencies..."
+    echo "Setting up Helm..."
+    echo "========================================================"
+    wget https://get.helm.sh/helm-${helm_version}-linux-amd64.tar.gz
+    tar -xvf helm-${helm_version}-linux-amd64.tar.gz
+    mv linux-amd64/helm /usr/local/bin
+    helm repo add ${repo_name} ${chart_url} --username ${helm_user} --password "${helm_pass}"
+    helm repo update
+  }
+  
+  function deploy_dev() {
+    echo "========================================================"
+    echo "Deploying to Dev..."
+    echo "========================================================"
+    echo "Deploying release..."
+    helm upgrade --install -f ./deployment/env/dev-env.yaml fdn-blog-editorial ${repo_name}/fdn-blog-editorial \
+     --namespace dev \
+     --set env_gw=dev \
+     --set gw=femaledaily-net-gw\
+     --set host=api-dev-new.femaledaily.net \
+     --set comnet=net \
+     --set image.tag="${image_tag}" \
+     --wait
+  }
+
+  function deploy_stag() {
+    echo "========================================================"
+    echo "Deploying to Staging..."
+    echo "========================================================"
+    echo "Deploying release..."
+    helm upgrade --install -f ./deployment/env/staging-env.yaml fdn-blog-editorial ${repo_name}/fdn-blog-editorial \
+     --namespace canary \
+     --set env_gw=prod \
+     --set gw=femaledaily-com-gw\
+     --set host=api-canary-new.femaledaily.com \
+     --set comnet=com \
+     --set image.tag="${image_tag}" \
+     --wait
+  }
+
+  function deploy_prod() {
+    echo "========================================================"
+    echo "Deploying to Production..."
+    echo "========================================================"
+    echo "Deploying release..."
+    helm upgrade --install -f ./deployment/env/prod-env.yaml fdn-blog-editorial ${repo_name}/fdn-blog-editorial \
+     --namespace prod \
+     --set env_gw=prod \
+     --set gw=femaledaily-com-gw\
+     --set host=api-new.femaledaily.com \
+     --set comnet=com \
+     --set image.tag="${image_tag}" \
+     --wait
+  }
+before_script:
+  - *deploy_helper
