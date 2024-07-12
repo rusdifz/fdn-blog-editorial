@@ -72,6 +72,8 @@ spec:
               value: "{{ .Values.URL_ANTHOS_V1 }}"
             - name: AUTH_EMAIL_GOOGLE
               value: "{{ .Values.AUTH_EMAIL_GOOGLE }}"
+            - name: SENTRY_DSN
+              value: "{{ .Values.SENTRY_DSN }}"
 #          livenessProbe:
 #            httpGet:
 #              path: /

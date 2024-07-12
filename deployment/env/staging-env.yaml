@@ -21,3 +21,5 @@ BLOG_HOSTNAME: https://canaryeditorial.femaledaily.com
 URL_ANTHOS_V1: https://api-canary-new.femaledaily.com/app/v1
 
 AUTH_EMAIL_GOOGLE: api-analytic@fabled-imagery-316912.iam.gserviceaccount.com
+
+SENTRY_DSN:  https://0f5f4aea928540aa8325b6f1478982f9@newsentry.femaledaily.com/16

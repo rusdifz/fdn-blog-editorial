@@ -27,7 +27,7 @@ async function bootstrap() {
   );
 
   app.useGlobalInterceptors(new ResponseSuccessInterceptor());
-  app.useGlobalFilters(new ResponseErrorInterceptor('', process.env.ENV));
+  app.useGlobalFilters(new ResponseErrorInterceptor(process.env.SENTRY_DSN, process.env.ENV));
 
   app.setGlobalPrefix('blog');
   
