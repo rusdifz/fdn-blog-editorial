@@ -5,7 +5,7 @@
 replicaCount: 1
 
 image:
-  repository: registry.gitlab.com/fdnetworks/fdn-blog-editorial
+  repository: registry.gitlab.com/fdnetworks/api/fdn-blog-editorial
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
   tag: ""
