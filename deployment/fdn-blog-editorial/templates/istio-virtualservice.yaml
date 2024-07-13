@@ -10,8 +10,21 @@ spec:
   hosts:
   - {{ .Values.host }}
   gateways:
-  - {{ .Values.env }}/{{ .Values.domain }}-{{ .Values.comnet }}-gw
+  - {{ .Values.env_gw}}/mommiesdaily-{{ .Values.comnet }}-gw
   http:
-  - route:
+  - match:
+    - uri:
+        prefix: /app/v2/blog/article
+    rewrite:
+      uri: /blog/article
+    route:
+    - destination:
+        host: {{ include "fdn-blog-editorial.fullname" . }}
+  - match:
+    - uri:
+        prefix: /app/v2/blog/sync-data
+    rewrite:
+      uri: /blog/sync-data
+    route:
     - destination:
         host: {{ include "fdn-blog-editorial.fullname" . }}
