@@ -4,7 +4,11 @@ import { ValidationPipe } from '@nestjs/common';
 // import { writeFileSync } from 'fs';
 // import * as sentry from '@sentry/node';
 import { ResponseSuccessInterceptor, ResponseErrorInterceptor } from '@fdn/api-lib-nest';
-
+// import {
+//   HeaderGuard,
+//   ResponseErrorInterceptor,
+//   ResponseSuccessInterceptor,
+// } from '@fdn/api-lib';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
