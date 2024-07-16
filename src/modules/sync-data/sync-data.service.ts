@@ -67,7 +67,6 @@ export class SyncDataService {
     async cronPopularGoogleAnalytic(){
         // get data GA
         const searchArticle = await this.googleanalytic.getPopulars()
-        console.log('search article');
         
         //get data from ES
         let articles: any[] = []
