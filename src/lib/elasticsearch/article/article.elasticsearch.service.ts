@@ -4,12 +4,13 @@ import { ElasticsearchService } from "@nestjs/elasticsearch";
 import { BaseElasticSearchRepository } from '../elasticsearch.repository';
 import { ArticleElasticSearchRepository } from './article.elasticsearch.repository';
 
-import { IEditorialES } from 'src/modules/article/interfaces/article.interface';
+import { IEditorialES, IEditorialPopularES } from '../../../modules/article/interfaces/article.interface';
 
 @Injectable()
 export class ArticleElasticSearchService extends BaseElasticSearchRepository{
     //indexing ES
-    private indexMommiesdaily = process.env.ES_INDEX_MOMMIESDAILY
+    private indexEditorial = process.env.ES_INDEX_EDITORIAL
+    private indexEditorialPopular = process.env.ES_INDEX_EDITORIAL_POPULAR
     constructor(
         elasticsearch: ElasticsearchService,
         private readonly esArticle: ArticleElasticSearchRepository
@@ -19,8 +20,12 @@ export class ArticleElasticSearchService extends BaseElasticSearchRepository{
         )
     }
 
-    async createOrUpdate(data:IEditorialES):Promise<any>{
-        return await this.upsert(this.indexMommiesdaily, data.id.toString(), 'data', data)
+    async createOrUpdate(data:IEditorialES):Promise<any>{        
+        return await this.upsert(this.indexEditorial, data.id.toString(), 'data', data)
+    }
+
+    async createOrUpdatePopular(data: IEditorialPopularES):Promise<any>{        
+        return await this.upsert(this.indexEditorialPopular, '1', 'data', data)
     }
 
     async findOneBySlug(slug: string):Promise<IEditorialES>{
@@ -34,7 +39,7 @@ export class ArticleElasticSearchService extends BaseElasticSearchRepository{
         }
         
         //search data
-        const search = await this.finds<IEditorialES>(this.indexMommiesdaily, body, 'data')    
+        const search = await this.finds<IEditorialES>(this.indexEditorial, body, 'data')    
 
         return search.data.length > 0 ? search.data[0] : null
        

@@ -1,0 +1,32 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cron-check-future-post-editorial
+  annotations:
+    sidecar.istio.io/inject: "false"
+  labels:
+    {{- include "fdn-blog-editorial.labels" . | nindent 4 }}
+spec:
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 100
+  schedule: "*/1 * * * *"
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 0
+      template:
+        metadata:
+          name: cron-check-future-post-editorial
+          annotations:
+            sidecar.istio.io/inject: "false"
+          labels:
+            crongroup: {{ include "fdn-blog-editorial.fullname" . }}
+            {{- include "fdn-blog-editorial.labels" . | nindent 12 }}
+        spec:
+          containers:
+          - name: check-future-post-editorial
+            image: busybox
+            args:
+            - /bin/sh
+            - -c
+            - 'wget http://fdn-blog-editorial-pos/sync-data/future-post'
+          restartPolicy: OnFailure

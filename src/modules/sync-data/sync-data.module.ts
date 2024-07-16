@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { ScheduleModule } from '@nestjs/schedule';
+// import { ScheduleModule } from '@nestjs/schedule';
 
 import { 
   WpPosts, 
@@ -16,18 +16,21 @@ import { SyncDataRepository } from './sync-data.repository';
 import { SyncDataService } from './sync-data.service';
 import { SyncDataController } from './sync-data.controller';
 
+import { GoogleAnalyticModule } from '../../lib/google-analytic/google-analytic.module';
 import { ElasticSearchModule } from '../../lib/elasticsearch/elasticsearch.module';
 import { TaxonomyModule } from '../taxonomy/taxonomy.module';
 
 @Module({
   imports: [
-    ScheduleModule.forRoot(),
+    // ScheduleModule.forRoot(),
     TypeOrmModule.forFeature([ 
       WpPosts,
       WpPostMeta,
       WpUsers,
       WpYoastIndexable,
+      PostJoinTable
     ]),
+    GoogleAnalyticModule,
     ElasticSearchModule,
     TaxonomyModule
   ],
