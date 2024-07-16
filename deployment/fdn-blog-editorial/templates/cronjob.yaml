@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: cron-check-future-post-editorial
+  name: cron-editorial-future-post
   annotations:
     sidecar.istio.io/inject: "false"
   labels:
@@ -15,7 +15,7 @@ spec:
       ttlSecondsAfterFinished: 0
       template:
         metadata:
-          name: cron-check-future-post-editorial
+          name: cron-editorial-future-post
           annotations:
             sidecar.istio.io/inject: "false"
           labels:
@@ -23,10 +23,10 @@ spec:
             {{- include "fdn-blog-editorial.labels" . | nindent 12 }}
         spec:
           containers:
-          - name: check-future-post-editorial
+          - name: cron-editorial-future-post
             image: busybox
             args:
             - /bin/sh
             - -c
-            - 'wget http://fdn-blog-editorial-pos/sync-data/future-post'
+            - 'wget http://fdn-blog-editorial/sync-data/future-post'
           restartPolicy: OnFailure
