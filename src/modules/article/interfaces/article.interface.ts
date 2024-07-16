@@ -43,3 +43,7 @@ export interface IEditorialES {
     updated_at: string
     created_at_num: number
 }
+
+export interface IEditorialPopularES {
+    popular: string
+}

@@ -1,8 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { Cron, CronExpression } from '@nestjs/schedule';
+// import { Cron, CronExpression } from '@nestjs/schedule';
 
 import { TaxonomyService } from '../taxonomy/taxonomy.service';
 import { ArticleElasticSearchService } from '../../lib/elasticsearch/article/article.elasticsearch.service';
+import { ArticleGoogleAnalyticService } from 'src/lib/google-analytic/article/article.ga.service';
 
 import { SyncDataRepository } from './sync-data.repository';
 
@@ -11,79 +12,126 @@ import { PostJoinTable } from '../article/entities/posts.entity';
 import { httpGet } from '../../common/helper/http.helper';
 import { parseHtml } from '../../common/helper/html.helper';
 import { mapDbToES } from './mappings/prepare-es.mapping';
+import { mapEsToArticlePopular } from '../article/mappings/article.mapping';
 
 @Injectable()
 export class SyncDataService {
     constructor(
         private readonly repository: SyncDataRepository,
         private readonly taxonomyService: TaxonomyService,
-        private readonly elastircsearch: ArticleElasticSearchService
+        private readonly elasticsearch: ArticleElasticSearchService,
+        private readonly googleanalytic: ArticleGoogleAnalyticService,
     ){}
 
-    @Cron(CronExpression.EVERY_MINUTE)
+    // @Cron(CronExpression.EVERY_MINUTE)
     async cronPublishPostScheduled(){
 
-        //cek data publish 
-        const checkPublish = await this.repository.checkPostScheduled()
+        try {
+            //cek data publish 
+            const checkPublish = await this.repository.checkPostScheduled()
 
-        if(checkPublish.length > 0){
+            if(checkPublish.length > 0){
 
-            console.log(checkPublish.length + ' future post exist');
-            
-            let data:any[] = []
-            
-            for (const article of checkPublish) {
+                console.log(checkPublish.length + ' future post exist' );
                 
-                const setArticlePublish = await this.mapContent(article)
-                data.push(setArticlePublish)
-                // sync data 
-                // await this.elastircsearch.createOrUpdate(setArticlePublish)
-
-                // await this.repository.changeStatusPublishFuturePost(article.ID)
+                let articlesSchedule:any[] = []
                 
+                for (const article of checkPublish) {
+                    
+                    const setArticlePublish = await this.mapContent(article)
+
+                    articlesSchedule.push(setArticlePublish)
+                    
+                    // sync data 
+                    await this.elasticsearch.createOrUpdate(setArticlePublish)
+                    console.log('article id '+ article.ID + ' publish ');
+                    await this.repository.changeStatusPublishFuturePost(article.ID)
+                    
+                }
+
+                return articlesSchedule
+
+            }else{
+                console.log('future post empty');
             }
 
-            return data
-
-        }else{
-            console.log('future post empty');
+            return []
+        } catch (error) {
+            console.log('error future post ', error);
+            //nanti buat bot tele info error sync 
         }
 
-        return []
+    }
 
+    // @Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)
+    async cronPopularGoogleAnalytic(){
+        // get data GA
+        const searchArticle = await this.googleanalytic.getPopulars()
+        console.log('search article');
+        
+        //get data from ES
+        let articles: any[] = []
+
+        if (searchArticle.length > 0) {
+ 
+            for (const slug of searchArticle) {
+                 
+                // const findArticle = await this.elasticsearch.findOneBySlug(slug)
+                 
+                // if(findArticle){
+                //     const mapData = await mapEsToArticlePopular(findArticle)                    
+                //     articles.push(mapData)
+                // }
+ 
+            }
+ 
+        }
+        
+        if(articles.length > 0){
+            
+            const mapSaveESPopular = {
+                popular: JSON.stringify(articles)
+            }
+
+            await this.elasticsearch.createOrUpdatePopular(mapSaveESPopular)
+
+        }
+ 
+        return articles
     }
 
     //private function 
 
     private async mapContent(article: PostJoinTable){
 
+        //get parent category, categories and tags article
         let [categories, tags, parentCategory] = await Promise.all([
             this.taxonomyService.getCategoriesByPostID(article.ID),
             this.taxonomyService.getTagsByPostID(article.ID),
             this.taxonomyService.getTaxonomy(article.primary_category_id)
         ])
 
-        const parseData = await this.renderContentWordpress(article.post_name, 1)
-
-        let renderedContent = parseData.querySelector('div#quiz-script') ? [parseData.querySelector('div#quiz-script').toString()] : [article.post_content]
+        //render content WP
+        let renderContent = await this.renderContentWordpress(article.post_name, 1)
         
-        if(parseData.querySelector('.pages')){
-            const pages = parseInt(parseData.querySelector('.pages').childNodes[0].rawText)
+        //parse data to string from WP
+        article.rendered_content = renderContent.querySelector('div#quiz-script') ? [renderContent.querySelector('div#quiz-script').toString()] : [article.post_content]
+        
+        if(renderContent.querySelector('.pages')){
+            const pages = parseInt(renderContent.querySelector('.pages').childNodes[0].rawText)
 
             if(pages > 1){
                 for (let index = 2; index <= pages; index++) {
                  
-                    const renderData = await this.renderContentWordpress(article.post_name, index)
+                    renderContent = await this.renderContentWordpress(article.post_name, index)
     
-                    if(renderData.querySelector('div#quiz-script')){
-                        renderedContent.push(renderData.querySelector('div#quiz-script').toString())
+                    if(renderContent.querySelector('div#quiz-script')){
+                        article.rendered_content.push(renderContent.querySelector('div#quiz-script').toString())
                     }
     
                 }
             }
         }
-        
-        article.rendered_content = renderedContent
         
         return await mapDbToES(article, categories.data, tags.data, parentCategory)
 
