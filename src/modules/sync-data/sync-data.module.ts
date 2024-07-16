@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ConfigService } from '@nestjs/config';
 // import { ScheduleModule } from '@nestjs/schedule';
 
 import { 
@@ -19,6 +20,7 @@ import { SyncDataController } from './sync-data.controller';
 import { GoogleAnalyticModule } from '../../lib/google-analytic/google-analytic.module';
 import { ElasticSearchModule } from '../../lib/elasticsearch/elasticsearch.module';
 import { TaxonomyModule } from '../taxonomy/taxonomy.module';
+import { configIndex } from 'src/config';
 
 @Module({
   imports: [
