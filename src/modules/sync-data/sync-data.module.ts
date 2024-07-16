@@ -2,7 +2,6 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigService } from '@nestjs/config';
 // import { ScheduleModule } from '@nestjs/schedule';
-import { TelegrafModule } from 'nestjs-telegraf';
 
 import { 
   WpPosts, 
@@ -26,10 +25,6 @@ import { configIndex } from 'src/config';
 @Module({
   imports: [
     // ScheduleModule.forRoot(),
-    TelegrafModule.forRootAsync({
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => config.get('telegram_config')
-    }),
     TypeOrmModule.forFeature([ 
       WpPosts,
       WpPostMeta,
