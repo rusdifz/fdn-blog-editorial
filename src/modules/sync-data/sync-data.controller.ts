@@ -18,4 +18,9 @@ export class SyncDataController {
     async cronPublishPostScheduled(){
         return await this.service.cronPublishPostScheduled()
     }
+
+    @Get('popular')
+    async cronPopularGA(){
+        return await this.service.cronPopularGoogleAnalytic()
+    }
 }

@@ -1,6 +1,6 @@
 import { WpUsers } from "src/common/entities/author.entity";
 import { WpYoastIndexable } from "src/common/entities/yoast.entity";
-import { PostStatus } from "src/common/helper/enums/posts.enum";
+import { PostStatus } from "src/common/enums/posts.enum";
 import { 
     Entity, 
     Column, 

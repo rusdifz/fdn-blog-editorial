@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { ScheduleModule } from '@nestjs/schedule';
 
 import { 
   WpPosts, 
@@ -18,15 +17,16 @@ import { SyncDataController } from './sync-data.controller';
 
 import { ElasticSearchModule } from '../../lib/elasticsearch/elasticsearch.module';
 import { TaxonomyModule } from '../taxonomy/taxonomy.module';
+import { configIndex } from 'src/config';
 
 @Module({
   imports: [
-    ScheduleModule.forRoot(),
     TypeOrmModule.forFeature([ 
       WpPosts,
       WpPostMeta,
       WpUsers,
       WpYoastIndexable,
+      PostJoinTable
     ]),
     ElasticSearchModule,
     TaxonomyModule

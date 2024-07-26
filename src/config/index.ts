@@ -1,8 +1,8 @@
 import { esConfig } from './elasticsearch/elasticsearch.config'
 import { dbConfig } from './db/db.config';
-import { redisConfig } from './redis/redis.config';
+// import { redisConfig } from './redis/redis.config';
 
 export const configIndex = {
     isGlobal: true,
-    load: [dbConfig, esConfig, redisConfig]
+    load: [dbConfig, esConfig]
 };

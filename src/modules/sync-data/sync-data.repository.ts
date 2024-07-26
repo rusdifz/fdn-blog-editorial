@@ -16,7 +16,8 @@ import { WpUsers } from '../../common/entities/author.entity';
 
 import { WpYoastIndexable } from '../../common/entities/yoast.entity';
 
-import { PostStatus } from 'src/common/helper/enums/posts.enum';
+import { PostStatus } from 'src/common/enums/posts.enum';
+import { dayjs } from 'src/common/helpers/date';
 // import { SlugOrId } from '../../common/custom-type/detail.type';
 
 @Injectable()
@@ -29,6 +30,8 @@ export class SyncDataRepository {
     ){}
 
     async checkPostScheduled(): Promise<PostJoinTable[]>{
+        
+        console.log('date now', dayjs().format('YYYY-MM-DD HH:mm:ss'));
         
         const queryList: FindManyOptions<WpPosts> = {
             select: {
@@ -46,13 +49,14 @@ export class SyncDataRepository {
             where: {
                 post_status: PostStatus.FUTURE_POST,
                 post_parent: 0,
-                post_type: 'post'
+                post_type: 'post',
+                post_date: dayjs().format('YYYY-MM-DD HH:mm:ss')
             },
             take: 10, 
             order: {
                 post_modified: 'DESC'
             }
-        }
+        }        
 
         let findArticles = await this.posts.find(queryList)
 
