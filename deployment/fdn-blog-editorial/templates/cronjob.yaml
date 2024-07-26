@@ -1,3 +1,4 @@
+---
 apiVersion: batch/v1
 kind: CronJob
 metadata:
@@ -30,3 +31,40 @@ spec:
             - -c
             - 'wget http://fdn-blog-editorial/sync-data/future-post'
           restartPolicy: OnFailure
+---
+
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cron-editorial-future-post
+  annotations:
+    sidecar.istio.io/inject: "false"
+  labels:
+    {{- include "fdn-blog-editorial.labels" . | nindent 4 }}
+spec:
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 100
+  schedule: "0 0 * * *"
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 0
+      template:
+        metadata:
+          name: cron-editorial-future-post
+          annotations:
+            sidecar.istio.io/inject: "false"
+          labels:
+            crongroup: {{ include "fdn-blog-editorial.fullname" . }}
+            {{- include "fdn-blog-editorial.labels" . | nindent 12 }}
+        spec:
+          containers:
+          - name: cron-editorial-future-post
+            image: busybox
+            args:
+            - /bin/sh
+            - -c
+            - 'wget http://fdn-blog-editorial/sync-data/future-post'
+          restartPolicy: OnFailure
+---
+

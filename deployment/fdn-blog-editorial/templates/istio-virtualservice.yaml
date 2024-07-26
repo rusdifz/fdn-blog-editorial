@@ -1,22 +1,22 @@
-# apiVersion: networking.istio.io/v1alpha3
-# kind: VirtualService
-# metadata:
-#   name: {{ include "fdn-blog-editorial.fullname" . }}-vs
-#   labels:
-#     app.kubernetes.io/name: {{ include "fdn-blog-editorial.name" . }}
-#     helm.sh/chart: {{ include "fdn-blog-editorial.chart" . }}
-#     app.kubernetes.io/instance: {{ .Release.Name }}
-# spec:
-#   hosts:
-#   - {{ .Values.host }}
-#   gateways:
-#   - {{ .Values.env_gw}}/fdn-blog-editorial-{{ .Values.comnet }}-gw
-#   http:
-#   - match:
-#     - uri:
-#         prefix: /app/v2/blog/article
-#     rewrite:
-#       uri: /blog/article
-#     route:
-#     - destination:
-#         host: {{ include "fdn-blog-editorial.fullname" . }}
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: {{ include "fdn-blog-editorial.fullname" . }}-vs
+  labels:
+    app.kubernetes.io/name: {{ include "fdn-blog-editorial.name" . }}
+    helm.sh/chart: {{ include "fdn-blog-editorial.chart" . }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  hosts:
+  - {{ .Values.host }}
+  gateways:
+  - {{ .Values.env_gw}}/fdn-blog-editorial-{{ .Values.comnet }}-gw
+  http:
+  - match:
+    - uri:
+        prefix: /app/v2/blog/sync-data/popular
+    rewrite:
+      uri: /blog/sync-data/popular
+    route:
+    - destination:
+        host: {{ include "fdn-blog-editorial.fullname" . }}
