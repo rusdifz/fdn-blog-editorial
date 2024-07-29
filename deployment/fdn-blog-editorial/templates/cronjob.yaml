@@ -1,7 +1,8 @@
+---
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: cron-editorial-future-post
+  name: {{ include "fdn-blog-editorial.fullname" . }}-cron-future-post
   annotations:
     sidecar.istio.io/inject: "false"
   labels:
@@ -9,13 +10,13 @@ metadata:
 spec:
   concurrencyPolicy: Forbid
   startingDeadlineSeconds: 100
-  schedule: "*/1 * * * *"
+  schedule: "* * * * *"
   jobTemplate:
     spec:
       ttlSecondsAfterFinished: 0
       template:
         metadata:
-          name: cron-editorial-future-post
+          name: fdn-blog-editorial-cron-future-post
           annotations:
             sidecar.istio.io/inject: "false"
           labels:
@@ -23,10 +24,43 @@ spec:
             {{- include "fdn-blog-editorial.labels" . | nindent 12 }}
         spec:
           containers:
-          - name: cron-editorial-future-post
+          - name:  {{ include "fdn-blog-editorial.fullname" . }}-cron-future-post
             image: busybox
             args:
             - /bin/sh
             - -c
-            - 'wget http://fdn-blog-editorial/sync-data/future-post'
+            - 'wget http://fdn-blog-editorial/blog/sync-data/future-post'
+          restartPolicy: OnFailure
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "fdn-blog-editorial.fullname" . }}-cron-popular
+  annotations:
+    sidecar.istio.io/inject: "false"
+  labels:
+    {{- include "fdn-blog-editorial.labels" . | nindent 4 }}
+spec:
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 100
+  schedule: "0 0 * * *"
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 0
+      template:
+        metadata:
+          name: fdn-blog-editorial-cron-popular
+          annotations:
+            sidecar.istio.io/inject: "false"
+          labels:
+            crongroup: {{ include "fdn-blog-editorial.fullname" . }}
+            {{- include "fdn-blog-editorial.labels" . | nindent 12 }}
+        spec:
+          containers:
+          - name:  {{ include "fdn-blog-editorial.fullname" . }}-cron-popular
+            image: busybox
+            args:
+            - /bin/sh
+            - -c
+            - 'wget http://fdn-blog-editorial/blog/sync-data/popular'
           restartPolicy: OnFailure

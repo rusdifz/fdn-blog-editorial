@@ -1,4 +1,4 @@
-import { stripHtml } from "../../../common/helper/html.helper"
+import { stripHtml } from "../../../common/helpers/html"
 import { TaxonomyJoinTable } from "../entities/taxonomy.entity";
 import { ITaxonomy } from "../interfaces/taxonomy.interface";
 

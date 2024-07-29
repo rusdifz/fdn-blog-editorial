@@ -1,6 +1,6 @@
 import { HttpException } from '@nestjs/common'
 import axios, { AxiosRequestConfig } from 'axios'
-import { HttpMethod } from '../helper/enums/http.enum'
+import { HttpMethod } from '../enums/http.enum'
 
 const optionsAxios: AxiosRequestConfig = {
     headers: {
@@ -66,5 +66,27 @@ async function httpRequestSend() {
             return ''
         }  
         throw new HttpException(error, error.response ? error.response.status : 500)
+    }
+}
+
+export function httpStatusOK(code: number, data: any) {
+    return {
+        meta: {
+            code: code ? code : 200,
+            msg: 'success'
+        },
+        data: data
+    }
+}
+
+export function httpStatusError(code: number, msg: string, err: any) {
+    return {
+        meta: {
+            code: code,
+            msg: msg
+        },
+        data: null,
+        error: err.errorMessage,
+        error_data: err.errorData
     }
 }

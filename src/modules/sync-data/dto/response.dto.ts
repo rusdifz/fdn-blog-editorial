@@ -1,3 +1,3 @@
-import { IEditorialES } from "../../../modules/article/interfaces/article.interface";
+import { IArticleEditorialES } from "../../../modules/article/interfaces/article.interface";
 
-export interface RespEditorialES extends IEditorialES {}
+export interface RespEditorialES extends IArticleEditorialES {}

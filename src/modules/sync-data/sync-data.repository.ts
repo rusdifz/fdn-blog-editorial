@@ -16,8 +16,8 @@ import { WpUsers } from '../../common/entities/author.entity';
 
 import { WpYoastIndexable } from '../../common/entities/yoast.entity';
 
-import { PostStatus } from 'src/common/helper/enums/posts.enum';
-import { dayjs } from 'src/common/helper/date.helper';
+import { PostStatus } from 'src/common/enums/posts.enum';
+import { dayjs } from 'src/common/helpers/date';
 // import { SlugOrId } from '../../common/custom-type/detail.type';
 
 @Injectable()

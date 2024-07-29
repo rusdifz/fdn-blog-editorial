@@ -2,8 +2,8 @@ import { PostJoinTable } from "../../../modules/article/entities/posts.entity"
 import { ITaxonomy } from "../../../modules/taxonomy/interfaces/taxonomy.interface"
 import { RespEditorialES } from "../dto/response.dto"
 
-import { dayjs, globalDate} from "../../../common/helper/date.helper"
-import { replaceImage } from "../../../common/helper/image.helper"
+import { dayjs, globalDate} from "../../../common/helpers/date"
+import { replaceImage } from "../../../common/helpers/image"
 
 export async function mapDbToES(postEntity: PostJoinTable, categories: ITaxonomy[], tags: ITaxonomy[], parent_category: ITaxonomy): Promise<RespEditorialES> { 
     console.log();

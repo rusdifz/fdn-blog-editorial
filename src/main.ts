@@ -2,8 +2,9 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 // import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 // import { writeFileSync } from 'fs';
-// import * as sentry from '@sentry/node';
-import { ResponseSuccessInterceptor, ResponseErrorInterceptor } from '@fdn/api-lib-nest';
+import { ResponseSuccessInterceptor } from './middleware/interceptor/response-success.interceptor';
+import { ResponseErrorInterceptor } from './middleware/interceptor/response-error.interceptor';
+
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -20,7 +21,7 @@ async function bootstrap() {
   );
 
   app.useGlobalInterceptors(new ResponseSuccessInterceptor());
-  app.useGlobalFilters(new ResponseErrorInterceptor(process.env.SENTRY_DSN, process.env.ENV));
+  app.useGlobalFilters(new ResponseErrorInterceptor());
 
   app.setGlobalPrefix('blog');
   

@@ -3,14 +3,14 @@ import { Injectable } from '@nestjs/common';
 
 import { TaxonomyService } from '../taxonomy/taxonomy.service';
 import { ArticleElasticSearchService } from '../../lib/elasticsearch/article/article.elasticsearch.service';
-import { ArticleGoogleAnalyticService } from 'src/lib/google-analytic/article/article.ga.service';
+import { googleAnalyticPopularArticle } from '../../common/helpers/google-analytic';
 
 import { SyncDataRepository } from './sync-data.repository';
 
 import { PostJoinTable } from '../article/entities/posts.entity';
 
-import { httpGet } from '../../common/helper/http.helper';
-import { parseHtml } from '../../common/helper/html.helper';
+import { httpGet } from '../../common/helpers/http';
+import { parseHtml } from '../../common/helpers/html';
 import { mapDbToES } from './mappings/prepare-es.mapping';
 import { mapEsToArticlePopular } from '../article/mappings/article.mapping';
 
@@ -19,8 +19,7 @@ export class SyncDataService {
     constructor(
         private readonly repository: SyncDataRepository,
         private readonly taxonomyService: TaxonomyService,
-        private readonly elasticsearch: ArticleElasticSearchService,
-        private readonly googleanalytic: ArticleGoogleAnalyticService,
+        private readonly elasticsearch: ArticleElasticSearchService
     ){}
 
     // @Cron(CronExpression.EVERY_MINUTE)
@@ -65,42 +64,35 @@ export class SyncDataService {
 
     // @Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)
     async cronPopularGoogleAnalytic(){
+
+
         // get data GA
-        const searchArticle = await this.googleanalytic.getPopulars()
+        const getArticleGA = await googleAnalyticPopularArticle()
         
-        //get data from ES
+        // //get data from ES
         let articles: any[] = []
 
-        if (searchArticle.length > 0) {
+        if (getArticleGA.length > 0) {
  
-            for (const slug of searchArticle) {
+            for (const slug of getArticleGA) {
                  
-                // const findArticle = await this.elasticsearch.findOneBySlug(slug)
-                 
-                // if(findArticle){
-                //     const mapData = await mapEsToArticlePopular(findArticle)                    
-                //     articles.push(mapData)
-                // }
+                const findArticle = await this.elasticsearch.findOneBySlug(slug)
+                
+                if(findArticle){
+                    const mapData = await mapEsToArticlePopular(findArticle)                
+                    await this.elasticsearch.createOrUpdatePopular(mapData)    
+                    articles.push(mapData)
+                }
  
             }
  
         }
         
-        if(articles.length > 0){
-            
-            const mapSaveESPopular = {
-                popular: JSON.stringify(articles)
-            }
-
-            await this.elasticsearch.createOrUpdatePopular(mapSaveESPopular)
-
-        }
- 
         return articles
+
     }
 
     //private function 
-
     private async mapContent(article: PostJoinTable){
 
         //get parent category, categories and tags article
