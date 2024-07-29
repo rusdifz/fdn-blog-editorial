@@ -63,5 +63,3 @@ spec:
             - -c
             - 'wget http://fdn-blog-editorial/sync-data/popular'
           restartPolicy: OnFailure
----
-
