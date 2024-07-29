@@ -18,8 +18,9 @@ WORKDIR /home/node
 
 COPY --from=builder /home/node/package*.json /home/node/
 COPY --from=builder /home/node/dist/ /home/node/dist/
+COPY --from=builder /home/node/credential-analytic.json /home/node/
 # COPY --from=builder /home/node/.npmrc /home/node/
-# COPY --from=builder /home/node/key.json /home/node/
+
 
 RUN npm i --legacy-peer-deps --production
 EXPOSE 3000
