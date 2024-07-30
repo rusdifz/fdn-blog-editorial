@@ -2,6 +2,7 @@ ENV: development
 
 ES_HOST: https://search-fdnsearchdev-7yxhcdspf4xzvun7zbgarzpo2m.ap-southeast-1.es.amazonaws.com
 ES_INDEX_EDITORIAL: article
+ES_INDEX_EDITORIAL_POPULAR: fd_editorial_populars
 
 DB_HOST: maisequel.femaledaily.net
 DB_PORT: 3306
@@ -17,9 +18,12 @@ REDIS_HOST_SLAVE: localhost
 REDIS_PORT_SLAVE: 6379
 REDIS_PASSWORD_SLAVE: B3F19zqNyY
 
-BLOG_HOSTNAME: https://editorial.femaledaily.net/
+BLOG_HOSTNAME: https://editorial.femaledaily.net/blog
 URL_ANTHOS_V1: https://api-dev-new.femaledaily.net/app/v1
 
 AUTH_EMAIL_GOOGLE: api-analytic@fabled-imagery-316912.iam.gserviceaccount.com
 
 SENTRY_DSN:  https://0f5f4aea928540aa8325b6f1478982f9@newsentry.femaledaily.com/16
+
+GA_PROPERTY_ID: properties/281041070
+GA_FILTER_HOSTNAME: editorial.femaledaily.com
