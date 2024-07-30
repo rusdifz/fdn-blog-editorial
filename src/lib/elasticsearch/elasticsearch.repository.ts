@@ -69,9 +69,13 @@ export class BaseElasticSearchRepository {
     }
 
     //function for delete data ES
-    async delete(index: string, id: string, type: string,){
+    async delete(index: string, id: string, type: string){
         const deleteId = await this.elasticsearch.delete({ index, id: id, type })
         return deleteId
+    }
+
+    async deleteByQuery(index: string, body: ESBody, type:string = 'doc'){
+        return await this.elasticsearch.deleteByQuery({ index, body, type})
     }
 
 }

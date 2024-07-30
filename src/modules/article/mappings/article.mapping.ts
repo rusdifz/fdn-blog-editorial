@@ -3,9 +3,8 @@ import { getImageUrl } from "../../../common/const/image.const"
 import { dayjs } from "../../../common/helpers/date"
 import { IArticleEditorialES, IArticlePopularEditorialEs } from "../interfaces/article.interface"
 
-export async function mapEsToArticlePopular(dt: IArticleEditorialES): Promise<IArticlePopularEditorialEs> {
-    console.log('dt', dt);
-    
+export async function mapEsToArticlePopular(dt: IArticleEditorialES, sort: number): Promise<IArticlePopularEditorialEs> {
+
     return {
         id: Number(dt.id),
         slug: dt.slug,
@@ -20,7 +19,6 @@ export async function mapEsToArticlePopular(dt: IArticleEditorialES): Promise<IA
             name: dt.author.name
         },
         comment_count: Number(dt.comment_count),
-
         parent_category_slugs: dt.parent_category_slugs,
         category_slugs: dt.category_slugs,
         parent_category: dt.parent_category_slugs ? dt.parent_category_slugs.map( slug => {
@@ -37,6 +35,7 @@ export async function mapEsToArticlePopular(dt: IArticleEditorialES): Promise<IA
         }) : [],
         category_slug: dt.category_slugs[0],
         tag_slugs: dt.tag_slugs,
+        sort,
         created_at: dayjs(dt.created_at).toISOString(),
         updated_at: dayjs(dt.updated_at).toISOString()
     }

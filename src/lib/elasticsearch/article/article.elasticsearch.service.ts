@@ -5,6 +5,7 @@ import { BaseElasticSearchRepository } from '../elasticsearch.repository';
 import { ArticleElasticSearchRepository } from './article.elasticsearch.repository';
 
 import { IArticlePopularEditorialEs, IArticleEditorialES} from '../../../modules/article/interfaces/article.interface';
+import { ESBody } from '../elasticsearch.interface';
 
 @Injectable()
 export class ArticleElasticSearchService extends BaseElasticSearchRepository{
@@ -43,6 +44,18 @@ export class ArticleElasticSearchService extends BaseElasticSearchRepository{
 
         return search.data.length > 0 ? search.data[0] : null
        
+    }
+
+    async resetAllPopular(){
+
+        const body: ESBody = {
+            query: {
+                match_all: {}
+            }
+        }
+
+        return await this.deleteByQuery(this.indexEditorialPopular, body, 'doc')
+
     }
 
 

@@ -1,14 +1,15 @@
 const { BetaAnalyticsDataClient } = require('@google-analytics/data');
 import { readFileSync } from "fs";
 import { dayjs } from "./date";
+import * as credentialAnalytic from "../../../credential-analytic.json"
 
 export async function googleAnalyticPopularArticle() {
   
-  const keyFilePath = __dirname.replace("dist/common/helpers", "key.json")
-  const keyFile = JSON.parse(readFileSync(keyFilePath, 'utf8'));
-
-
-  const analyticsDataClient = new BetaAnalyticsDataClient({ credentials: keyFile});
+  // const keyFilePath = __dirname.replace("dist/common/helpers", "credential-analytic.json")
+  
+  // const keyFile = JSON.parse(readFileSync(keyFilePath, 'utf8'));
+  
+  const analyticsDataClient = new BetaAnalyticsDataClient({ credentials: credentialAnalytic});
    
   const [response] = await analyticsDataClient.runReport({
     property: process.env.GA_PROPERTY_ID,

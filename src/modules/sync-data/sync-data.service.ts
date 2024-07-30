@@ -65,6 +65,7 @@ export class SyncDataService {
     // @Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)
     async cronPopularGoogleAnalytic(){
 
+        console.log('run cronjob popular analytic');
 
         // get data GA
         const getArticleGA = await googleAnalyticPopularArticle()
@@ -73,13 +74,15 @@ export class SyncDataService {
         let articles: any[] = []
 
         if (getArticleGA.length > 0) {
- 
-            for (const slug of getArticleGA) {
+            
+            await this.elasticsearch.resetAllPopular()
+
+            for (const [index,slug] of getArticleGA.entries()) {
                  
                 const findArticle = await this.elasticsearch.findOneBySlug(slug)
                 
                 if(findArticle){
-                    const mapData = await mapEsToArticlePopular(findArticle)                
+                    const mapData = await mapEsToArticlePopular(findArticle, index+1)                
                     await this.elasticsearch.createOrUpdatePopular(mapData)    
                     articles.push(mapData)
                 }

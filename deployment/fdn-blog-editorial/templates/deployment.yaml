@@ -54,6 +54,8 @@ spec:
               value: "{{ .Values.ES_HOST }}"
             - name: ES_INDEX_EDITORIAL
               value: "{{ .Values.ES_INDEX_EDITORIAL }}"
+            - name: ES_INDEX_EDITORIAL_POPULAR
+              value: "{{ .Values.ES_INDEX_EDITORIAL_POPULAR }}"
             - name: REDIS_HOST
               value: "{{ .Values.REDIS_HOST }}"
             - name: REDIS_PORT
@@ -74,6 +76,10 @@ spec:
               value: "{{ .Values.AUTH_EMAIL_GOOGLE }}"
             - name: SENTRY_DSN
               value: "{{ .Values.SENTRY_DSN }}"
+            - name: GA_PROPERTY_ID
+              value: "{{ .Values.GA_PROPERTY_ID }}"
+            - name: GA_FILTER_HOSTNAME
+              value: "{{ .Values.GA_FILTER_HOSTNAME }}"
            
 #          livenessProbe:
 #            httpGet:

@@ -58,6 +58,7 @@ export interface IArticlePopularEditorialEs {
     category: ICategoryArticleEditorial[]
     category_slug: string
     tag_slugs: string[]
+    sort: number
     created_at: string
     updated_at: string
 }

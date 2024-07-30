@@ -6,8 +6,6 @@ import { dayjs, globalDate} from "../../../common/helpers/date"
 import { replaceImage } from "../../../common/helpers/image"
 
 export async function mapDbToES(postEntity: PostJoinTable, categories: ITaxonomy[], tags: ITaxonomy[], parent_category: ITaxonomy): Promise<RespEditorialES> { 
-    console.log();
-    
     return {
         id:  postEntity.ID,
         slug: postEntity.post_name,
