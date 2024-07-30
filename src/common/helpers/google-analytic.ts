@@ -6,7 +6,6 @@ import * as credentialAnalytic from "../../../credential-analytic.json"
 export async function googleAnalyticPopularArticle() {
   
   // const keyFilePath = __dirname.replace("dist/common/helpers", "credential-analytic.json")
-  
   // const keyFile = JSON.parse(readFileSync(keyFilePath, 'utf8'));
   
   const analyticsDataClient = new BetaAnalyticsDataClient({ credentials: credentialAnalytic});

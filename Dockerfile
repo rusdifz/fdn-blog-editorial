@@ -25,4 +25,4 @@ COPY --from=builder /home/node/credential-analytic.json /home/node/
 RUN npm i --legacy-peer-deps --production
 EXPOSE 3000
 
-CMD ["node", "dist/main.js"]
+CMD ["node", "dist/src/main.js"]
