@@ -1,5 +1,5 @@
 import { stripHtml } from "../../../common/helpers/html"
-import { TaxonomyJoinTable } from "../entities/taxonomy.entity";
+import { TaxonomyJoinTable } from "../../taxonomy/entities/terms.entity";
 import { ITaxonomy } from "../interfaces/taxonomy.interface";
 
 export async function mapDBtoResp(docs: any[]): Promise<ITaxonomy[]> {

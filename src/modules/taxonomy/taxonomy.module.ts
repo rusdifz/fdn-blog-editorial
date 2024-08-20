@@ -5,11 +5,9 @@ import { TaxonomyRepository } from './taxonomy.repository';
 import { TaxonomyService } from './taxonomy.service';
 import { TaxonomyController } from './taxonomy.controller';
 
-import { 
-  WpTerms,
-  WpTermTaxonomy,
-  WpTermRelationships
-} from './entities/taxonomy.entity'
+import { WpTerms } from '../taxonomy/entities/terms.entity';
+import { WpTermTaxonomy } from '../taxonomy/entities/term-taxonomy.entity';
+import { WpTermRelationships } from '../taxonomy/entities/term-relationships.entity';
 
 @Module({
   imports: [
