@@ -13,6 +13,7 @@ import { httpGet } from '../../common/helpers/http';
 import { parseHtml } from '../../common/helpers/html';
 import { mapDbToES } from './mappings/prepare-es.mapping';
 import { mapEsToArticlePopular } from '../article/mappings/article.mapping';
+import { ArrangeCategoryDTO } from './dto/request.dto';
 
 @Injectable()
 export class SyncDataService {
@@ -93,6 +94,55 @@ export class SyncDataService {
         
         return articles
 
+    }
+
+    async rearrangeCategory(props: ArrangeCategoryDTO){
+        console.log('props', props);
+        
+        const findArticle = await this.repository.findArticleByCategoryId(props)
+        console.log('jalankan', findArticle.length);
+        let articles:any[] = []
+
+        if(findArticle.length > 0){
+
+            for (const [index, article] of findArticle.entries()) {
+                
+                // console.log('article ID '+article.ID+' data ke '+(index+1));
+                
+                const mapArticle = await this.mapContent(article)
+
+                articles.push(mapArticle)
+                
+                // sync data 
+                await this.elasticsearch.createOrUpdate(mapArticle)
+                
+            }
+
+        }
+
+        return articles
+        
+    }
+
+    async bulkData(category_id: number[], count: number = 10, page: number = 1){
+        try {
+            for (let index = page; index < count; index++) {
+
+                console.log('page ', (index));
+                
+                await this.rearrangeCategory({
+                    page: index, 
+                    limit: 500, 
+                    category_id: category_id
+                })
+    
+            }
+    
+            return []
+        } catch (error) {
+            console.log('error', error);
+            this.bulkData(category_id, count-1, page+1)
+        }
     }
 
     //private function 

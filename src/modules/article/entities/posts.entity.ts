@@ -1,6 +1,7 @@
-import { WpUsers } from "src/common/entities/author.entity";
-import { WpYoastIndexable } from "src/common/entities/yoast.entity";
-import { PostStatus } from "src/common/enums/posts.enum";
+import { WpUsers } from "../../../common/entities/author.entity";
+import { WpYoastIndexable } from "../../../common/entities/yoast.entity";
+import { PostStatus } from "../../../common/enums/posts.enum";
+import { WpTermRelationships } from "src/modules/taxonomy/entities/term-relationships.entity";
 import { 
     Entity, 
     Column, 
@@ -9,7 +10,8 @@ import {
     UpdateDateColumn,
     OneToMany,
     JoinColumn,
-    ManyToOne
+    ManyToOne,
+    OneToOne
 } from "typeorm";
 
 @Entity({ name: 'wp2_posts' })
@@ -91,6 +93,20 @@ export class WpPosts {
     // })
     // post_meta: WpPostMeta
 
+    @OneToMany(() => WpTermRelationships, (termRelationship) => termRelationship.wp_post)
+    @JoinColumn({ 
+        name: 'ID', 
+        referencedColumnName: 'object_id'
+    })
+    term_relationships?: WpTermRelationships
+
+    @OneToOne(() => WpUsers)
+    @JoinColumn({
+        name: 'post_author',
+        referencedColumnName: 'ID'
+    })
+    author?: WpUsers
+
 }
 
 @Entity({ name: 'wp2_postmeta' })
@@ -116,7 +132,7 @@ export class WpPostMeta {
     //     name: 'post_id',
     //     referencedColumnName: 'ID',
     // })
-    // public posts: WpPosts;
+    // public posts: WpPosts
 
 }
 

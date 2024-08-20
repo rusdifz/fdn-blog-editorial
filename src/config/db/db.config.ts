@@ -9,11 +9,9 @@ import { WpUsers } from '../../common/entities/author.entity';
 
 import { WpYoastIndexable} from '../../common/entities/yoast.entity';
 
-import { 
-    WpTerms, 
-    WpTermTaxonomy, 
-    WpTermRelationships 
-} from '../../modules/taxonomy/entities/taxonomy.entity'
+import { WpTerms } from '../../modules/taxonomy/entities/terms.entity';
+import { WpTermTaxonomy } from '../../modules/taxonomy/entities/term-taxonomy.entity';
+import { WpTermRelationships } from '../../modules/taxonomy/entities/term-relationships.entity';
 
 
 export const dbConfig = (): DbConfigInterface => ({
