@@ -89,6 +89,8 @@ export class SyncDataService {
                 }
  
             }
+
+            await httpGet(process.env.BLOG_HOSTNAME, '/api/clearCache?clear=all')
  
         }
         
@@ -182,7 +184,7 @@ export class SyncDataService {
     }   
 
     private async renderContentWordpress(slug: string, index: number){
-        const renderWp = await httpGet(process.env.BLOG_HOSTNAME, `render?params=${[slug, index].join(',')}`, {})
+        const renderWp = await httpGet(process.env.BLOG_HOSTNAME, `/blog/render?params=${[slug, index].join(',')}`)
         return parseHtml(renderWp)
     }
 

@@ -10,7 +10,7 @@ export async function mapEsToArticlePopular(dt: IArticleEditorialES, sort: numbe
         slug: dt.slug,
         title: dt.title,
         excerpt: dt.excerpt,
-        url: process.env.BLOG_HOSTNAME +'/'+ dayjs(dt.post_date).format('YYYY/MM/DD') + '/' + dt.slug, 
+        url: process.env.BLOG_HOSTNAME +'/blog/'+ dayjs(dt.post_date).format('YYYY/MM/DD') + '/' + dt.slug, 
         image: getImageUrl(dt.thumbnail).replace('http://', 'https://').replace('imgcdn.femaledaily.com', 'editorial.femaledaily.com/wp-content/uploads'),
         author: {
             id: Number(dt.author.id),
