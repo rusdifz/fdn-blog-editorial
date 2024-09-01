@@ -26,6 +26,8 @@ export class SyncDataService {
     // @Cron(CronExpression.EVERY_MINUTE)
     async cronPublishPostScheduled(){
 
+        console.log('run cronjob post scheduled');
+
         try {
             //cek data publish 
             const checkPublish = await this.repository.checkPostScheduled()
