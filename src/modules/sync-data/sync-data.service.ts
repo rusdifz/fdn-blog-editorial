@@ -82,7 +82,7 @@ export class SyncDataService {
 
             for (const [index,slug] of getArticleGA.entries()) {
                  
-                const findArticle = await this.elasticsearch.findOneBySlug(slug)
+                const findArticle = await this.elasticsearch.findOneForPopular(slug)
                 
                 if(findArticle){
                     const mapData = await mapEsToArticlePopular(findArticle, index+1)                
