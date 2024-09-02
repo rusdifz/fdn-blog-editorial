@@ -15,4 +15,32 @@ export class ArticleElasticSearchRepository {
 
     }
 
+    async queryOneForPopular(slug: string): Promise<ESQuery>{
+
+        const query:ESQuery = {
+            bool: {
+                must: [{
+                    match_phrase: {
+                        slug: slug
+                    }
+                }],
+                must_not: [
+                    {
+                        term: {
+                            "tag_slugs": "sponsored_post"
+                        }
+                    },
+                    {
+                        term: {
+                            "category_slugs": "sponsored_post"
+                        }
+                    }
+                ]
+            }
+        }
+
+        return query
+
+    }
+
 }

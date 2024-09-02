@@ -10,8 +10,7 @@ metadata:
 spec:
   concurrencyPolicy: Forbid
   startingDeadlineSeconds: 100
-  schedule: "* * * * *"
-  # schedule: "0 0 * * *"
+  schedule: "0 0 * * *"
   jobTemplate:
     spec:
       ttlSecondsAfterFinished: 0

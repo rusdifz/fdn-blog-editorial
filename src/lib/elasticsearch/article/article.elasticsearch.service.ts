@@ -46,6 +46,24 @@ export class ArticleElasticSearchService extends BaseElasticSearchRepository{
        
     }
 
+    async findOneForPopular(slug: string):Promise<IArticleEditorialES>{
+        //exclude tag sponsored post
+        const queryES = await this.esArticle.queryOneForPopular(slug)
+
+        //append query to body
+        const body: any = {
+            query: queryES,
+            size: 1
+        }
+        
+        //search data
+        const search = await this.finds<IArticleEditorialES>(this.indexEditorial, body, 'data')    
+
+        return search.data.length > 0 ? search.data[0] : null
+       
+    }
+
+
     async resetAllPopular(){
 
         const body: ESBody = {
