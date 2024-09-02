@@ -111,7 +111,7 @@ deploy_prod:
     echo "Deploying to Dev..."
     echo "========================================================"
     echo "Deploying release..."
-    helm upgrade --install -f ./deployment/env/dev-env.yaml fdn-blog-editorial ${repo_name}/fdn-blog-editorial \
+    helm upgrade --install -f ./deployment/env/dev-env.yaml fdn-blog-editorial ./deployment/fdn-blog-editorial \
      --namespace dev \
      --set env_gw=dev \
      --set gw=femaledaily-net-gw\
@@ -126,7 +126,7 @@ deploy_prod:
     echo "Deploying to Staging..."
     echo "========================================================"
     echo "Deploying release..."
-    helm upgrade --install -f ./deployment/env/staging-env.yaml fdn-blog-editorial ${repo_name}/fdn-blog-editorial \
+    helm upgrade --install -f ./deployment/env/staging-env.yaml fdn-blog-editorial ./deployment/fdn-blog-editorial \
      --namespace canary \
      --set env_gw=prod \
      --set gw=femaledaily-com-gw\
@@ -141,7 +141,7 @@ deploy_prod:
     echo "Deploying to Production..."
     echo "========================================================"
     echo "Deploying release..."
-    helm upgrade --install -f ./deployment/env/prod-env.yaml fdn-blog-editorial ${repo_name}/fdn-blog-editorial \
+    helm upgrade --install -f ./deployment/env/prod-env.yaml fdn-blog-editorial ./deployment/fdn-blog-editorial \
      --namespace prod \
      --set env_gw=prod \
      --set gw=femaledaily-com-gw\
