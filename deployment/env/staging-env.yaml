@@ -18,7 +18,7 @@ REDIS_HOST_SLAVE: localhost
 REDIS_PORT_SLAVE: 6379
 REDIS_PASSWORD_SLAVE: B3F19zqNyY
 
-BLOG_HOSTNAME: https://canaryeditorial.femaledaily.com/blog
+BLOG_HOSTNAME: https://canaryeditorial.femaledaily.com
 URL_ANTHOS_V1: https://api-canary-new.femaledaily.com/app/v1
 
 AUTH_EMAIL_GOOGLE: api-analytic@fabled-imagery-316912.iam.gserviceaccount.com
