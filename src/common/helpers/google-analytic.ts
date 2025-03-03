@@ -46,7 +46,7 @@ export async function googleAnalyticPopularArticle() {
 
       },
     ],
-    limit: 30,
+    limit: 20,
     
   });
 
