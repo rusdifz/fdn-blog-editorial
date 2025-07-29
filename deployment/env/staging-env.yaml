@@ -1,29 +1,64 @@
-ENV: staging
+secret_store: "fdn-blog-editorial/staging"
+secret:
+    secretStore:
+        name: fdn-vault-backend
+    data:
+        - secretKey: ES_HOST
+          remoteRef:
+              key: general/staging
+              property: ES_HOST_1
 
-ES_HOST: https://search-fdnsearchstag-hwnrz4esq2pm4cspfso7cejz24.ap-southeast-1.es.amazonaws.com
-ES_INDEX_EDITORIAL: article
-ES_INDEX_EDITORIAL_POPULAR: fd_editorial_populars
+        - secretKey: DB_HOST
+          remoteRef:
+              key: general/staging
+              property: DB_HOST_FDN_BLOG_EDITORIAL
 
-DB_HOST: fdb1-canary.femaledaily.com
-DB_PORT: 3306
-DB_USERNAME: webfdwp
-DB_PASSWORD: DDKW31Kr31
-DB_NAME: internal_prod_fdwp
+        - secretKey: DB_PORT
+          remoteRef:
+              key: general/staging
+              property: DB_PORT_FDN_BLOG_EDITORIAL
 
-REDIS_HOST: localhost
-REDIS_PORT: 6379
-REDIS_PASSWORD: B3F19zqNyY
+        - secretKey: DB_USERNAME
+          remoteRef:
+              key: general/staging
+              property: DB_USERNAME_FDN_BLOG_EDITORIAL
 
-REDIS_HOST_SLAVE: localhost
-REDIS_PORT_SLAVE: 6379
-REDIS_PASSWORD_SLAVE: B3F19zqNyY
+        - secretKey: DB_PASSWORD
+          remoteRef:
+              key: general/staging
+              property: DB_PASSWORD_FDN_BLOG_EDITORIAL
 
-BLOG_HOSTNAME: https://canaryeditorial.femaledaily.com
-URL_ANTHOS_V1: https://api-canary-new.femaledaily.com/app/v1
+        - secretKey: DB_NAME
+          remoteRef:
+              key: general/staging
+              property: DB_NAME_FDN_BLOG_EDITORIAL
 
-AUTH_EMAIL_GOOGLE: api-analytic@fabled-imagery-316912.iam.gserviceaccount.com
+        - secretKey: REDIS_HOST
+          remoteRef:
+              key: general/staging
+              property: REDIS_HOST_1
 
-SENTRY_DSN:  https://0f5f4aea928540aa8325b6f1478982f9@newsentry.femaledaily.com/16
+        - secretKey: REDIS_PORT
+          remoteRef:
+              key: general/staging
+              property: REDIS_PORT_1
 
-GA_PROPERTY_ID: properties/281041070
-GA_FILTER_HOSTNAME: editorial.femaledaily.com
+        - secretKey: REDIS_PASSWORD
+          remoteRef:
+              key: general/staging
+              property: REDIS_PASSWORD_1
+
+        - secretKey: REDIS_HOST_SLAVE
+          remoteRef:
+              key: general/staging
+              property: REDIS_HOST_SLAVE_1
+
+        - secretKey: REDIS_PORT_SLAVE
+          remoteRef:
+              key: general/staging
+              property: REDIS_PORT_SLAVE_1
+
+        - secretKey: REDIS_PASSWORD_SLAVE
+          remoteRef:
+              key: general/staging
+              property: REDIS_PASSWORD_SLAVE_1
