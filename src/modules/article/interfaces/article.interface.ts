@@ -1,76 +1,111 @@
+import { PostStatus } from 'src/common/enums/posts.enum';
+import { WpPostMeta } from '../entities/posts.entity';
+import { WpTermRelationships } from 'src/modules/taxonomy/entities/term-relationships.entity';
+import { WpUsers, WpYoastIndexable } from 'src/common/entities';
+
 export interface IArticleEditorialES {
-    id:  number
-    slug: string
-    title: string
-    post_date: string
-    post_modified: string
-    excerpt: string
-    content: string
-    rendered_content: string[]
-    thumbnail: string
-    comment_count: number
-    author: IAuthorArticleEditorial
-    parent_cat_slugs: string
-    parent_category_slugs: string[]
-    cat_slugs: string
-    category_slugs: string[]
-    tag_slugs: string[]
-    seo_meta: {
-        title: string
-        description: string
-        created_at: string
-        updated_at: string
-        og: {
-            title: string
-            description: string
-            image: string
-            image_source: string
-            image_meta: string
-        },
-        twitter: {
-            title: string
-            description: string
-            image: string
-            image_source: string
-        }
-    }
-    created_at: string
-    updated_at: string
-    created_at_num: number
+  id: number;
+  slug: string;
+  title: string;
+  post_date: string;
+  post_modified: string;
+  excerpt: string;
+  content: string;
+  rendered_content: string[];
+  thumbnail: string;
+  comment_count: number;
+  author: IAuthorArticleEditorial;
+  parent_cat_slugs: string;
+  parent_category_slugs: string[];
+  cat_slugs: string;
+  category_slugs: string[];
+  tag_slugs: string[];
+  seo_meta: {
+    title: string;
+    description: string;
+    created_at: string;
+    updated_at: string;
+    og: {
+      title: string;
+      description: string;
+      image: string;
+      image_source: string;
+      image_meta: string;
+    };
+    twitter: {
+      title: string;
+      description: string;
+      image: string;
+      image_source: string;
+    };
+  };
+  created_at: string;
+  updated_at: string;
+  created_at_num: number;
 }
 
-// export interface IEditorialPopularES {
-//     popular: string
-// }
-
 export interface IArticlePopularEditorialEs {
-    id: number
-    slug: string
-    title: string
-    excerpt: string
-    url: string
-    image: string
-    author: IAuthorArticleEditorial
-    comment_count: number
-    parent_category_slugs: string[]
-    parent_category: ICategoryArticleEditorial[]
-    category_slugs: string[]
-    category: ICategoryArticleEditorial[]
-    category_slug: string
-    tag_slugs: string[]
-    sort: number
-    created_at: string
-    updated_at: string
+  id: number;
+  slug: string;
+  title: string;
+  excerpt: string;
+  url: string;
+  image: string;
+  author: IAuthorArticleEditorial;
+  comment_count: number;
+  parent_category_slugs: string[];
+  parent_category: ICategoryArticleEditorial[];
+  category_slugs: string[];
+  category: ICategoryArticleEditorial[];
+  category_slug: string;
+  tag_slugs: string[];
+  sort: number;
+  created_at: string;
+  updated_at: string;
 }
 
 interface ICategoryArticleEditorial {
-    slug: string
-    name: string
+  slug: string;
+  name: string;
 }
 
-interface IAuthorArticleEditorial { 
-    id: number
-    email: string
-    username: string
-    name: string
+interface IAuthorArticleEditorial {
+  id: number;
+  email: string;
+  username: string;
+  name: string;
+}
+
+export interface IArticleDB {
+  ID: number;
+  post_author: number;
+  post_date: string;
+  post_date_gmt: string;
+  post_content: string;
+  post_title: string;
+  post_excerpt: string;
+  post_status: PostStatus;
+  comment_status: string;
+  ping_status: string;
+  post_password: string;
+  post_name: string;
+  to_ping: string;
+  pinged: string;
+  post_modified: string;
+  post_modified_gmt: string;
+  post_content_filtered: string;
+  post_parent: number;
+  guid: string;
+  menu_order: number;
+  post_type: string;
+  post_mime_type: string;
+  comment_count: number;
+  author?: WpUsers;
+  //   post_meta: WpPostMeta;
+  meta_id?: number;
+  meta_key?: string;
+  meta_value?: string;
+  term_relationships?: WpTermRelationships;
+  primary_category_id?: number;
+  yoast?: WpYoastIndexable;
 }

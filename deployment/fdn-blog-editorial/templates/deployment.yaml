@@ -2,6 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ include "fdn-blog-editorial.fullname" . }}
+  annotations:
+    secret.reloader.stakater.com/reload: {{ .Chart.Name }}
   labels:
     {{- include "fdn-blog-editorial.labels" . | nindent 4 }}
 spec:
@@ -37,49 +39,9 @@ spec:
             - name: http
               containerPort: 3000
               protocol: TCP
-          env:
-            - name: ENV
-              value: "{{ .Values.ENV }}"
-            - name: DB_HOST
-              value: "{{ .Values.DB_HOST }}"
-            - name: DB_PORT
-              value: "{{ .Values.DB_PORT }}"
-            - name: DB_NAME
-              value: "{{ .Values.DB_NAME }}"
-            - name: DB_USERNAME
-              value: "{{ .Values.DB_USERNAME }}"
-            - name: DB_PASSWORD
-              value: "{{ .Values.DB_PASSWORD }}"
-            - name: ES_HOST
-              value: "{{ .Values.ES_HOST }}"
-            - name: ES_INDEX_EDITORIAL
-              value: "{{ .Values.ES_INDEX_EDITORIAL }}"
-            - name: ES_INDEX_EDITORIAL_POPULAR
-              value: "{{ .Values.ES_INDEX_EDITORIAL_POPULAR }}"
-            - name: REDIS_HOST
-              value: "{{ .Values.REDIS_HOST }}"
-            - name: REDIS_PORT
-              value: "{{ .Values.REDIS_PORT }}"
-            - name: REDIS_PASSWORD
-              value: "{{ .Values.REDIS_PASSWORD }}"
-            - name: REDIS_HOST_SLAVE
-              value: "{{ .Values.REDIS_HOST_SLAVE }}"
-            - name: REDIS_PORT_SLAVE
-              value: "{{ .Values.REDIS_PORT_SLAVE }}"
-            - name: REDIS_PASSWORD_SLAVE
-              value: "{{ .Values.REDIS_PASSWORD_SLAVE }}"
-            - name: BLOG_HOSTNAME
-              value: "{{ .Values.BLOG_HOSTNAME }}"
-            - name: URL_ANTHOS_V1
-              value: "{{ .Values.URL_ANTHOS_V1 }}"
-            - name: AUTH_EMAIL_GOOGLE
-              value: "{{ .Values.AUTH_EMAIL_GOOGLE }}"
-            - name: SENTRY_DSN
-              value: "{{ .Values.SENTRY_DSN }}"
-            - name: GA_PROPERTY_ID
-              value: "{{ .Values.GA_PROPERTY_ID }}"
-            - name: GA_FILTER_HOSTNAME
-              value: "{{ .Values.GA_FILTER_HOSTNAME }}"
+          envFrom:
+            - secretRef:
+                name: {{ .Chart.Name }} 
            
 #          livenessProbe:
 #            httpGet:

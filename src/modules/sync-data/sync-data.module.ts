@@ -1,40 +1,26 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
-import { 
-  WpPosts, 
-  WpPostMeta, 
-  PostJoinTable 
-} from '../article/entities/posts.entity';
+import { ElasticSearchModule } from 'src/lib/elasticsearch/elasticsearch.module';
+import { GoogleAnalyticModule } from 'src/lib/google-analytic/google-analytic.module';
+import { TaxonomyModule } from '../taxonomy/taxonomy.module';
 
-import { WpUsers } from '../../common/entities/author.entity';
-
-import { WpYoastIndexable } from '../../common/entities/yoast.entity';
+import { WpPosts, WpPostMeta } from '../article/entities/posts.entity';
+import { WpUsers } from 'src/common/entities/author.entity';
+import { WpYoastIndexable } from 'src/common/entities/yoast.entity';
 
 import { SyncDataRepository } from './sync-data.repository';
-import { SyncDataService } from './sync-data.service';
-import { SyncDataController } from './sync-data.controller';
-
-import { ElasticSearchModule } from '../../lib/elasticsearch/elasticsearch.module';
-import { TaxonomyModule } from '../taxonomy/taxonomy.module';
-import { configIndex } from 'src/config';
+import { SyncDataServiceV1 } from './v1/sync-data.service';
+import { SyncDataControllerV1 } from './v1/sync-data.controller';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([ 
-      WpPosts,
-      WpPostMeta,
-      WpUsers,
-      WpYoastIndexable,
-      PostJoinTable
-    ]),
+    TypeOrmModule.forFeature([WpPosts, WpPostMeta, WpUsers, WpYoastIndexable]),
     ElasticSearchModule,
-    TaxonomyModule
+    GoogleAnalyticModule,
+    TaxonomyModule,
   ],
-  providers: [
-    SyncDataRepository,
-    SyncDataService
-  ],
-  controllers: [SyncDataController]
+  providers: [SyncDataRepository, SyncDataServiceV1],
+  controllers: [SyncDataControllerV1],
 })
 export class SyncDataModule {}
