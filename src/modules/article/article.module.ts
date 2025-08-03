@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-import { ArticleService } from './article.service';
-import { ArticleController } from './article.controller';
+import { ArticleService } from './v1/article.service';
+import { ArticleController } from './v1/article.controller';
 
 @Module({
   providers: [ArticleService],
-  controllers: [ArticleController]
+  controllers: [ArticleController],
 })
 export class ArticleModule {}
