@@ -14,7 +14,7 @@ import { WpPosts, WpPostMeta } from '../article/entities/posts.entity';
 // import { WpTermTaxonomy } from '../taxonomy/entities/term-taxonomy.entity';
 // import { WpTermRelationships } from '../taxonomy/entities/term-relationships.entity';
 
-import { WpUsers } from '../../common/entities/author.entity';
+import { WpUsers } from 'src/modules/user/entities/user.entitty';
 
 import { WpYoastIndexable } from '../../common/entities/yoast.entity';
 

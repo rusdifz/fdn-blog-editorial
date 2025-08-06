@@ -6,12 +6,12 @@ import { GoogleAnalyticModule } from 'src/lib/google-analytic/google-analytic.mo
 import { TaxonomyModule } from '../taxonomy/taxonomy.module';
 
 import { WpPosts, WpPostMeta } from '../article/entities/posts.entity';
-import { WpUsers } from 'src/common/entities/author.entity';
+import { WpUsers } from 'src/modules/user/entities/user.entitty';
 import { WpYoastIndexable } from 'src/common/entities/yoast.entity';
 
 import { SyncDataRepository } from './sync-data.repository';
-import { SyncDataServiceV1 } from './v1/sync-data.service';
-import { SyncDataControllerV1 } from './v1/sync-data.controller';
+import { SyncDataServiceV1 } from './v1/sync-data.service-v1';
+import { SyncDataControllerV1 } from './v1/sync-data.controller-v1';
 
 @Module({
   imports: [

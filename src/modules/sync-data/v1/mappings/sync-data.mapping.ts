@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { createHash } from 'crypto';
 
 import { dayjs, globalDate } from 'src/common/helpers/date';
 import { replaceImage } from 'Src/common/helpers/image';
@@ -21,7 +22,8 @@ export class SyncDataMappingV1 {
     categories: ITaxonomy[],
     tags: ITaxonomy[],
     parent_category: ITaxonomy,
-    rendered_content: any[],
+    rendered_content: string[],
+    pages: number,
   ): Promise<IArticleEditorialES> {
     let seoMeta = {
       title: postEntity.post_title,
@@ -100,18 +102,29 @@ export class SyncDataMappingV1 {
       id: Number(postEntity.ID),
       slug: postEntity.post_name,
       title: postEntity.post_title,
-      post_date: globalDate(postEntity.post_date),
-      post_modified: globalDate(postEntity.post_modified),
       excerpt: postEntity.post_excerpt,
       content: postEntity.post_content,
       rendered_content,
+      quiz: [],
+      audio: [],
       thumbnail: postEntity.guid,
+      image: getImageUrl(postEntity.guid),
+      url:
+        process.env.BLOG_HOSTNAME +
+        '/blog/' +
+        dayjs(postEntity.post_date).format('YYYY/MM/DD') +
+        '/' +
+        postEntity.post_name,
       comment_count: postEntity.comment_count,
       author: {
         id: Number(postEntity.author.ID),
         email: postEntity.author.user_email,
         username: postEntity.author.user_login,
         name: postEntity.author.display_name,
+        image: postEntity.author.user_email
+          ? `https://secure.gravatar.com/avatar/${createHash('md5').update(postEntity.author.user_email).digest('hex')}?s=192&d=mm&r=g`
+          : '',
+        bio: '',
       },
       parent_cat_slugs: parent_category.slug,
       parent_category_slugs: [parent_category.slug],
@@ -127,6 +140,9 @@ export class SyncDataMappingV1 {
         return dt.slug;
       }),
       seo_meta: seoMeta,
+      pages,
+      post_date: globalDate(postEntity.post_date),
+      post_modified: globalDate(postEntity.post_modified),
       created_at: globalDate(postEntity.post_date),
       updated_at: globalDate(postEntity.post_modified),
       created_at_num: dayjs(postEntity.post_date).unix(),
@@ -140,6 +156,15 @@ export class SyncDataMappingV1 {
     parent_category: ITaxonomy,
     sort: number,
   ): Promise<IArticlePopularEditorialEs> {
+    //     category_slug
+    // created_at
+    // title
+    // excerpt
+    // image
+    // url
+    // author.name
+    // author.username
+
     return {
       id: Number(postEntity.ID),
       slug: postEntity.post_name,
@@ -151,44 +176,38 @@ export class SyncDataMappingV1 {
         dayjs(postEntity.post_date).format('YYYY/MM/DD') +
         '/' +
         postEntity.post_name,
-      image: getImageUrl(postEntity.guid)
-        .replace('http://', 'https://')
-        .replace(
-          'imgcdn.femaledaily.com',
-          'editorial.femaledaily.com/wp-content/uploads',
-        ),
+      image: getImageUrl(postEntity.guid),
       author: {
         id: Number(postEntity.author.ID),
-        email: postEntity.author.user_email,
         username: postEntity.author.user_login,
         name: postEntity.author.display_name,
       },
-      comment_count: Number(postEntity.comment_count),
-      parent_category_slugs: [parent_category.slug],
-      category_slugs: categories.map((dt) => {
-        return dt.slug;
-      }),
-      parent_category: parent_category
-        ? [
-            {
-              name: toTitleCase(parent_category.slug.replace(/_/g, ' ')),
-              slug: parent_category.slug,
-            },
-          ]
-        : [],
-      category:
-        categories.length > 0
-          ? categories.map((dt) => {
-              return {
-                name: toTitleCase(dt.slug.replace(/_/g, ' ')),
-                slug: dt.slug,
-              };
-            })
-          : [],
+      // comment_count: Number(postEntity.comment_count),
+      // parent_category_slugs: [parent_category.slug],
+      // category_slugs: categories.map((dt) => {
+      //   return dt.slug;
+      // }),
+      // // parent_category: parent_category
+      //   ? [
+      //       {
+      //         name: toTitleCase(parent_category.slug.replace(/_/g, ' ')),
+      //         slug: parent_category.slug,
+      //       },
+      //     ]
+      //   : [],
+      // category:
+      //   categories.length > 0
+      //     ? categories.map((dt) => {
+      //         return {
+      //           name: toTitleCase(dt.slug.replace(/_/g, ' ')),
+      //           slug: dt.slug,
+      //         };
+      //       })
+      //     : [],
       category_slug: categories.length > 0 ? categories[0].slug : '',
-      tag_slugs: tags.map((dt) => {
-        return dt.slug;
-      }),
+      // tag_slugs: tags.map((dt) => {
+      //   return dt.slug;
+      // }),
       sort,
       created_at: dayjs(postEntity.post_date).toISOString(),
       updated_at: dayjs(postEntity.post_modified).toISOString(),

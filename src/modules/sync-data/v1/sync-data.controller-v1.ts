@@ -6,7 +6,7 @@ import { HeaderGuard } from 'src/middleware/guard/header.guard';
 import { SlugOrId } from 'src/common/custom-type/detail.type';
 import { CommonHeaders } from 'src/common/decorators/header.decorator';
 
-import { SyncDataServiceV1 } from './sync-data.service';
+import { SyncDataServiceV1 } from './sync-data.service-v1';
 
 // @Controller('sync-data')
 @Controller({ path: 'article/sync', version: '1' })
