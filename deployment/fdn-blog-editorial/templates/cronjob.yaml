@@ -29,7 +29,7 @@ spec:
             args:
             - /bin/sh
             - -c
-            - 'wget http://fdn-blog-editorial/blog/sync-data/popular'
+            - 'wget http://fdn-blog-editorial/blog/article/sync/popular'
           restartPolicy: OnFailure
 
 ---
@@ -63,6 +63,6 @@ spec:
             args:
             - /bin/sh
             - -c
-            - 'wget http://fdn-blog-editorial/blog/sync-data/future-post'
+            - 'wget http://fdn-blog-editorial/blog/article/sync/future-post'
           restartPolicy: OnFailure
 ---

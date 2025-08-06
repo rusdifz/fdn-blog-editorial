@@ -1,4 +1,4 @@
-import { WpUsers } from '../../../common/entities/author.entity';
+import { WpUsers } from 'src/modules/user/entities/user.entitty';
 import { WpYoastIndexable } from '../../../common/entities/yoast.entity';
 import { PostStatus } from '../../../common/enums/posts.enum';
 import { WpTermRelationships } from 'src/modules/taxonomy/entities/term-relationships.entity';

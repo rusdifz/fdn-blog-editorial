@@ -1,7 +1,8 @@
 import { PostStatus } from 'src/common/enums/posts.enum';
 import { WpPostMeta } from '../entities/posts.entity';
 import { WpTermRelationships } from 'src/modules/taxonomy/entities/term-relationships.entity';
-import { WpUsers, WpYoastIndexable } from 'src/common/entities';
+import { WpYoastIndexable } from 'src/common/entities';
+import { WpUsers } from 'src/modules/user/entities/user.entitty';
 
 export interface IArticleEditorialES {
   id: number;
@@ -12,7 +13,11 @@ export interface IArticleEditorialES {
   excerpt: string;
   content: string;
   rendered_content: string[];
+  quiz?: string[];
+  audio?: any[];
   thumbnail: string;
+  url?: string;
+  image?: string;
   comment_count: number;
   author: IAuthorArticleEditorial;
   parent_cat_slugs: string;
@@ -39,6 +44,7 @@ export interface IArticleEditorialES {
       image_source: string;
     };
   };
+  pages: number;
   created_at: string;
   updated_at: string;
   created_at_num: number;
@@ -52,13 +58,13 @@ export interface IArticlePopularEditorialEs {
   url: string;
   image: string;
   author: IAuthorArticleEditorial;
-  comment_count: number;
-  parent_category_slugs: string[];
-  parent_category: ICategoryArticleEditorial[];
-  category_slugs: string[];
-  category: ICategoryArticleEditorial[];
+  // comment_count: number;
+  // parent_category_slugs: string[];
+  // parent_category: ICategoryArticleEditorial[];
+  // category_slugs: string[];
+  // category: ICategoryArticleEditorial[];
   category_slug: string;
-  tag_slugs: string[];
+  // tag_slugs: string[];
   sort: number;
   created_at: string;
   updated_at: string;
@@ -71,9 +77,11 @@ interface ICategoryArticleEditorial {
 
 interface IAuthorArticleEditorial {
   id: number;
-  email: string;
+  email?: string;
   username: string;
   name: string;
+  image?: string;
+  bio?: string;
 }
 
 export interface IArticleDB {

@@ -1,27 +1,23 @@
 import { Injectable } from '@nestjs/common';
 
-import { TaxonomyService } from '../../taxonomy/taxonomy.service';
-import { ArticleElasticSearchService } from 'src/lib/elasticsearch/article/article.elasticsearch.service';
-import { ArticleHttpService } from 'src/lib/http-request/article/http-request.service';
-import { GoogleAnalyticService } from 'src/lib/google-analytic/google-analytic.service';
-// import { googleAnalyticPopularArticle } from '../../common/helpers/google-analytic';
-
-import { SyncDataRepository } from '../sync-data.repository';
-
-import { SyncDataMappingV1 } from './mappings/sync-data.mapping';
-
-import { mapEsToArticlePopular } from '../../article/v1/mappings/article.mapping';
-
-import { ArrangeCategoryDTO } from './dto/request.dto';
-import {
-  IArticleEditorialES,
-  IArticlePopularEditorialEs,
-} from '../../article/interfaces/article.interface';
 import { PostStatus } from 'src/common/enums/posts.enum';
-import { ITaxonomy } from 'src/modules/taxonomy/interfaces/taxonomy.interface';
 import { dayjs } from 'src/common/helpers/date';
 import { parseHtml } from 'src/common/helpers/html';
 import { SlugOrId } from 'src/common/custom-type/detail.type';
+
+import { ArticleElasticSearchService } from 'src/lib/elasticsearch/article/article.elasticsearch.service';
+import { ArticleHttpService } from 'src/lib/http-request/article/http-request.service';
+import { GoogleAnalyticService } from 'src/lib/google-analytic/google-analytic.service';
+
+import {
+  IArticleEditorialES,
+  IArticlePopularEditorialEs,
+} from 'src/modules/article/interfaces/article.interface';
+import { ITaxonomy } from 'src/modules/taxonomy/interfaces/taxonomy.interface';
+import { TaxonomyService } from '../../taxonomy/taxonomy.service';
+
+import { SyncDataMappingV1 } from './mappings/sync-data.mapping';
+import { SyncDataRepository } from '../sync-data.repository';
 
 @Injectable()
 export class SyncDataServiceV1 {
@@ -99,24 +95,24 @@ export class SyncDataServiceV1 {
         let articlesSchedule: IArticleEditorialES[] = [];
 
         for (const article of checkPublish) {
-          const taxonomyThumbnail =
-            await this.getTaxonomyThumbnailRenderContent(
-              article.ID,
-              article.post_name,
-              article.post_content,
-              false,
-            );
+          const mapContent = await this.getTaxonomyThumbnailRenderContent(
+            article.ID,
+            article.post_name,
+            article.post_content,
+            false,
+          );
 
-          if (taxonomyThumbnail.thumbnail) {
-            article['guid'] = taxonomyThumbnail.thumbnail;
+          if (mapContent.thumbnail) {
+            article['guid'] = mapContent.thumbnail;
           }
 
           const setArticlePublish = await this.mappingV1.mapDbToES(
             article,
-            taxonomyThumbnail.categories,
-            taxonomyThumbnail.tags,
-            taxonomyThumbnail.primary_category,
-            taxonomyThumbnail.rendered_content,
+            mapContent.categories,
+            mapContent.tags,
+            mapContent.primary_category,
+            mapContent.rendered_content,
+            mapContent.pages,
           );
 
           await this.elasticsearch.createOrUpdate(setArticlePublish);
@@ -149,23 +145,38 @@ export class SyncDataServiceV1 {
     });
 
     if (article) {
-      const taxonomyThumbnail = await this.getTaxonomyThumbnailRenderContent(
+      const mapContent = await this.getTaxonomyThumbnailRenderContent(
         article.ID,
         article.post_name,
         article.post_content,
         false,
       );
 
-      if (taxonomyThumbnail.thumbnail) {
-        article['guid'] = taxonomyThumbnail.thumbnail;
+      if (mapContent.thumbnail) {
+        article['guid'] = mapContent.thumbnail;
       }
+
+      const mediaTag = {
+        audioTags: article.post_content.match(/\[KNR_Player id=(.+?)\]/gi),
+        quizTag: article.post_content.match(/\[viralQuiz id=(.+?)\]/gi),
+      };
+
+      // const mediaId = {
+      //   audioIds: mediaTag.audioTags
+      //     ? extractAudioValues(mediaTag.audioTags)
+      //     : [],
+      //   quizIds: mediaTag.quizTag
+      //     ? extractAudioValues(mediaTag.quizTag)
+      //     : [],
+      // };
 
       const mapData = await this.mappingV1.mapDbToES(
         article,
-        taxonomyThumbnail.categories,
-        taxonomyThumbnail.tags,
-        taxonomyThumbnail.primary_category,
-        taxonomyThumbnail.rendered_content,
+        mapContent.categories,
+        mapContent.tags,
+        mapContent.primary_category,
+        mapContent.rendered_content,
+        mapContent.pages,
       );
 
       await this.elasticsearch.createOrUpdate(mapData);
@@ -175,7 +186,7 @@ export class SyncDataServiceV1 {
     return null;
   }
 
-  private async getTaxonomyThumbnailRenderContent(
+  private async mapDataContent(
     post_id: number,
     post_name: string,
     post_content: string,
@@ -186,22 +197,31 @@ export class SyncDataServiceV1 {
     tags: ITaxonomy[];
     thumbnail: string;
     rendered_content: string[];
+    pages: number;
   }> {
-    const [primaryCategoryId, thumbnail] = await Promise.all([
-      this.repository.getPrimaryCategoryId(post_id),
-      this.repository.getThumbnail(post_id),
-    ]);
+    // get image author
+    //set data quiz
+
+    //get primary category id
+    //jika ada lanjut => get thumbnail, get detail primary category, tags, categories,
+    //lanjut get meta user
+    //lanjut jika bukan popular maka get render wp, set data audio dan quiz, pages and current pages
+
+    const primaryCategoryId =
+      await this.repository.getPrimaryCategoryId(post_id);
 
     if (primaryCategoryId.length > 0 && primaryCategoryId[0]?.meta_value) {
-      const [primaryCategory, categories, tags] = await Promise.all([
+      const [primaryCategory, categories, tags, thumbnail] = await Promise.all([
         this.taxonomyService.getTaxonomy(
           Number(primaryCategoryId[0]?.meta_value),
         ),
         this.taxonomyService.getCategoriesByPostID(post_id),
         this.taxonomyService.getTagsByPostID(post_id),
+        this.repository.getThumbnail(post_id),
       ]);
 
       const renderedContent = [];
+      let pages = 1;
 
       if (!is_popular) {
         const renderWp = await this.articleHttpService.renderArticleWordpress(
@@ -210,6 +230,16 @@ export class SyncDataServiceV1 {
         );
 
         const parseData = parseHtml(renderWp);
+
+        //   [doc.rendered_content, doc.pages, doc.current_page] = await Promise.all([
+        //   data.querySelector("div#quiz-script")
+        //     ? data.querySelector("div#quiz-script").toString()
+        //     : "",
+        //   parseInt(
+        //     data.querySelector(".pages").childNodes[0].rawText,
+        //     parseInt(data.querySelector(".current_page").childNodes[0].rawText)
+        //   ),
+        // ]);
 
         if (parseData.querySelector('div#quiz-script')) {
           //parse data to string from WP
@@ -221,7 +251,7 @@ export class SyncDataServiceV1 {
         }
 
         if (parseData.querySelector('.pages')) {
-          const pages = parseInt(
+          pages = parseInt(
             parseData.querySelector('.pages').childNodes[0].rawText,
           );
 
@@ -250,6 +280,7 @@ export class SyncDataServiceV1 {
         tags: tags.data,
         thumbnail: thumbnail.guid,
         rendered_content: renderedContent,
+        pages,
       };
     }
 
