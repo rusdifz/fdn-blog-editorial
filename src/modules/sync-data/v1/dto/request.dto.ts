@@ -1,24 +1,12 @@
-import { Transform } from "class-transformer"
-import {  
-    IsNumber,  
-    IsNotEmpty
-} from "class-validator"
+import { IsOptional, IsString } from "class-validator"
+import { PaginationDTO } from "src/common/dto/pagination.dto"
 
-export class ArrangeCategoryDTO {
-    
-    @IsNotEmpty()
-    @IsNumber()
-    @Transform(({value}) => parseInt(value))
-    limit: number = 10
+export class QueryListSyncData extends PaginationDTO {
+    @IsOptional()
+    @IsString()
+    post_status: string
 
-    @IsNotEmpty()
-    @IsNumber()
-    @Transform(({value}) => parseInt(value))
-    page: number = 1
-
-    @IsNotEmpty()
-    // @IsNumber()
-    // @Transform(({value}) => parseInt(value))
-    category_id: number[]
-
+    @IsOptional()
+    @IsString()
+    post_date: string
 }
