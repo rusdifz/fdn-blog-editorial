@@ -40,6 +40,16 @@ export class ArticleElasticSearchService extends BaseElasticSearchRepository {
     );
   }
 
+  async resetArticlePopular() {
+    const body: ESBody = {
+      query: {
+        match_all: {},
+      },
+    };
+
+    return await this.deleteByQuery(this.indexEditorialPopular, body, 'doc');
+  }
+
   async findOneBySlug(slug: string): Promise<IArticleEditorialES> {
     const queryES = await this.esArticle.queryOneBySlug(slug);
 
@@ -59,33 +69,7 @@ export class ArticleElasticSearchService extends BaseElasticSearchRepository {
     return search.data.length > 0 ? search.data[0] : null;
   }
 
-  async findOneForPopular(slug: string): Promise<IArticleEditorialES> {
-    //exclude tag sponsored post
-    const queryES = await this.esArticle.queryOneForPopular(slug);
+  async find(){}
 
-    //append query to body
-    const body: any = {
-      query: queryES,
-      size: 1,
-    };
-
-    //search data
-    const search = await this.finds<IArticleEditorialES>(
-      this.indexEditorial,
-      body,
-      'data',
-    );
-
-    return search.data.length > 0 ? search.data[0] : null;
-  }
-
-  async resetAllPopular() {
-    const body: ESBody = {
-      query: {
-        match_all: {},
-      },
-    };
-
-    return await this.deleteByQuery(this.indexEditorialPopular, body, 'doc');
-  }
+ 
 }

@@ -3,7 +3,6 @@ import {
     Column, 
     PrimaryGeneratedColumn,
     OneToMany,
-    ManyToOne,
     JoinColumn 
 } from "typeorm";
 
@@ -35,26 +34,15 @@ export class WpTerms {
 }
 
 export abstract class TaxonomyJoinTable {
-    
     term_id?: number
-    
     name?: string
-    
     slug?: string
-    
     term_group?: number
-
     object_id?: number
-    
     term_taxonomy_id?: number
-    
     term_order?: number
-    
     taxonomy?: string 
-    
     description?: string 
-    
     parent?: number 
-    
     count?: number
 }

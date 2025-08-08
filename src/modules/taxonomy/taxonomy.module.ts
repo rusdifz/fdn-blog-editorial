@@ -1,13 +1,14 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
-import { TaxonomyRepository } from './taxonomy.repository';
-import { TaxonomyService } from './taxonomy.service';
-import { TaxonomyController } from './taxonomy.controller';
-
 import { WpTerms } from '../taxonomy/entities/terms.entity';
 import { WpTermTaxonomy } from '../taxonomy/entities/term-taxonomy.entity';
 import { WpTermRelationships } from '../taxonomy/entities/term-relationships.entity';
+
+import { TaxonomyRepository } from './taxonomy.repository';
+import { TaxonomyMappingv1 } from './mappings/taxonomy.mapping';
+import { TaxonomyServiceV1 } from './v1/taxonomy.service-v1';
+import { TaxonomyControllerV1 } from './v1/taxonomy.controller-v1';
 
 @Module({
   imports: [
@@ -19,9 +20,10 @@ import { WpTermRelationships } from '../taxonomy/entities/term-relationships.ent
   ],
   providers: [
     TaxonomyRepository,
-    TaxonomyService
+    TaxonomyMappingv1,
+    TaxonomyServiceV1
   ],
-  controllers: [TaxonomyController],
-  exports: [ TaxonomyService ]
+  controllers: [TaxonomyControllerV1],
+  exports: [ TaxonomyServiceV1 ]
 })
 export class TaxonomyModule {}
