@@ -1,7 +1,9 @@
 import { HttpException } from '@nestjs/common';
 import { ElasticsearchService } from '@nestjs/elasticsearch';
+import { ApiResponse } from '@elastic/elasticsearch';
+
 import { ESBody } from './elasticsearch.interface';
-import { mapDataList, mapDataOne } from './helper/map-list';
+import { mapDataList, mapDataOne } from './elasticsearch.helper';
 
 export class BaseElasticSearchRepository {
   constructor(private readonly elasticsearch: ElasticsearchService) {}
@@ -35,7 +37,6 @@ export class BaseElasticSearchRepository {
       const search = await this.elasticsearch.search({ index, body, type });
       return await mapDataList(search);
     } catch (error) {
-      console.log('err ES', error);
       throw new HttpException(error.meta.message, error.meta.statusCode);
     }
   }
@@ -64,7 +65,7 @@ export class BaseElasticSearchRepository {
     id: string,
     type: string,
     body: { [key: string]: any },
-  ): Promise<any> {
+  ): Promise<ApiResponse> {
     const inputData = await this.elasticsearch.index({
       index,
       type,
@@ -78,12 +79,12 @@ export class BaseElasticSearchRepository {
   }
 
   //function for delete data ES
-  async delete(index: string, id: string, type: string) {
+  async delete(index: string, id: string, type: string): Promise<ApiResponse> {
     const deleteId = await this.elasticsearch.delete({ index, id: id, type });
     return deleteId;
   }
 
-  async deleteByQuery(index: string, body: ESBody, type: string = 'doc') {
+  async deleteByQuery(index: string, body: ESBody, type: string = 'doc'): Promise<ApiResponse> {
     return await this.elasticsearch.deleteByQuery({ index, body, type });
   }
 }

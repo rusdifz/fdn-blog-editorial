@@ -16,7 +16,7 @@ spec:
     - uri:
         prefix: /app/v2/blog/sync-data/popular
     rewrite:
-      uri: /blog/sync-data/popular
+      uri: /blog/article/sync/popular
     route:
     - destination:
         host: {{ include "fdn-blog-editorial.fullname" . }}

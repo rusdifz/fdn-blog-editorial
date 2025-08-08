@@ -8,22 +8,14 @@ import {
   Repository,
 } from 'typeorm';
 
-import { WpPosts, WpPostMeta } from '../article/entities/posts.entity';
-
-// import { WpTerms } from '../taxonomy/entities/terms.entity';
-// import { WpTermTaxonomy } from '../taxonomy/entities/term-taxonomy.entity';
-// import { WpTermRelationships } from '../taxonomy/entities/term-relationships.entity';
-
-import { WpUsers } from 'src/modules/user/entities/user.entitty';
-
-import { WpYoastIndexable } from '../../common/entities/yoast.entity';
-
 import { PostStatus } from 'src/common/enums/posts.enum';
-import { dayjs } from 'src/common/helpers/date';
-import { ArrangeCategoryDTO } from './v1/dto/request.dto';
-import { IArticleDB } from '../article/interfaces/article.interface';
 import { BaseRepository } from 'src/common/repositories/base.repository';
-// import { SlugOrId } from '../../common/custom-type/detail.type';
+
+import { WpKnrPlayer } from 'src/common/entities/knr-player.entity';
+import { WpPosts, WpPostMeta } from '../article/entities/posts.entity';
+import { IArticleDB } from '../article/interfaces/article.interface';
+
+import { QueryListSyncData } from './v1/dto/request.dto';
 
 @Injectable()
 export class SyncDataRepository extends BaseRepository {
@@ -31,14 +23,13 @@ export class SyncDataRepository extends BaseRepository {
     @InjectRepository(WpPosts) private readonly posts: Repository<WpPosts>,
     @InjectRepository(WpPostMeta)
     private readonly postMeta: Repository<WpPostMeta>,
-    @InjectRepository(WpUsers) private readonly users: Repository<WpUsers>,
-    @InjectRepository(WpYoastIndexable)
-    private readonly yoast: Repository<WpYoastIndexable>,
+    @InjectRepository(WpKnrPlayer)
+    private readonly knrPlayer: Repository<WpKnrPlayer>,
   ) {
     super();
   }
 
-  async findOnePost(where: FindOptionsWhere<WpPosts>): Promise<WpPosts> {
+  async findPost(where: FindOptionsWhere<WpPosts>): Promise<WpPosts> {
     const query: FindOneOptions<WpPosts> = {
       select: {
         ID: true,
@@ -57,6 +48,7 @@ export class SyncDataRepository extends BaseRepository {
           user_nicename: true,
           user_login: true,
           display_name: true,
+          userMeta: true
         },
         yoast: {
           open_graph_title: true,
@@ -82,6 +74,11 @@ export class SyncDataRepository extends BaseRepository {
       where: {
         post_parent: 0,
         post_type: 'post',
+        author: {
+          userMeta: {
+            meta_key: 'description'
+          }
+        }
       },
     };
 
@@ -92,7 +89,7 @@ export class SyncDataRepository extends BaseRepository {
     return article;
   }
 
-  async findListPost(props: any) {
+  async findPostList(props: QueryListSyncData): Promise<WpPosts[]> {
     let query: FindManyOptions<WpPosts> = {
       select: {
         ID: true,
@@ -159,7 +156,7 @@ export class SyncDataRepository extends BaseRepository {
     return await this.posts.find(query);
   }
 
-  async getThumbnail(post_id: number): Promise<IArticleDB> {
+  async findThumbnailPost(post_id: number): Promise<IArticleDB> {
     const queryThumbnail = this.postMeta
       .createQueryBuilder('mt')
       .select('p.guid')
@@ -170,7 +167,7 @@ export class SyncDataRepository extends BaseRepository {
     return await queryThumbnail.getRawOne();
   }
 
-  async getPrimaryCategoryId(post_id: number): Promise<WpPostMeta[]> {
+  async findPrimaryCategoryIdPost(post_id: number): Promise<WpPostMeta[]> {
     const query: FindManyOptions<WpPostMeta> = {
       select: {
         meta_id: true,
@@ -189,125 +186,6 @@ export class SyncDataRepository extends BaseRepository {
     return await this.postMeta.find(query);
   }
 
-  async checkPostScheduled(): Promise<IArticleDB[]> {
-    console.log('date now', dayjs().format('YYYY-MM-DD HH:mm:ss'));
-
-    const queryList: FindManyOptions<WpPosts> = {
-      select: {
-        ID: true,
-        post_author: true,
-        post_name: true,
-        post_title: true,
-        post_content: true,
-        post_date: true,
-        post_modified: true,
-        post_excerpt: true,
-        post_date_gmt: true,
-        post_modified_gmt: true,
-      },
-      where: {
-        post_status: PostStatus.FUTURE_POST,
-        post_parent: 0,
-        post_type: 'post',
-        post_date: dayjs().format('YYYY-MM-DD HH:mm:ss'),
-      },
-      take: 10,
-      order: {
-        post_modified: 'DESC',
-      },
-    };
-
-    let findArticles = await this.posts.find(queryList);
-
-    let articles: IArticleDB[] = [];
-
-    if (findArticles) {
-      for (const article of findArticles) {
-        //query get author
-        const queryAuthor: FindOneOptions<WpUsers> = {
-          select: {
-            ID: true,
-            user_email: true,
-            user_nicename: true,
-            user_login: true,
-            display_name: true,
-          },
-          where: {
-            ID: article.post_author,
-          },
-        };
-
-        //query get meta value for primary category
-        const queryMetaPost: FindManyOptions<WpPostMeta> = {
-          select: {
-            meta_value: true,
-          },
-          where: {
-            post_id: article.ID,
-            meta_key: '_yoast_wpseo_primary_category',
-          },
-          order: {
-            meta_key: 'DESC',
-          },
-        };
-
-        //query for get data yoast SEO
-        const queryYoast: FindManyOptions<WpYoastIndexable> = {
-          select: {
-            open_graph_title: true,
-            open_graph_description: true,
-            open_graph_image_id: true,
-            open_graph_image_source: true,
-            open_graph_image_meta: true,
-            twitter_title: true,
-            twitter_image: true,
-            twitter_description: true,
-            twitter_image_id: true,
-            twitter_image_source: true,
-            title: true,
-            description: true,
-            created_at: true,
-            updated_at: true,
-          },
-          where: {
-            object_id: article.ID,
-          },
-          order: {
-            id: 'DESC',
-          },
-        };
-
-        //query for get featured image
-        const queryThumbnail = this.postMeta
-          .createQueryBuilder('mt')
-          .select('p.guid as image')
-          .innerJoin(WpPosts, 'p', 'p.ID = mt.meta_value')
-          .where('mt.post_id = :id', { id: article.ID })
-          .andWhere('mt.meta_key = :meta_key', { meta_key: '_thumbnail_id' });
-
-        //execute query author, meta value, thumbnail
-        const [author, metaPost, thumbnail, yoast] = await Promise.all([
-          this.users.findOne(queryAuthor),
-          this.postMeta.find(queryMetaPost),
-          queryThumbnail.getRawOne(),
-          this.yoast.find(queryYoast),
-        ]);
-
-        article.guid = thumbnail[0] ? thumbnail.image : '';
-
-        Object.assign(article, {
-          author,
-          yoast: yoast[0],
-          primary_category_id: Number(metaPost[0].meta_value),
-        });
-
-        articles.push(article);
-      }
-    }
-
-    return articles;
-  }
-
   async changeStatusPublishFuturePost(post_id: number) {
     const queryUpdate = this.posts
       .createQueryBuilder()
@@ -320,249 +198,48 @@ export class SyncDataRepository extends BaseRepository {
     return await queryUpdate.execute();
   }
 
-  async findForArrangeCat(post_id: number) {
-    const queryList: FindOneOptions<WpPosts> = {
+  async findAudioPost(ids: number[]): Promise<Object[]>{
+
+    const query: FindManyOptions<WpKnrPlayer> = {
       select: {
-        ID: true,
-        post_author: true,
-        post_name: true,
-        post_title: true,
-        post_content: true,
-        post_date: true,
-        post_modified: true,
-        post_excerpt: true,
-        post_date_gmt: true,
-        post_modified_gmt: true,
+        id: true,
+        data: true
       },
       where: {
-        post_status: PostStatus.PUBLISH,
-        post_parent: 0,
-        post_type: 'post',
-        ID: post_id,
-      },
-    };
-
-    let article = await this.posts.findOne(queryList);
-
-    if (article) {
-      //query get author
-      const queryAuthor: FindOneOptions<WpUsers> = {
-        select: {
-          ID: true,
-          user_email: true,
-          user_nicename: true,
-          user_login: true,
-          display_name: true,
-        },
-        where: {
-          ID: article.post_author,
-        },
-      };
-
-      //query get meta value for primary category
-      const queryMetaPost: FindManyOptions<WpPostMeta> = {
-        select: {
-          meta_value: true,
-        },
-        where: {
-          post_id: article.ID,
-          meta_key: '_yoast_wpseo_primary_category',
-        },
-        order: {
-          meta_key: 'DESC',
-        },
-      };
-
-      //query for get data yoast SEO
-      const queryYoast: FindManyOptions<WpYoastIndexable> = {
-        select: {
-          open_graph_title: true,
-          open_graph_description: true,
-          open_graph_image_id: true,
-          open_graph_image_source: true,
-          open_graph_image_meta: true,
-          twitter_title: true,
-          twitter_image: true,
-          twitter_description: true,
-          twitter_image_id: true,
-          twitter_image_source: true,
-          description: true,
-          created_at: true,
-          updated_at: true,
-        },
-        where: {
-          object_id: article.ID,
-        },
-        order: {
-          id: 'DESC',
-        },
-      };
-
-      //query for get featured image
-      const queryThumbnail = this.postMeta
-        .createQueryBuilder('mt')
-        .select('p.guid as image')
-        .innerJoin(WpPosts, 'p', 'p.ID = mt.meta_value')
-        .where('mt.post_id = :id', { id: article.ID })
-        .andWhere('mt.meta_key = :meta_key', { meta_key: '_thumbnail_id' });
-
-      //execute query author, meta value, thumbnail
-      const [author, metaPost, thumbnail, yoast] = await Promise.all([
-        this.users.findOne(queryAuthor),
-        this.postMeta.find(queryMetaPost),
-        queryThumbnail.getRawOne(),
-        this.yoast.find(queryYoast),
-      ]);
-
-      console.log('yoast', yoast);
-
-      article.guid = thumbnail ? thumbnail.image : '';
-
-      Object.assign(article, {
-        author,
-        yoast: yoast[0],
-        primary_category_id: Number(metaPost[0].meta_value),
-      });
-
-      // articles.push(article)
-      return article;
-    }
-
-    return null;
-    // return articles
-  }
-
-  async findArticleByCategoryId(props: ArrangeCategoryDTO) {
-    const queryList: FindManyOptions<WpPosts> = {
-      select: {
-        ID: true,
-        post_author: true,
-        post_name: true,
-        post_title: true,
-        post_content: true,
-        post_date: true,
-        post_modified: true,
-        post_excerpt: true,
-        post_date_gmt: true,
-        post_modified_gmt: true,
-        term_relationships: {
-          object_id: true,
-          term_taxonomy_id: true,
-          term_taxonomy: {
-            taxonomy: true,
-          },
-        },
-        author: {
-          ID: true,
-          user_email: true,
-          user_nicename: true,
-          user_login: true,
-          display_name: true,
-        },
-      },
-      relations: {
-        term_relationships: {
-          term_taxonomy: true,
-        },
-        author: true,
-      },
-      where: {
-        post_status: PostStatus.PUBLISH,
-        post_parent: 0,
-        post_type: 'post',
-        term_relationships: {
-          term_taxonomy_id: In(props.category_id),
-          term_taxonomy: {
-            taxonomy: 'category',
-          },
-        },
-      },
-      order: {
-        post_modified: 'DESC',
-      },
-      take: props.limit,
-      skip: (props.page - 1) * props.limit,
-    };
-
-    const findArticles = await this.posts.find(queryList);
-
-    let articles: IArticleDB[] = [];
-
-    if (findArticles) {
-      for (const article of findArticles) {
-        //query get meta value for primary category
-        const queryMetaPost: FindManyOptions<WpPostMeta> = {
-          select: {
-            meta_value: true,
-          },
-          where: {
-            post_id: article.ID,
-            meta_key: '_yoast_wpseo_primary_category',
-          },
-          order: {
-            meta_key: 'DESC',
-          },
-        };
-
-        //query for get data yoast SEO
-        const queryYoast: FindManyOptions<WpYoastIndexable> = {
-          select: {
-            open_graph_title: true,
-            open_graph_description: true,
-            open_graph_image_id: true,
-            open_graph_image_source: true,
-            open_graph_image_meta: true,
-            twitter_title: true,
-            twitter_image: true,
-            twitter_description: true,
-            twitter_image_id: true,
-            twitter_image_source: true,
-            title: true,
-            description: true,
-            created_at: true,
-            updated_at: true,
-          },
-          where: {
-            object_id: article.ID,
-          },
-          order: {
-            id: 'DESC',
-          },
-        };
-
-        //query for get featured image
-        const queryThumbnail = this.postMeta
-          .createQueryBuilder('mt')
-          .select('p.guid as image')
-          .innerJoin(WpPosts, 'p', 'p.ID = mt.meta_value')
-          .where('mt.post_id = :id', { id: article.ID })
-          .andWhere('mt.meta_key = :meta_key', { meta_key: '_thumbnail_id' });
-
-        // //execute query author, meta value, thumbnail
-        // const [metaPost, thumbnail, yoast] = await Promise.all([
-        //     this.postMeta.find(queryMetaPost),
-        //     queryThumbnail.getRawOne(),
-        //     this.yoast.find(queryYoast)
-        // ])
-
-        //execute query author, meta value, thumbnail
-        const [thumbnail, yoast] = await Promise.all([
-          queryThumbnail.getRawOne(),
-          this.yoast.find(queryYoast),
-        ]);
-
-        article.guid = thumbnail ? thumbnail.image : '';
-
-        Object.assign(article, {
-          yoast: yoast[0],
-          // primary_category_id: Number(metaPost[0].meta_value)
-          primary_category_id: 1041,
-        });
-
-        articles.push(article);
+        id: In(ids)
       }
     }
 
-    return articles;
+    const findData = await this.knrPlayer.find(query)
+
+    return findData.length > 0 ? findData.map((dt:any)=>{ 
+      
+      let detailAudio:any = {}
+
+      for (const key in dt.data) {
+        if(key === 'audio') {
+         for (const childKey in dt.data[key]) {
+          detailAudio = dt.data[key][childKey]
+          detailAudio['id'] = childKey
+         }
+          
+        }
+      }
+
+      return {
+        "playlist": dt.data.playlist,
+        "skin": dt.data.skin,
+        "author": detailAudio.author,
+        "volume": detailAudio.volume,
+        "id": dt.id,
+        "src": detailAudio.src.includes('https') ? detailAudio.src : detailAudio.src.replace('http', 'https'),
+        "autoplay": detailAudio.autoplay === 'false' ? false : true,
+        "image": detailAudio.image.includes('https:') || detailAudio.image.includes('http:') ? detailAudio.image : 'https:' + detailAudio.image,
+        "title": detailAudio.title,
+        "info": detailAudio.info
+      }
+
+     }) : []
   }
+  
 }

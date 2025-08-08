@@ -9,14 +9,27 @@ import { CommonHeaders } from 'src/common/decorators/header.decorator';
 import { SyncDataServiceV1 } from './sync-data.service-v1';
 
 // @Controller('sync-data')
-@Controller({ path: 'article/sync', version: '1' })
+@Controller({ path: 'sync/article', version: '1' })
 @ApiTags('Sync Data')
 export class SyncDataControllerV1 {
   constructor(private readonly service: SyncDataServiceV1) {}
 
+  //sync per slug or id
+  @ApiOperation({
+    summary: 'Endpoint Sync Article to Elasticsearch',
+    description: 'Endpoint Sync Article to Elasticsearch by Slug or Id',
+  })
+  // @ApiOkResponse(swgSyncDataArticleV1OK)
+  @CommonHeaders()
+  @UseGuards(HeaderGuard)
+  @Get(':slug_or_id')
+  async syncDbToEsArticle(@Param(':slug_or_id') slugorid: SlugOrId) {
+    return await this.service.syncArticleBySlugOrId(slugorid);
+  }
+
   @ApiOperation({
     summary: 'Endpoint Sync Scheduled Article to Elasticsearch',
-    description: 'Endpoint Sync Scheduled Article  to Elasticsearch',
+    description: 'Endpoint Sync Scheduled Article to Elasticsearch',
   })
   @Get('future-post')
   async cronPublishPostScheduled() {
@@ -32,16 +45,5 @@ export class SyncDataControllerV1 {
     return await this.service.syncPopularArticle();
   }
 
-  //sync per slug or id
-  @ApiOperation({
-    summary: 'Endpoint Sync Article to Elasticsearch',
-    description: 'Endpoint Sync Article to Elasticsearch by Slug or Id',
-  })
-  // @ApiOkResponse(swgSyncDataArticleV1OK)
-  @CommonHeaders()
-  @UseGuards(HeaderGuard)
-  @Get('article/:slug_or_id')
-  async syncDbToEsArticle(@Param(':slug_or_id') slugorid: SlugOrId) {
-    return await this.service.syncDBToES(slugorid);
-  }
+  
 }
