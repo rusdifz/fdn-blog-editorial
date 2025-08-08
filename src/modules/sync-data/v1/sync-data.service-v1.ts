@@ -15,7 +15,7 @@ import {
   MapDataContent,
 } from 'src/modules/article/interfaces/article.interface';
 
-import { TaxonomyService } from '../../taxonomy/taxonomy.service';
+import { TaxonomyService } from '../../taxonomy/v1/taxonomy.service-v1';
 
 import { SyncDataMappingV1 } from './mappings/sync-data.mapping';
 import { SyncDataRepository } from '../sync-data.repository';
