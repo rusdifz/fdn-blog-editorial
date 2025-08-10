@@ -11,7 +11,13 @@ import { BaseElasticSearchRepository } from '../elasticsearch.repository';
 import { ArticleElasticSearchRepository } from './article.elasticsearch.repository';
 import { SlugOrId } from 'src/common/custom-type/detail.type';
 
-import { ReqQueryArticleListDTO } from 'src/modules/article/v1/dto/request.dto';
+import {
+  ReqGetQueryArticleListByCategoryDTO,
+  ReqGetQueryArticleListByTagDTO,
+  ReqGetQueryArticleListDTO,
+  ReqGetQueryArticlePopularDTO,
+  ReqGetQueryArticleReviewPageDTO,
+} from 'src/modules/article/v1/dto/request.dto';
 
 @Injectable()
 export class ArticleElasticSearchService extends BaseElasticSearchRepository {
@@ -81,7 +87,7 @@ export class ArticleElasticSearchService extends BaseElasticSearchRepository {
       );
 
       //append query to body
-      const body: any = {
+      const body: ESBody = {
         query: queryES,
         size: 1,
       };
@@ -106,7 +112,7 @@ export class ArticleElasticSearchService extends BaseElasticSearchRepository {
   }
 
   async findList(
-    props: ReqQueryArticleListDTO,
+    props: ReqGetQueryArticleListDTO,
   ): Promise<{ data: IArticleEditorialES[]; count: number }> {
     let queryES: ESQuery;
 
@@ -118,7 +124,142 @@ export class ArticleElasticSearchService extends BaseElasticSearchRepository {
     //setup sort & pagination
     const [paginate, sort] = await Promise.all([
       this.paginate((props.page - 1) * props.limit, props.limit),
-      this.sort('created_at.keyword', 'DESC'),
+      this.sort(props.sort, props.order),
+    ]);
+
+    //append query, pagination & sort to body
+    const esBody: ESBody = {
+      query: queryES,
+      ...paginate,
+      ...sort,
+    };
+
+    return await this.finds<IArticleEditorialES>(
+      this.indexEditorial,
+      esBody,
+      'data',
+    );
+  }
+
+  async findPopular(
+    props: ReqGetQueryArticlePopularDTO,
+  ): Promise<{ data: IArticlePopularEditorialEs[]; count: number }> {
+    //setup sort & pagination
+    const [paginate, sort] = await Promise.all([
+      this.paginate((props.page - 1) * props.limit, props.limit),
+      this.sort('sort', 'ASC'),
+    ]);
+
+    //append query, pagination & sort to body
+    const esBody: ESBody = {
+      ...paginate,
+      ...sort,
+    };
+
+    return await this.finds<IArticlePopularEditorialEs>(
+      this.indexEditorialPopular,
+      esBody,
+      'data',
+    );
+  }
+
+  async findSynergyMedia(): Promise<IArticleEditorialES[]> {
+    const page = 1;
+    const limit = 2;
+
+    const queryES = await this.elasticsearchRepository.querySynergyMedia();
+
+    const [paginate, sort] = await Promise.all([
+      this.paginate((page - 1) * limit, limit),
+      this.sort('updated_at.keyword', 'DESC'),
+    ]);
+
+    //append query, pagination & sort to body
+    const esBody: ESBody = {
+      query: queryES,
+      ...paginate,
+      ...sort,
+    };
+
+    //search data
+    const search = await this.finds<IArticleEditorialES>(
+      this.indexEditorial,
+      esBody,
+      'data',
+    );
+
+    return search.data;
+  }
+
+  async findByTag(
+    props: ReqGetQueryArticleListByTagDTO,
+    tag_slug: string,
+  ): Promise<{ data: IArticleEditorialES[]; count: number }> {
+    const queryES = await this.elasticsearchRepository.queryTagSlug(tag_slug);
+
+    //setup sort & pagination
+    const [paginate, sort] = await Promise.all([
+      this.paginate((props.page - 1) * props.limit, props.limit),
+      this.sort(props.sort, props.order),
+    ]);
+
+    //append query, pagination & sort to body
+    const esBody: ESBody = {
+      query: queryES,
+      ...paginate,
+      ...sort,
+    };
+
+    return await this.finds<IArticleEditorialES>(
+      this.indexEditorial,
+      esBody,
+      'data',
+    );
+  }
+
+  async findArticleReview(
+    props: ReqGetQueryArticleReviewPageDTO,
+  ): Promise<{ data: IArticleEditorialES[]; count: number }> {
+    const queryES =
+      await this.elasticsearchRepository.queryArticleReview(props);
+
+    //setup sort & pagination
+    const [paginate, sort] = await Promise.all([
+      this.paginate((props.page - 1) * props.limit, props.limit),
+      this.sort(props.sort, props.order),
+    ]);
+
+    //append query, pagination & sort to body
+    const esBody: ESBody = {
+      query: queryES,
+      ...paginate,
+      ...sort,
+    };
+
+    if (props.search && props.search !== '') {
+      delete esBody.sort;
+    }
+
+    return await this.finds<IArticleEditorialES>(
+      this.indexEditorial,
+      esBody,
+      'data',
+    );
+  }
+
+  async findByCategory(
+    props: ReqGetQueryArticleListByCategoryDTO,
+    category_slug: string,
+  ): Promise<{ data: IArticleEditorialES[]; count: number }> {
+    const queryES = await this.elasticsearchRepository.queryCategorySlug(
+      props,
+      category_slug,
+    );
+
+    //setup sort & pagination
+    const [paginate, sort] = await Promise.all([
+      this.paginate((props.page - 1) * props.limit, props.limit),
+      this.sort(props.sort, props.order),
     ]);
 
     //append query, pagination & sort to body

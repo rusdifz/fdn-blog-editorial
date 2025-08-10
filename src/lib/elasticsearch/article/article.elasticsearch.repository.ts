@@ -1,6 +1,10 @@
 import { dayjs } from 'src/common/helpers/date';
 
-import { ReqQueryArticleListDTO } from 'src/modules/article/v1/dto/request.dto';
+import {
+  ReqGetQueryArticleListByCategoryDTO,
+  ReqGetQueryArticleListDTO,
+  ReqGetQueryArticleReviewPageDTO,
+} from 'src/modules/article/v1/dto/request.dto';
 
 import { ESQuery } from '../elasticsearch.interface';
 import { validateKeyword } from '../elasticsearch.helper';
@@ -46,7 +50,7 @@ export class ArticleElasticSearchRepository {
     return query;
   }
 
-  async queryList(props: ReqQueryArticleListDTO): Promise<ESQuery> {
+  async queryList(props: ReqGetQueryArticleListDTO): Promise<ESQuery> {
     const query: ESQuery = {
       bool: {
         must: [],
@@ -88,7 +92,9 @@ export class ArticleElasticSearchRepository {
     return query;
   }
 
-  async queryListWithSearch(props: ReqQueryArticleListDTO): Promise<ESQuery> {
+  async queryListWithSearch(
+    props: ReqGetQueryArticleListDTO,
+  ): Promise<ESQuery> {
     const oneMonth = await dayjs()
       .subtract(30, 'days')
       .format('YYYY-MM-DD HH:mm:ss');
@@ -205,6 +211,98 @@ export class ArticleElasticSearchRepository {
     if (props.cat_slug) {
       query.function_score.query.bool.must.push({
         terms: { category_slugs: [props.cat_slug] },
+      });
+    }
+
+    return query;
+  }
+
+  async querySynergyMedia(): Promise<ESQuery> {
+    const query: ESQuery = {
+      bool: {
+        must: [
+          {
+            match_phrase: { tag_slugs: 'sister_site_spotlight' },
+          },
+          {
+            range: {
+              'updated_at.keyword': {
+                gte: dayjs().add(-2, 'day'),
+                format: 'YYYY-MM-DD HH:mm:ss',
+              },
+            },
+          },
+        ],
+      },
+    };
+
+    return query;
+  }
+
+  async queryTagSlug(tag_slug: string): Promise<ESQuery> {
+    const query: ESQuery = {
+      bool: {
+        must: [
+          {
+            match: { tag_slugs: tag_slug.trim().replace(/-/g, '_') },
+          },
+        ],
+      },
+    };
+
+    return query;
+  }
+
+  async queryArticleReview(
+    props: ReqGetQueryArticleReviewPageDTO,
+  ): Promise<ESQuery> {
+    const query: ESQuery = {
+      bool: {
+        must: [
+          {
+            match: { tag_slugs: 'review' },
+          },
+        ],
+        must_not: [
+          {
+            match: { tag_slugs: 'quiz' },
+          },
+        ],
+      },
+    };
+
+    if (props.cat_slug) {
+      query.bool.must.push({
+        match: { tag_slugs: [props.cat_slug] },
+      });
+    }
+
+    if (props.search && props.search !== '') {
+      query['prefix'] = {
+        match: { title: props.search },
+      };
+    }
+
+    return query;
+  }
+
+  async queryCategorySlug(
+    props: ReqGetQueryArticleListByCategoryDTO,
+    category_slug: string,
+  ): Promise<ESQuery> {
+    const query: ESQuery = {
+      bool: {
+        must: [
+          {
+            match: { category_slugs: category_slug.trim().replace(/-/g, '_') },
+          },
+        ],
+      },
+    };
+
+    if (props.tag) {
+      query.bool.must.push({
+        match: { tag_slugs: props.tag },
       });
     }
 

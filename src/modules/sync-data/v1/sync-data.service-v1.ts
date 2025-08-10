@@ -55,35 +55,6 @@ export class SyncDataServiceV1 {
           await this.elasticsearch.createOrUpdatePopular(mapData);
           articles.push(mapData);
         }
-
-        const article = await this.repository.findPost({
-          post_status: PostStatus.PUBLISH,
-          post_name: slug,
-        });
-
-        if (article) {
-          const mapContent = await this.mapDataContent(
-            article.ID,
-            article.post_name,
-            article.post_content,
-            true,
-          );
-
-          if (mapContent.thumbnail) {
-            article['guid'] = mapContent.thumbnail;
-          }
-
-          mapContent.tags;
-          const mapData = await this.mappingV1.mapDbToEsPopular(
-            article,
-            mapContent.categories,
-            index + 1,
-          );
-
-          await this.elasticsearch.createOrUpdatePopular(mapData);
-
-          articles.push(mapData);
-        }
       }
 
       await this.articleHttpService.clearCacheFe();
