@@ -98,4 +98,29 @@ export class ArticleMappingV1 {
 
     return resp;
   }
+
+  async mapDbToResArticleOld(db: any[]): Promise<any[]> {
+    const resp = db.map((dt) => {
+      dt.thumbnail = dt.thumbnail.replace('http://', 'https://');
+
+      dt['url'] = (
+        dt.guid.substr(0, dt.guid.lastIndexOf('/')) +
+        '/blog' +
+        '/' +
+        dt.date_slug +
+        '/' +
+        dt.post_name
+      ).replace('http://', 'https://');
+
+      dt['thumbsquare'] = (
+        dt.thumbnail.substr(0, dt.thumbnail.lastIndexOf('.')) +
+        '-150x150' +
+        dt.thumbnail.substr(dt.thumbnail.lastIndexOf('.'))
+      ).replace('http://', 'https://');
+
+      return dt;
+    });
+
+    return resp;
+  }
 }

@@ -102,7 +102,7 @@ export class SyncDataMappingV1 {
       content: postEntity.post_content,
       rendered_content: mapContent.rendered_content,
       audio: mapContent.audio,
-      quiz: [],
+      quiz: mapContent.quiz,
       image: getImageUrl(postEntity.guid),
       parent_category_slugs: [mapContent.primary_category.slug],
       category_slugs: mapContent.categories.map((dt) => {

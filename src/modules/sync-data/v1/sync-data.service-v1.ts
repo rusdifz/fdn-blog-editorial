@@ -163,10 +163,12 @@ export class SyncDataServiceV1 {
         this.repository.findThumbnailPost(post_id),
       ]);
 
-      const renderedContent = [];
       let pages = 1;
       let currentPage = 1;
-      let audio = null;
+
+      const renderedContent = [];
+      const audio = [];
+      const quiz = [];
 
       if (!is_popular) {
         const renderWp = await this.articleHttpService.renderArticleWordpress(
@@ -215,24 +217,20 @@ export class SyncDataServiceV1 {
           parseData.querySelector('.current_page').childNodes[0].rawText,
         );
 
-        const mediaTag = {
-          audioTags: post_content.match(/\[KNR_Player id=(.+?)\]/gi),
-          quizTag: post_content.match(/\[viralQuiz id=(.+?)\]/gi),
-        };
+        if (post_content.match(/\[KNR_Player id=(.+?)\]/gi)) {
+          const audioIds = extractAudioValues(
+            post_content.match(/\[KNR_Player id=(.+?)\]/gi).toString(),
+          );
 
-        const mediaId = {
-          audioIds: mediaTag.audioTags
-            ? extractAudioValues(mediaTag.audioTags.toString())
-            : [],
-          quizIds: mediaTag.quizTag
-            ? extractAudioValues(mediaTag.quizTag.toString())
-            : [],
-        };
+          audio.push(await this.repository.findAudioPost(audioIds));
+        }
 
-        audio =
-          mediaId.audioIds.length > 0
-            ? await this.repository.findAudioPost(mediaId.audioIds)
-            : [];
+        if (post_content.match(/\[viralQuiz id=(.+?)\]/gi)) {
+          // const quizIds = extractAudioValues(
+          //   post_content.match(/\[viralQuiz id=(.+?)\]/gi).toString(),
+          // );
+          // quiz.push(await findQuiz(quizIds.map((x) => (isNaN(+x) ? +x : 0))))
+        }
       }
 
       return {
@@ -244,6 +242,7 @@ export class SyncDataServiceV1 {
         pages,
         current_page: currentPage,
         audio,
+        quiz,
       };
     }
 

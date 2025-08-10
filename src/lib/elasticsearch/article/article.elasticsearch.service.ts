@@ -12,7 +12,9 @@ import { ArticleElasticSearchRepository } from './article.elasticsearch.reposito
 import { SlugOrId } from 'src/common/custom-type/detail.type';
 
 import {
+  ReqGetQueryArticleListByAuthorDTO,
   ReqGetQueryArticleListByCategoryDTO,
+  ReqGetQueryArticleListByDateDTO,
   ReqGetQueryArticleListByTagDTO,
   ReqGetQueryArticleListDTO,
   ReqGetQueryArticlePopularDTO,
@@ -260,6 +262,60 @@ export class ArticleElasticSearchService extends BaseElasticSearchRepository {
     const [paginate, sort] = await Promise.all([
       this.paginate((props.page - 1) * props.limit, props.limit),
       this.sort(props.sort, props.order),
+    ]);
+
+    //append query, pagination & sort to body
+    const esBody: ESBody = {
+      query: queryES,
+      ...paginate,
+      ...sort,
+    };
+
+    return await this.finds<IArticleEditorialES>(
+      this.indexEditorial,
+      esBody,
+      'data',
+    );
+  }
+
+  async findByAuthor(
+    props: ReqGetQueryArticleListByAuthorDTO,
+    author: string,
+  ): Promise<{ data: IArticleEditorialES[]; count: number }> {
+    const queryES = await this.elasticsearchRepository.queryByAuthor(
+      props,
+      author,
+    );
+
+    //setup sort & pagination
+    const [paginate, sort] = await Promise.all([
+      this.paginate((props.page - 1) * props.limit, props.limit),
+      this.sort(props.sort, props.order),
+    ]);
+
+    //append query, pagination & sort to body
+    const esBody: ESBody = {
+      query: queryES,
+      ...paginate,
+      ...sort,
+    };
+
+    return await this.finds<IArticleEditorialES>(
+      this.indexEditorial,
+      esBody,
+      'data',
+    );
+  }
+
+  async findByDate(
+    props: ReqGetQueryArticleListByDateDTO,
+  ): Promise<{ data: IArticleEditorialES[]; count: number }> {
+    const queryES = await this.elasticsearchRepository.queryByDate(props);
+
+    //setup sort & pagination
+    const [paginate, sort] = await Promise.all([
+      this.paginate((props.page - 1) * props.limit, props.limit),
+      this.sort(props.sort, 'ASC'),
     ]);
 
     //append query, pagination & sort to body

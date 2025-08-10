@@ -28,7 +28,7 @@ export class ResArticleV1 implements IArticleEditorialES {
   audio?: any[];
 
   @ApiProperty()
-  quiz?: [];
+  quiz?: any[];
 
   @ApiProperty()
   image: string;

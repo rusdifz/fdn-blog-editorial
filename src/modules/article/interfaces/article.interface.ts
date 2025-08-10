@@ -15,7 +15,7 @@ export interface IArticleEditorialES {
   content: string;
   rendered_content: string[];
   audio?: any[];
-  quiz?: [];
+  quiz?: any[];
   image: string;
   parent_category_slugs: string[];
   category_slugs: string[];
@@ -101,9 +101,10 @@ export interface MapDataContent {
   primary_category: ITaxonomy;
   categories: ITaxonomy[];
   tags: ITaxonomy[];
-  thumbnail: string;
+  thumbnail?: string;
   rendered_content: string[];
   pages: number;
   current_page: number;
-  audio: any;
+  audio: any[];
+  quiz?: any[];
 }
