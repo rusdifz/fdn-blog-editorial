@@ -1,8 +1,15 @@
 import { Injectable } from '@nestjs/common';
-import { IArticleEditorialES } from '../../interfaces/article.interface';
-import { ResArticleListV1 } from '../dto/response.dto';
+import {
+  IArticleEditorialES,
+  IArticlePopularEditorialEs,
+} from '../../interfaces/article.interface';
+import {
+  ResArticleListV1,
+  ResArticleSynergyMediaV1,
+} from '../dto/response.dto';
 
 import { generateCat } from '../../helper/article.helper';
+import { dayjs } from 'src/common/helpers/date';
 
 @Injectable()
 export class ArticleMappingV1 {
@@ -28,16 +35,64 @@ export class ArticleMappingV1 {
         },
         parent_category_slugs: dt.parent_category_slugs,
         category_slugs: dt.category_slugs,
-        tag_slugs: dt.tag_slugs,
-        category:
-          dt.category_slugs.length > 0 ? generateCat(dt.category_slugs) : [],
+        category_slug: dt.category_slugs.length > 0 ? dt.category_slugs[0] : '',
         parent_category:
           dt.parent_category_slugs.length > 0
             ? generateCat(dt.parent_category_slugs)
             : [],
-        category_slug: dt.category_slugs.length > 0 ? dt.category_slugs[0] : '',
+        category:
+          dt.category_slugs.length > 0 ? generateCat(dt.category_slugs) : [],
+        tag_slugs: dt.tag_slugs,
         created_at: dt.created_at,
         updated_at: dt.updated_at,
+      };
+    });
+
+    return resp;
+  }
+
+  async mapEsToArticleSynergyMedia(
+    data: IArticleEditorialES[],
+  ): Promise<ResArticleSynergyMediaV1[]> {
+    const resp: ResArticleSynergyMediaV1[] = data.map((dt) => {
+      return {
+        id: dt.id,
+        title: dt.title,
+        slug: dt.slug,
+        image: dt.image,
+        primary_category: {
+          name: dt.parent_category_slugs[0].replace(/_/g, ' '),
+          slug: dt.parent_category_slugs[0],
+        },
+        url: {
+          article: `/${dayjs(dt.created_at).format('YYYY/MM/DD')}/${dt.slug}`,
+          category: `/category/${dt.parent_category_slugs[0]}`,
+        },
+        created_at: dt.created_at,
+      };
+    });
+
+    return resp;
+  }
+
+  async mapEsPopularToArticleSynergyMedia(
+    data: IArticlePopularEditorialEs[],
+  ): Promise<ResArticleSynergyMediaV1[]> {
+    const resp: ResArticleSynergyMediaV1[] = data.map((dt) => {
+      return {
+        id: dt.id,
+        title: dt.title,
+        slug: dt.slug,
+        image: dt.image,
+        primary_category: {
+          name: dt.parent_category_slugs[0].replace(/_/g, ' '),
+          slug: dt.parent_category_slugs[0],
+        },
+        url: {
+          article: `/${dayjs(dt.created_at).format('YYYY/MM/DD')}/${dt.slug}`,
+          category: `/category/${dt.parent_category_slugs[0]}`,
+        },
+        created_at: dt.created_at,
       };
     });
 

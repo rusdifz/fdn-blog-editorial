@@ -137,35 +137,6 @@ export class SyncDataMappingV1 {
     };
   }
 
-  async mapDbToEsPopular(
-    postEntity: WpPosts,
-    categories: ITaxonomy[],
-    sort: number,
-  ): Promise<IArticlePopularEditorialEs> {
-    return {
-      id: Number(postEntity.ID),
-      slug: postEntity.post_name,
-      title: postEntity.post_title,
-      excerpt: postEntity.post_excerpt,
-      url:
-        process.env.BLOG_HOSTNAME +
-        '/blog/' +
-        dayjs(postEntity.post_date).format('YYYY/MM/DD') +
-        '/' +
-        postEntity.post_name,
-      image: getImageUrl(postEntity.guid),
-      author: {
-        id: Number(postEntity.author.ID),
-        username: postEntity.author.user_login,
-        name: postEntity.author.display_name,
-      },
-      category_slug: categories.length > 0 ? categories[0].slug : '',
-      sort,
-      created_at: dayjs(postEntity.post_date).toISOString(),
-      updated_at: dayjs(postEntity.post_modified).toISOString(),
-    };
-  }
-
   async mapToEsPopular(
     dt: IArticleEditorialES,
     sort: number,
@@ -187,6 +158,7 @@ export class SyncDataMappingV1 {
         username: dt.author.username,
         name: dt.author.name,
       },
+      parent_category_slugs: dt.parent_category_slugs,
       category_slug: dt.category_slugs[0],
       sort,
       created_at: dayjs(dt.created_at).toISOString(),

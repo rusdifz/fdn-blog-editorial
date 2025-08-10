@@ -57,6 +57,7 @@ export interface IArticlePopularEditorialEs {
   url: string;
   image: string;
   author: IAuthorEditorial;
+  parent_category_slugs: string[];
   category_slug: string;
   sort: number;
   created_at: string;

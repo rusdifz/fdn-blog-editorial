@@ -1,5 +1,8 @@
 import { IAuthorEditorial } from 'src/modules/user/interfaces/user.interface';
-import { IArticleEditorialES } from '../../interfaces/article.interface';
+import {
+  IArticleEditorialES,
+  IArticlePopularEditorialEs,
+} from '../../interfaces/article.interface';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class ResArticleV1 implements IArticleEditorialES {
@@ -139,4 +142,79 @@ export class ResArticleListV1 implements Partial<IArticleEditorialES> {
 
   @ApiProperty()
   updated_at: string;
+}
+
+export class ResArticlePopularV1 implements IArticlePopularEditorialEs {
+  @ApiProperty()
+  id: number;
+
+  @ApiProperty()
+  slug: string;
+
+  @ApiProperty()
+  title: string;
+
+  @ApiProperty()
+  excerpt: string;
+
+  @ApiProperty()
+  url: string;
+
+  @ApiProperty()
+  image: string;
+
+  @ApiProperty()
+  author: IAuthorEditorial;
+
+  @ApiProperty()
+  parent_category_slugs: string[];
+
+  @ApiProperty()
+  category_slug: string;
+
+  @ApiProperty()
+  sort: number;
+
+  @ApiProperty()
+  created_at: string;
+
+  @ApiProperty()
+  updated_at: string;
+}
+
+export class ResArticleSynergyMediaV1 {
+  @ApiProperty()
+  id: number;
+
+  @ApiProperty()
+  title: string;
+
+  @ApiProperty()
+  slug: string;
+
+  @ApiProperty()
+  image: string;
+
+  @ApiProperty()
+  primary_category: {
+    name: string;
+    slug: string;
+  };
+
+  @ApiProperty()
+  url: {
+    article: string;
+    category: string;
+  };
+
+  @ApiProperty()
+  created_at: string;
+}
+
+export class ResArticleTagsV1 {
+  [tag_slug: string]: ResArticleListV1[];
+}
+
+export class ResArticleCategoriesV1 {
+  [category_slug: string]: ResArticleListV1[];
 }

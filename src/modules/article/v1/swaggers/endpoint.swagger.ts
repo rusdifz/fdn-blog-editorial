@@ -2,8 +2,11 @@ import { ApiResponseOptions } from '@nestjs/swagger';
 import {
   SwgDetailArticleNotFound,
   SwgDetailArticleV1,
-  // SwgListArticleCampaignV1,
+  SwgArticleSynergyMediaV1,
   SwgListArticleV1,
+  SwgArticlePopularV1,
+  SwgArticleTagsV1,
+  SwgArticleCategoriesV1,
 } from './response.swagger';
 
 export const swgGetDetailArticleNotFound: ApiResponseOptions = {
@@ -19,6 +22,26 @@ export const swgGetDetailArticleV1OK: ApiResponseOptions = {
 export const swgGetListArticleV1OK: ApiResponseOptions = {
   description: 'success',
   type: SwgListArticleV1,
+};
+
+export const swgGetArticlePopularV1OK: ApiResponseOptions = {
+  description: 'success',
+  type: SwgArticlePopularV1,
+};
+
+export const swgGetArticleSynergyMediaV1OK: ApiResponseOptions = {
+  description: 'success',
+  type: SwgArticleSynergyMediaV1,
+};
+
+export const swgGetArticleTagsV1OK: ApiResponseOptions = {
+  description: 'success',
+  type: SwgArticleTagsV1,
+};
+
+export const swgGetArticleCategoriesV1OK: ApiResponseOptions = {
+  description: 'success',
+  type: SwgArticleCategoriesV1,
 };
 
 // export const swgGetListArticleCampaignOK: ApiResponseOptions = {
