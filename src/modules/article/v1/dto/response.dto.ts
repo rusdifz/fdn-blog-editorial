@@ -1,44 +1,142 @@
-import { IAuthorEditorial } from "src/modules/user/interfaces/user.interface";
-import { IArticleEditorialES } from "../../interfaces/article.interface";
+import { IAuthorEditorial } from 'src/modules/user/interfaces/user.interface';
+import { IArticleEditorialES } from '../../interfaces/article.interface';
+import { ApiProperty } from '@nestjs/swagger';
 
-export class ResArticleDetail implements IArticleEditorialES{
-    id: number;
-      slug: string;
+export class ResArticleV1 implements IArticleEditorialES {
+  @ApiProperty()
+  id: number;
+
+  @ApiProperty()
+  slug: string;
+
+  @ApiProperty()
+  title: string;
+
+  @ApiProperty()
+  excerpt: string;
+
+  @ApiProperty()
+  content: string;
+
+  @ApiProperty()
+  rendered_content: string[];
+
+  @ApiProperty()
+  audio?: any[];
+
+  @ApiProperty()
+  quiz?: [];
+
+  @ApiProperty()
+  image: string;
+
+  @ApiProperty()
+  parent_category_slugs: string[];
+
+  @ApiProperty()
+  category_slugs: string[];
+
+  @ApiProperty()
+  tag_slugs: string[];
+
+  @ApiProperty()
+  url: string;
+
+  @ApiProperty()
+  comment_count: number;
+
+  @ApiProperty()
+  author: IAuthorEditorial;
+
+  @ApiProperty()
+  seo_meta: {
+    title: string;
+    description: string;
+    created_at: string;
+    updated_at: string;
+    og: {
       title: string;
-      excerpt: string;
-      content: string;
-      rendered_content: string[];
-      audio?: any[];
-      quiz?: []
-      image?: string;
-      parent_category_slugs: string[];
-      category_slugs: string[];
-      tag_slugs: string[];
-      url?: string;
-      comment_count: number;
-      author: IAuthorEditorial;
-      seo_meta: {
-        title: string;
-        description: string;
-        created_at: string;
-        updated_at: string;
-        og: {
-          title: string;
-          description: string;
-          image: string;
-          image_source: string;
-          image_meta: string;
-        };
-        twitter: {
-          title: string;
-          description: string;
-          image: string;
-          image_source: string;
-        };
-      };
-      pages: number;
-      current_page: number;
-      created_at: string;
-      updated_at: string;
-      created_at_num: number;
+      description: string;
+      image: string;
+      image_source: string;
+      image_meta: string;
+    };
+    twitter: {
+      title: string;
+      description: string;
+      image: string;
+      image_source: string;
+    };
+  };
+
+  @ApiProperty()
+  pages: number;
+
+  @ApiProperty()
+  current_page: number;
+
+  @ApiProperty()
+  created_at: string;
+
+  @ApiProperty()
+  updated_at: string;
+
+  @ApiProperty()
+  created_at_num: number;
+}
+
+export class ResArticleListV1 implements Partial<IArticleEditorialES> {
+  @ApiProperty()
+  id: number;
+
+  @ApiProperty()
+  title: string;
+
+  @ApiProperty()
+  slug: string;
+
+  @ApiProperty()
+  url: string;
+
+  @ApiProperty()
+  author: IAuthorEditorial;
+
+  @ApiProperty()
+  image: string;
+
+  @ApiProperty()
+  excerpt: string;
+
+  @ApiProperty()
+  comment_count: number;
+
+  @ApiProperty()
+  parent_category_slugs: string[];
+
+  @ApiProperty()
+  category_slugs: string[];
+
+  @ApiProperty()
+  tag_slugs: string[];
+
+  @ApiProperty()
+  category_slug: string;
+
+  @ApiProperty()
+  category: {
+    slug: string;
+    name: string;
+  }[];
+
+  @ApiProperty()
+  parent_category: {
+    slug: string;
+    name: string;
+  }[];
+
+  @ApiProperty()
+  created_at: string;
+
+  @ApiProperty()
+  updated_at: string;
 }

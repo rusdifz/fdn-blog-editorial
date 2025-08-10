@@ -6,9 +6,12 @@ import {
   IArticleEditorialES,
 } from 'src/modules/article/interfaces/article.interface';
 
-import { ESBody } from '../elasticsearch.interface';
+import { ESBody, ESQuery } from '../elasticsearch.interface';
 import { BaseElasticSearchRepository } from '../elasticsearch.repository';
 import { ArticleElasticSearchRepository } from './article.elasticsearch.repository';
+import { SlugOrId } from 'src/common/custom-type/detail.type';
+
+import { ReqQueryArticleListDTO } from 'src/modules/article/v1/dto/request.dto';
 
 @Injectable()
 export class ArticleElasticSearchService extends BaseElasticSearchRepository {
@@ -17,7 +20,7 @@ export class ArticleElasticSearchService extends BaseElasticSearchRepository {
   private indexEditorialPopular = process.env.ES_INDEX_EDITORIAL_POPULAR;
   constructor(
     elasticsearch: ElasticsearchService,
-    private readonly esArticle: ArticleElasticSearchRepository,
+    private readonly elasticsearchRepository: ArticleElasticSearchRepository,
   ) {
     super(elasticsearch);
   }
@@ -50,11 +53,12 @@ export class ArticleElasticSearchService extends BaseElasticSearchRepository {
     return await this.deleteByQuery(this.indexEditorialPopular, body, 'doc');
   }
 
-  async findOneBySlug(slug: string): Promise<IArticleEditorialES> {
-    const queryES = await this.esArticle.queryOneBySlug(slug);
+  async findOneForPopular(slug: string): Promise<IArticleEditorialES> {
+    //exclude tag sponsored post
+    const queryES = await this.elasticsearchRepository.queryOneForPopular(slug);
 
     //append query to body
-    const body: any = {
+    const body: ESBody = {
       query: queryES,
       size: 1,
     };
@@ -69,7 +73,65 @@ export class ArticleElasticSearchService extends BaseElasticSearchRepository {
     return search.data.length > 0 ? search.data[0] : null;
   }
 
-  async find(){}
+  async findOne(slugorid: SlugOrId): Promise<IArticleEditorialES> {
+    if (isNaN(Number(slugorid))) {
+      //by slug
+      const queryES = await this.elasticsearchRepository.queryOneBySlug(
+        slugorid.toString(),
+      );
 
- 
+      //append query to body
+      const body: any = {
+        query: queryES,
+        size: 1,
+      };
+
+      //search data
+      const search = await this.finds<IArticleEditorialES>(
+        this.indexEditorial,
+        body,
+        'data',
+      );
+
+      return search.data.length > 0 ? search.data[0] : null;
+    } else {
+      //by id
+
+      return await this.findById<IArticleEditorialES>(
+        this.indexEditorial,
+        slugorid.toString(),
+        'data',
+      );
+    }
+  }
+
+  async findList(
+    props: ReqQueryArticleListDTO,
+  ): Promise<{ data: IArticleEditorialES[]; count: number }> {
+    let queryES: ESQuery;
+
+    if (props.search) {
+      queryES = await this.elasticsearchRepository.queryListWithSearch(props);
+    } else {
+      queryES = await this.elasticsearchRepository.queryList(props);
+    }
+    //setup sort & pagination
+    const [paginate, sort] = await Promise.all([
+      this.paginate((props.page - 1) * props.limit, props.limit),
+      this.sort('created_at.keyword', 'DESC'),
+    ]);
+
+    //append query, pagination & sort to body
+    const esBody: ESBody = {
+      query: queryES,
+      ...paginate,
+      ...sort,
+    };
+
+    return await this.finds<IArticleEditorialES>(
+      this.indexEditorial,
+      esBody,
+      'data',
+    );
+  }
 }

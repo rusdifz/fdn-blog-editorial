@@ -15,7 +15,7 @@ import {
   MapDataContent,
 } from 'src/modules/article/interfaces/article.interface';
 
-import { TaxonomyService } from '../../taxonomy/v1/taxonomy.service-v1';
+import { TaxonomyServiceV1 } from '../../taxonomy/v1/taxonomy.service-v1';
 
 import { SyncDataMappingV1 } from './mappings/sync-data.mapping';
 import { SyncDataRepository } from '../sync-data.repository';
@@ -26,7 +26,7 @@ export class SyncDataServiceV1 {
   constructor(
     private readonly repository: SyncDataRepository,
     private readonly mappingV1: SyncDataMappingV1,
-    private readonly taxonomyService: TaxonomyService,
+    private readonly taxonomyService: TaxonomyServiceV1,
     private readonly elasticsearch: ArticleElasticSearchService,
     private readonly googleAnalytic: GoogleAnalyticService,
     private readonly articleHttpService: ArticleHttpService,
@@ -45,6 +45,17 @@ export class SyncDataServiceV1 {
       await this.elasticsearch.resetArticlePopular();
 
       for (const [index, slug] of getArticleGA.entries()) {
+        const findArticle = await this.elasticsearch.findOneForPopular(slug);
+
+        if (findArticle) {
+          const mapData = await this.mappingV1.mapToEsPopular(
+            findArticle,
+            index + 1,
+          );
+          await this.elasticsearch.createOrUpdatePopular(mapData);
+          articles.push(mapData);
+        }
+
         const article = await this.repository.findPost({
           post_status: PostStatus.PUBLISH,
           post_name: slug,
@@ -62,6 +73,7 @@ export class SyncDataServiceV1 {
             article['guid'] = mapContent.thumbnail;
           }
 
+          mapContent.tags;
           const mapData = await this.mappingV1.mapDbToEsPopular(
             article,
             mapContent.categories,
@@ -108,7 +120,7 @@ export class SyncDataServiceV1 {
 
           const setArticlePublish = await this.mappingV1.mapDbToES(
             article,
-            mapContent
+            mapContent,
           );
 
           await this.elasticsearch.createOrUpdate(setArticlePublish);
@@ -118,18 +130,18 @@ export class SyncDataServiceV1 {
         }
 
         console.log('article scheduled ', articlesSchedule);
-      
       } else {
         console.log('future post empty');
       }
-      
     } catch (error) {
       console.log('error future post ', error);
       //nanti buat bot tele info error sync
     }
   }
 
-  async syncArticleBySlugOrId(slugorid: SlugOrId): Promise<IArticleEditorialES> {
+  async syncArticleBySlugOrId(
+    slugorid: SlugOrId,
+  ): Promise<IArticleEditorialES> {
     console.log('-- sync data db to es running --');
     console.log(`---- article '${slugorid}' ----`);
 
@@ -152,10 +164,7 @@ export class SyncDataServiceV1 {
         article['guid'] = mapContent.thumbnail;
       }
 
-      const mapData = await this.mappingV1.mapDbToES(
-        article,
-        mapContent
-      );
+      const mapData = await this.mappingV1.mapDbToES(article, mapContent);
 
       await this.elasticsearch.createOrUpdate(mapData);
 
@@ -170,7 +179,6 @@ export class SyncDataServiceV1 {
     post_content: string,
     is_popular: boolean,
   ): Promise<MapDataContent> {
-
     const primaryCategoryId =
       await this.repository.findPrimaryCategoryIdPost(post_id);
 
@@ -186,9 +194,9 @@ export class SyncDataServiceV1 {
 
       const renderedContent = [];
       let pages = 1;
-      let currentPage = 1
-      let audio = null
-      
+      let currentPage = 1;
+      let audio = null;
+
       if (!is_popular) {
         const renderWp = await this.articleHttpService.renderArticleWordpress(
           post_name,
@@ -232,23 +240,28 @@ export class SyncDataServiceV1 {
         }
 
         //setup current page content
-        currentPage = parseInt(parseData.querySelector(".current_page").childNodes[0].rawText)
+        currentPage = parseInt(
+          parseData.querySelector('.current_page').childNodes[0].rawText,
+        );
 
         const mediaTag = {
           audioTags: post_content.match(/\[KNR_Player id=(.+?)\]/gi),
           quizTag: post_content.match(/\[viralQuiz id=(.+?)\]/gi),
         };
 
-      const mediaId = {
-        audioIds: mediaTag.audioTags
-          ? extractAudioValues(mediaTag.audioTags.toString())
-          : [],
-        quizIds: mediaTag.quizTag
-          ? extractAudioValues(mediaTag.quizTag.toString())
-          : [],
-      };
+        const mediaId = {
+          audioIds: mediaTag.audioTags
+            ? extractAudioValues(mediaTag.audioTags.toString())
+            : [],
+          quizIds: mediaTag.quizTag
+            ? extractAudioValues(mediaTag.quizTag.toString())
+            : [],
+        };
 
-      audio = mediaId.audioIds.length > 0 ? await this.repository.findAudioPost(mediaId.audioIds) : []
+        audio =
+          mediaId.audioIds.length > 0
+            ? await this.repository.findAudioPost(mediaId.audioIds)
+            : [];
       }
 
       return {
@@ -259,7 +272,7 @@ export class SyncDataServiceV1 {
         rendered_content: renderedContent,
         pages,
         current_page: currentPage,
-        audio
+        audio,
       };
     }
 

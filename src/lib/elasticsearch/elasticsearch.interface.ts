@@ -24,9 +24,13 @@ export interface ESQuery {
   regexp?: Object;
   nested?: ESQueryNested;
   function_score?: {
-    query: ESQuery;
-    random_score: {};
-    boost_mode: string;
+    query?: ESQuery;
+    random_score?: {};
+    boost_mode?: string;
+    functions?: any[];
+    max_boost?: number;
+    score_mode?: string;
+    min_score?: number;
   };
   query_string?: {
     query?: string;
@@ -35,6 +39,7 @@ export interface ESQuery {
     minimum_should_match?: string;
     default_operator?: string;
     analyze_wildcard?: boolean;
+    fuzziness?: string;
   };
 }
 
@@ -44,6 +49,7 @@ interface ESQueryBool {
   filter?: ESQuery[];
   should?: ESQuery[];
   nested?: ESQueryNested;
+  boost?: number;
 }
 
 interface ESQueryNested {

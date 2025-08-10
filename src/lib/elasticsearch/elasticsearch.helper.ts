@@ -17,6 +17,25 @@ export async function mapDataList<T>(
   };
 }
 
-export async function mapDataOne(data: any): Promise<any> {
+export async function mapDataOne<T>(data: any): Promise<T> {
   return data.body._source;
+}
+
+export async function validateKeyword(q, wildcard) {
+  let keyword = q
+    .replace(/([\u0300-\u036f]|[^0-9a-zA-Z])/g, ' ')
+    .replace(/-{2,}/g, ' ');
+  if (keyword[keyword.length - 1] == '-') {
+    keyword = keyword.substring(0, keyword.length - 1);
+  }
+  if (keyword[0] == '-') {
+    keyword = keyword.substring(1, keyword.length);
+  }
+
+  if (wildcard) {
+    keyword = keyword.split(' ').join('* *');
+    return '*' + keyword.toLowerCase() + '*';
+  }
+
+  return keyword + '~';
 }
