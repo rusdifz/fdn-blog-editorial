@@ -1,7 +1,9 @@
 import { dayjs } from 'src/common/helpers/date';
 
 import {
+  ReqGetQueryArticleListByAuthorDTO,
   ReqGetQueryArticleListByCategoryDTO,
+  ReqGetQueryArticleListByDateDTO,
   ReqGetQueryArticleListDTO,
   ReqGetQueryArticleReviewPageDTO,
 } from 'src/modules/article/v1/dto/request.dto';
@@ -305,6 +307,62 @@ export class ArticleElasticSearchRepository {
         match: { tag_slugs: props.tag },
       });
     }
+
+    return query;
+  }
+
+  async queryByAuthor(
+    props: ReqGetQueryArticleListByAuthorDTO,
+    author: string,
+  ): Promise<ESQuery> {
+    const query: ESQuery = {
+      bool: {
+        must: [
+          {
+            match: { 'author.username': author },
+          },
+        ],
+      },
+    };
+
+    return query;
+  }
+
+  async queryByDate(props: ReqGetQueryArticleListByDateDTO): Promise<ESQuery> {
+    let startDate = '';
+    let endDate = '';
+
+    if (props.year && props.month && props.date) {
+      startDate = dayjs(props.year)
+        .month(Number(props.month) - 1)
+        .date(props.date);
+
+      endDate = dayjs(props.year)
+        .month(Number(props.month) - 1)
+        .date(props.date)
+        .endOf('day');
+    } else if (props.year && props.month) {
+      startDate = dayjs(props.year).month(Number(props.month) - 1);
+
+      endDate = dayjs(props.year)
+        .month(Number(props.month) - 1)
+        .endOf('month');
+    } else {
+      //just query by year
+      startDate = dayjs(props.year);
+
+      endDate = dayjs(props.year).endOf('year');
+    }
+
+    const query: ESQuery = {
+      range: {
+        created_at: {
+          gte: startDate,
+          lte: endDate,
+          boost: 2.0,
+        },
+      },
+    };
 
     return query;
   }

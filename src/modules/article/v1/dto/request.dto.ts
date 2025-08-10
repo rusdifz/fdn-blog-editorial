@@ -1,12 +1,13 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import {
-  IsArray,
   IsBoolean,
+  IsEnum,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
+  ValidateIf,
 } from 'class-validator';
 
 import { PaginationDTO } from 'src/common/dto/pagination.dto';
@@ -74,4 +75,31 @@ export class ReqGetQueryArticleReviewPageDTO extends PaginationDTO {
   @IsString()
   @Transform(({ value }) => value.trim().toLowerCase())
   search?: string;
+}
+
+export class ReqGetQueryArticleListByAuthorDTO extends PaginationDTO {}
+
+export class ReqGetQueryArticleListByDateDTO extends PaginationDTO {
+  @ApiProperty()
+  @IsNotEmpty({ message: 'year is empty' })
+  @IsString()
+  year: string;
+
+  @ApiPropertyOptional()
+  @ValidateIf((o) => o.date)
+  @IsNotEmpty({ message: 'month is empty' })
+  @IsString()
+  month: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  date: string;
+}
+
+export class ReqGetArticleByTagBrandSlug extends PaginationDTO {
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  brands_slug: string;
 }

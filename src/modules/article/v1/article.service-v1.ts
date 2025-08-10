@@ -2,10 +2,16 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 
 import { ArticleElasticSearchService } from 'src/lib/elasticsearch/article/article.elasticsearch.service';
 import { UserHttpService } from 'src/lib/http-request/user/http-request.service';
+import { ArticleHttpService } from 'src/lib/http-request/article/http-request.service';
 
 import { SlugOrId } from 'src/common/custom-type/detail.type';
+import { parseHtml } from 'src/common/helpers/html';
 
-import { setContent } from '../helper/article.helper';
+import { SyncDataMappingV1 } from 'src/modules/sync-data/v1/mappings/sync-data.mapping';
+import { TaxonomyServiceV1 } from 'src/modules/taxonomy/v1/taxonomy.service-v1';
+
+import { extractAudioValues, setContent } from '../helper/article.helper';
+
 import {
   ResArticleCategoriesV1,
   ResArticleListV1,
@@ -22,17 +28,135 @@ import {
   ReqGetQueryArticleReviewPageDTO,
   ReqGetQueryArticleListByCategoryDTO,
   ReqGetQueryArticleCategoriesDTO,
+  ReqGetQueryArticleListByAuthorDTO,
+  ReqGetQueryArticleListByDateDTO,
+  ReqGetArticleByTagBrandSlug,
 } from './dto/request.dto';
 
 import { ArticleMappingV1 } from './mappings/view.mapping';
+import { ArticleRepository } from '../article.repository';
 
 @Injectable()
 export class ArticleServiceV1 {
   constructor(
+    private readonly repository: ArticleRepository,
     private readonly mappingV1: ArticleMappingV1,
+    private readonly mappingSyncDataV1: SyncDataMappingV1,
+    private readonly taxonomyService: TaxonomyServiceV1,
     private readonly elasticsearch: ArticleElasticSearchService,
     private readonly userHttpService: UserHttpService,
+    private readonly articleHttpService: ArticleHttpService,
   ) {}
+
+  async getPreviewArticle(slugorid: string): Promise<ResArticleV1> {
+    const isSlug = isNaN(Number(slugorid));
+    const article = await this.repository.findOne({
+      [isSlug ? 'post_name' : 'ID']: slugorid,
+    });
+
+    if (article) {
+      const primaryCategoryId = await this.repository.findPrimaryCategoryIdPost(
+        article.ID,
+      );
+
+      if (primaryCategoryId.length > 0 && primaryCategoryId[0]?.meta_value) {
+        const [primaryCategory, categories, tags, thumbnail] =
+          await Promise.all([
+            this.taxonomyService.getTaxonomy(
+              Number(primaryCategoryId[0]?.meta_value),
+            ),
+            this.taxonomyService.getCategoriesByPostID(article.ID),
+            this.taxonomyService.getTagsByPostID(article.ID),
+            this.repository.findThumbnailPost(article.ID),
+          ]);
+
+        let pages = 1;
+        let currentPage = 1;
+
+        const renderedContent = [];
+        const audio = [];
+        const quiz = [];
+
+        const renderWp = await this.articleHttpService.renderArticleWordpress(
+          article.post_name,
+          1,
+        );
+
+        const parseData = parseHtml(renderWp);
+
+        //setup rendered content
+        if (parseData.querySelector('div#quiz-script')) {
+          //parse data to string from WP
+          renderedContent.push(
+            parseData.querySelector('div#quiz-script').toString(),
+          );
+        } else {
+          renderedContent.push(article.post_content);
+        }
+
+        //setup pages content
+        if (parseData.querySelector('.pages')) {
+          pages = parseInt(
+            parseData.querySelector('.pages').childNodes[0].rawText,
+          );
+
+          if (pages > 1) {
+            for (let index = 2; index <= pages; index++) {
+              const renderWpPages =
+                await this.articleHttpService.renderArticleWordpress(
+                  article.post_name,
+                  index,
+                );
+              const parseDataPages = parseHtml(renderWpPages);
+
+              if (parseDataPages.querySelector('div#quiz-script')) {
+                renderedContent.push(
+                  parseDataPages.querySelector('div#quiz-script').toString(),
+                );
+              }
+            }
+          }
+        }
+
+        //setup current page content
+        currentPage = parseInt(
+          parseData.querySelector('.current_page').childNodes[0].rawText,
+        );
+
+        if (article.post_content.match(/\[KNR_Player id=(.+?)\]/gi)) {
+          const audioIds = extractAudioValues(
+            article.post_content.match(/\[KNR_Player id=(.+?)\]/gi).toString(),
+          );
+
+          audio.push(await this.repository.findAudioPost(audioIds));
+        }
+
+        if (article.post_content.match(/\[viralQuiz id=(.+?)\]/gi)) {
+          // const quizIds = extractAudioValues(
+          //   article.post_content.match(/\[viralQuiz id=(.+?)\]/gi).toString(),
+          // );
+          // quiz.push(await findQuiz(quizIds.map((x) => (isNaN(+x) ? +x : 0))))
+        }
+
+        article['guid'] = thumbnail.guid;
+
+        const mapData = await this.mappingSyncDataV1.mapDbToES(article, {
+          primary_category: primaryCategory,
+          categories: categories.data,
+          tags: tags.data,
+          rendered_content: renderedContent,
+          pages,
+          current_page: currentPage,
+          audio,
+          quiz,
+        });
+
+        return mapData;
+      }
+    }
+
+    throw new NotFoundException('Not Found');
+  }
 
   async getArticleDetail(
     slugorid: SlugOrId,
@@ -232,5 +356,69 @@ export class ArticleServiceV1 {
     }
 
     return resp;
+  }
+
+  async getArticleListByAuthor(
+    props: ReqGetQueryArticleListByAuthorDTO,
+    author: string,
+  ): Promise<{
+    data: ResArticleListV1[];
+    count: number;
+    custom_resp_empty_list: boolean;
+  }> {
+    const searchArticle = await this.elasticsearch.findByAuthor(props, author);
+
+    let resp = [];
+
+    if (searchArticle.data.length > 0) {
+      resp = await this.mappingV1.mapEsToArticleList(searchArticle.data);
+    }
+
+    return {
+      data: resp,
+      count: searchArticle.count,
+      custom_resp_empty_list: searchArticle.data.length === 0 ? true : false,
+    };
+  }
+
+  async getArticleListByDate(props: ReqGetQueryArticleListByDateDTO): Promise<{
+    data: ResArticleListV1[];
+    count: number;
+    custom_resp_empty_list: boolean;
+  }> {
+    const searchArticle = await this.elasticsearch.findByDate(props);
+
+    let resp = [];
+
+    if (searchArticle.data.length > 0) {
+      resp = await this.mappingV1.mapEsToArticleList(searchArticle.data);
+    }
+
+    return {
+      data: resp,
+      count: searchArticle.count,
+      custom_resp_empty_list: searchArticle.data.length === 0 ? true : false,
+    };
+  }
+
+  async getArticleByTagBrandSlug(
+    props: ReqGetArticleByTagBrandSlug,
+  ): Promise<{ data: any[]; count: number; resp_old: boolean }> {
+    const searchArticle = await this.repository.findPostsByTagBrandSlug(
+      props.brands_slug,
+      props.page,
+      props.limit,
+    );
+
+    const respData =
+      searchArticle[0].length > 0
+        ? await this.mappingV1.mapDbToResArticleOld(searchArticle[0])
+        : [];
+
+    return {
+      data: respData,
+      count: searchArticle[1],
+      resp_old: true,
+    };
   }
 }
