@@ -42,7 +42,7 @@ export class BaseElasticSearchRepository {
   }
 
   //function for search single data ES
-  async findOne<T>(
+  async findById<T>(
     index: string,
     id: string,
     type: string = 'doc',
@@ -50,7 +50,7 @@ export class BaseElasticSearchRepository {
     try {
       const search = await this.elasticsearch.get({ index, id, type });
 
-      return await mapDataOne(search);
+      return await mapDataOne<T>(search);
     } catch (error) {
       if (error.meta.statusCode == 404) {
         return null;
@@ -84,7 +84,11 @@ export class BaseElasticSearchRepository {
     return deleteId;
   }
 
-  async deleteByQuery(index: string, body: ESBody, type: string = 'doc'): Promise<ApiResponse> {
+  async deleteByQuery(
+    index: string,
+    body: ESBody,
+    type: string = 'doc',
+  ): Promise<ApiResponse> {
     return await this.elasticsearch.deleteByQuery({ index, body, type });
   }
 }

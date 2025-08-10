@@ -1,0 +1,88 @@
+[
+  {
+    "id": 309125,
+    "title": "Kolaborasi BLP Beauty dan Du Anyam Hadirkan Sinergi “Be The Strength in You: Berdaya Lewat Berbagi”",
+    "slug": "kolaborasi-blp-beauty-dan-du-anyam-hadirkan-sinergi-be-the-strength-in-you-berdaya-lewat-berbagi",
+    "excerpt": "BLP Beauty dan Du Anyam berkolaborasi untuk rayakan kecantikan dengan tujuan dan pemberdayaan perempuan Indonesia.",
+    "comment_count": 0,
+    "parent_category_slugs": ["lifestyle"],
+    "category_slugs": ["makeup", "lifestyle"],
+    "author": {
+      "id": 101406,
+      "email": "diaanapriliana@gmail.com",
+      "username": "diaan_acil",
+      "name": "diaan_acil"
+    },
+    "created_at": "2025-08-08 21:00:36",
+    "updated_at": "2025-08-08 20:34:34",
+    "tag_slugs": [
+      "beauty",
+      "makeup",
+      "blp_beauty",
+      "industry_news",
+      "du_anyam"
+    ],
+    "url": "https://editorial.femaledaily.com/blog/2025/08/08/kolaborasi-blp-beauty-dan-du-anyam-hadirkan-sinergi-be-the-strength-in-you-berdaya-lewat-berbagi",
+    "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/BLP-Beauty-x-Du-Anyam.png",
+    "category": [
+      {
+        "slug": "makeup",
+        "name": "Makeup"
+      },
+      {
+        "slug": "lifestyle",
+        "name": "Lifestyle"
+      }
+    ],
+    "parent_category": [
+      {
+        "slug": "lifestyle",
+        "name": "Lifestyle"
+      }
+    ],
+    "category_slug": "makeup"
+  },
+  {
+    "id": 309124,
+    "title": "Black Eyed Peas Hingga Hearts2Hearts Siap Guncang Panggung LaLaLa Festival 2025!",
+    "slug": "black-eyed-peas-hingga-hearts2hearts-siap-guncang-panggung-lalala-festival-2025",
+    "excerpt": " Dari nostalgia Black Eyed Peas  hingga debut Hearts2Hearts, LaLaLa Festival 2025 nggak boleh kamu lewatkan.",
+    "comment_count": 0,
+    "parent_category_slugs": ["lifestyle"],
+    "category_slugs": ["entertainment", "lifestyle"],
+    "author": {
+      "id": 16088,
+      "email": "andien@femaledaily.com",
+      "username": "annedean",
+      "name": "annedean"
+    },
+    "created_at": "2025-08-08 19:00:36",
+    "updated_at": "2025-08-08 19:15:03",
+    "tag_slugs": [
+      "konser_jakarta",
+      "hearts2hearts",
+      "lalala_festival_2025",
+      "black_eyed_peas",
+      "lany"
+    ],
+    "url": "https://editorial.femaledaily.com/blog/2025/08/08/black-eyed-peas-hingga-hearts2hearts-siap-guncang-panggung-lalala-festival-2025",
+    "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/PRESSCON-LALALA-32.jpg",
+    "category": [
+      {
+        "slug": "entertainment",
+        "name": "Entertainment"
+      },
+      {
+        "slug": "lifestyle",
+        "name": "Lifestyle"
+      }
+    ],
+    "parent_category": [
+      {
+        "slug": "lifestyle",
+        "name": "Lifestyle"
+      }
+    ],
+    "category_slug": "entertainment"
+  }
+]

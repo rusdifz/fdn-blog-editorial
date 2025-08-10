@@ -9,7 +9,7 @@ export function setContent(os: string, content: string): string {
 
   let font = 'Roboto';
   let margin = '0 16px';
-  if (os === 'iOS') {
+  if (os === 'ios') {
     font = '-apple-system, HelveticaNeue';
     margin = '0 20px';
   }
@@ -35,3 +35,22 @@ export const extractAudioValues = (str: string) => {
   }
   return ids;
 };
+
+export function toTitleCase(str: string) {
+  return str.replace(/\w\S*/g, function (txt) {
+    return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
+  });
+}
+
+export function generateCat(cat_slugs: string[]) {
+  try {
+    return cat_slugs.map((slug: string) => {
+      return {
+        slug,
+        name: toTitleCase(slug.replace(/_/g, ' ')),
+      };
+    });
+  } catch (e) {
+    throw Error(e);
+  }
+}

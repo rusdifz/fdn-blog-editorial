@@ -19,7 +19,7 @@ export class SyncDataMappingV1 {
 
   async mapDbToES(
     postEntity: WpPosts,
-    mapContent: MapDataContent
+    mapContent: MapDataContent,
   ): Promise<IArticleEditorialES> {
     let seoMeta = {
       title: postEntity.post_title,
@@ -142,8 +142,6 @@ export class SyncDataMappingV1 {
     categories: ITaxonomy[],
     sort: number,
   ): Promise<IArticlePopularEditorialEs> {
-   
-
     return {
       id: Number(postEntity.ID),
       slug: postEntity.post_name,
@@ -167,6 +165,34 @@ export class SyncDataMappingV1 {
       updated_at: dayjs(postEntity.post_modified).toISOString(),
     };
   }
+
+  async mapToEsPopular(
+    dt: IArticleEditorialES,
+    sort: number,
+  ): Promise<IArticlePopularEditorialEs> {
+    return {
+      id: Number(dt.id),
+      slug: dt.slug,
+      title: dt.title,
+      excerpt: dt.excerpt,
+      url:
+        process.env.BLOG_HOSTNAME +
+        '/blog/' +
+        dayjs(dt.created_at).format('YYYY/MM/DD') +
+        '/' +
+        dt.slug,
+      image: dt.image,
+      author: {
+        id: Number(dt.author.id),
+        username: dt.author.username,
+        name: dt.author.name,
+      },
+      category_slug: dt.category_slugs[0],
+      sort,
+      created_at: dayjs(dt.created_at).toISOString(),
+      updated_at: dayjs(dt.updated_at).toISOString(),
+    };
+  }
 }
 
 // async mapDbToESOld(
@@ -176,7 +202,7 @@ export class SyncDataMappingV1 {
 //     parent_category: ITaxonomy,
 //     rendered_content: string[],
 //     pages: number = 1,
-//     current_page: number = 1, 
+//     current_page: number = 1,
 //     audio: any = null
 //   ): Promise<IArticleEditorialES> {
 //     let seoMeta = {
@@ -302,62 +328,3 @@ export class SyncDataMappingV1 {
 //       created_at_num: dayjs(postEntity.post_date).unix(),
 //     };
 //   }
-
-//  async mapDbToEsPopularOld(
-//     postEntity: WpPosts,
-//     categories: ITaxonomy[],
-//     tags: ITaxonomy[],
-//     parent_category: ITaxonomy,
-//     sort: number,
-//   ): Promise<IArticlePopularEditorialEs> {
-   
-
-//     return {
-//       id: Number(postEntity.ID),
-//       slug: postEntity.post_name,
-//       title: postEntity.post_title,
-//       excerpt: postEntity.post_excerpt,
-//       url:
-//         process.env.BLOG_HOSTNAME +
-//         '/blog/' +
-//         dayjs(postEntity.post_date).format('YYYY/MM/DD') +
-//         '/' +
-//         postEntity.post_name,
-//       image: getImageUrl(postEntity.guid),
-//       author: {
-//         id: Number(postEntity.author.ID),
-//         username: postEntity.author.user_login,
-//         name: postEntity.author.display_name,
-//       },
-//       // comment_count: Number(postEntity.comment_count),
-//       // parent_category_slugs: [parent_category.slug],
-//       // category_slugs: categories.map((dt) => {
-//       //   return dt.slug;
-//       // }),
-//       // // parent_category: parent_category
-//       //   ? [
-//       //       {
-//       //         name: toTitleCase(parent_category.slug.replace(/_/g, ' ')),
-//       //         slug: parent_category.slug,
-//       //       },
-//       //     ]
-//       //   : [],
-//       // category:
-//       //   categories.length > 0
-//       //     ? categories.map((dt) => {
-//       //         return {
-//       //           name: toTitleCase(dt.slug.replace(/_/g, ' ')),
-//       //           slug: dt.slug,
-//       //         };
-//       //       })
-//       //     : [],
-//       category_slug: categories.length > 0 ? categories[0].slug : '',
-//       // tag_slugs: tags.map((dt) => {
-//       //   return dt.slug;
-//       // }),
-//       sort,
-//       created_at: dayjs(postEntity.post_date).toISOString(),
-//       updated_at: dayjs(postEntity.post_modified).toISOString(),
-//     };
-//   }
-// }
