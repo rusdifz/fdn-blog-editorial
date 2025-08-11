@@ -1,2 +1,2 @@
-export * from './author.entity';
 export * from './yoast.entity';
+export * from './knr-player.entity';

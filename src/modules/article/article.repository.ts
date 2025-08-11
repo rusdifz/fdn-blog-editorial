@@ -72,17 +72,18 @@ export class ArticleRepository extends BaseRepository {
       where: {
         post_parent: 0,
         post_type: 'post',
-        author: {
-          userMeta: {
-            meta_key: 'description',
-          },
-        },
       },
     };
 
     Object.assign(query.where, { ...where });
 
     const article = await this.posts.findOne(query);
+
+    if (article) {
+      article['author']['userMeta'] = article.author.userMeta.filter(
+        (dt) => dt.meta_key === 'description',
+      );
+    }
 
     return article;
   }

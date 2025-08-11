@@ -20,9 +20,10 @@ import { SyncDataMappingV1 } from './v1/mappings/sync-data.mapping';
     ElasticSearchModule,
     GoogleAnalyticModule,
     TaxonomyModule,
-    HttpRequestModule
+    HttpRequestModule,
   ],
   providers: [SyncDataRepository, SyncDataServiceV1, SyncDataMappingV1],
   controllers: [SyncDataControllerV1],
+  exports: [SyncDataMappingV1],
 })
 export class SyncDataModule {}

@@ -11,9 +11,11 @@ import {
 } from '@nestjs/common';
 
 import {
+  ApiNoContentResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
+  ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
 
@@ -35,6 +37,7 @@ import {
   ReqGetQueryArticleListByAuthorDTO,
   ReqGetQueryArticleListByDateDTO,
   ReqGetArticleByTagBrandSlug,
+  ReqGetArticleCategoryVideo,
 } from './dto/request.dto';
 
 import {
@@ -45,6 +48,9 @@ import {
   swgGetArticleSynergyMediaV1OK,
   swgGetArticleTagsV1OK,
   swgGetArticleCategoriesV1OK,
+  swgGetListEmptyNoContent,
+  swgGetListArticleBrandsSimilarV1OK,
+  swgGetListArticleVideoBlogV1OK,
   // swgGetListArticleCampaignOK,
 } from './swaggers/endpoint.swagger';
 
@@ -139,6 +145,7 @@ export class ArticleControllerV1 {
     description: 'Get Article On Review Page',
   })
   @ApiOkResponse(swgGetListArticleV1OK)
+  @ApiNoContentResponse(swgGetListEmptyNoContent)
   @Get('/review')
   async getArticleReviewPage(@Query() query: ReqGetQueryArticleListByTagsDTO) {
     return await this.serviceV1.getArticleReviewPage(query);
@@ -175,13 +182,14 @@ export class ArticleControllerV1 {
     description: 'Get Article By Author Name',
   })
   @ApiOkResponse(swgGetListArticleV1OK)
+  @ApiNoContentResponse(swgGetListEmptyNoContent)
   @Get('/author/:author')
   async getArticleListByAuthorName(
     @Query() query: ReqGetQueryArticleListByAuthorDTO,
     @Param('author') author: string,
   ) {
     if (!author || author === undefined) {
-      throw new BadRequestException('author is empty"');
+      throw new BadRequestException('author is empty');
     }
     return await this.serviceV1.getArticleListByAuthor(query, author);
   }
@@ -191,6 +199,7 @@ export class ArticleControllerV1 {
     description: 'Get Article By Date',
   })
   @ApiOkResponse(swgGetListArticleV1OK)
+  @ApiNoContentResponse(swgGetListEmptyNoContent)
   @Get('/date')
   async getArticleListByDate(@Query() query: ReqGetQueryArticleListByDateDTO) {
     return await this.serviceV1.getArticleListByDate(query);
@@ -201,33 +210,11 @@ export class ArticleControllerV1 {
     summary: 'Endpoint Article Preview',
     description: 'Endpoint to get article preview data before publishing',
   })
-  // @ApiOkResponse(swgGetDetailArticleV1OK)
-  // @ApiNotFoundResponse(swgGetDetailArticleNotFound)
+  @ApiOkResponse(swgGetDetailArticleV1OK)
+  @ApiNotFoundResponse(swgGetDetailArticleNotFound)
   @Get('/preview/:id')
   async getPreviewArticle(@Param('id') slugorid: string) {
     return await this.serviceV1.getPreviewArticle(slugorid);
-  }
-
-  @ApiOperation({
-    summary: 'Endpoint Article Tag Brand Slug Method POST',
-    description: 'Endpoint get article tag brand slug Method POST',
-  })
-  // @ApiOkResponse(swgGetDetailArticleV1OK)
-  // @ApiNotFoundResponse(swgGetDetailArticleNotFound)
-  @Post('/article_slug')
-  async getArticleSlugTagByBody(@Body() query: ReqGetArticleByTagBrandSlug) {
-    return await this.serviceV1.getArticleByTagBrandSlug(query);
-  }
-
-  @ApiOperation({
-    summary: 'Endpoint Article Tag Brand Slug Method GET',
-    description: 'Endpoint get article tag brand slug Method GET',
-  })
-  @ApiOkResponse(swgGetDetailArticleV1OK)
-  @ApiNotFoundResponse(swgGetDetailArticleNotFound)
-  @Get('/article_slug')
-  async getArticleSlugTag(@Query() query: ReqGetArticleByTagBrandSlug) {
-    return await this.serviceV1.getArticleByTagBrandSlug(query);
   }
 
   @ApiOperation({
@@ -242,5 +229,67 @@ export class ArticleControllerV1 {
     @Headers() headers: HeadersDTO,
   ) {
     return await this.serviceV1.getArticleDetail(slugorid, headers.device);
+  }
+
+  @ApiOperation({
+    summary: 'Endpoint Article Tag Brand Slug Method POST',
+    description: 'Endpoint get article tag brand slug Method POST',
+  })
+  @ApiOkResponse(swgGetListArticleBrandsSimilarV1OK)
+  @Post('/brands/similar_article')
+  async getArticleSlugTagByBody(@Body() query: ReqGetArticleByTagBrandSlug) {
+    return await this.serviceV1.getArticleByTagBrandSlug(query);
+  }
+
+  @ApiOperation({
+    summary: 'Endpoint Article Tag Brand Slug Method GET',
+    description: 'Endpoint get article tag brand slug Method GET',
+  })
+  @ApiOkResponse(swgGetDetailArticleV1OK)
+  @ApiNotFoundResponse(swgGetDetailArticleNotFound)
+  @Get('/brands/similar_article')
+  async getArticleSlugTag(@Query() query: ReqGetArticleByTagBrandSlug) {
+    return await this.serviceV1.getArticleByTagBrandSlug(query);
+  }
+
+  @ApiOperation({
+    summary: 'Endpoint Article Video Blog',
+    description: 'Endpoint get article video blog',
+  })
+  @ApiOkResponse(swgGetListArticleVideoBlogV1OK)
+  @Get('/category/video')
+  async getArticleCategoryVideo(@Query() query: ReqGetArticleCategoryVideo) {
+    return await this.serviceV1.getArticleVideoBlog(query);
+  }
+
+  @ApiOperation({
+    summary: 'Endpoint Article Video Blog with slug',
+    description: 'Endpoint get article video blog with slug',
+  })
+  @ApiOkResponse(swgGetListArticleVideoBlogV1OK)
+  @Get('/category/video/:slug')
+  async getArticleCategoryVideoSlug(
+    @Query() query: ReqGetArticleCategoryVideo,
+  ) {
+    return await this.serviceV1.getArticleVideoBlog(query);
+  }
+
+  @ApiOperation({
+    summary: 'Endpoint Article Category Video Blog by Tag',
+    description: 'Endpoint get article category video blog by tag',
+  })
+  @ApiOkResponse(swgGetListArticleV1OK)
+  @Get('/category/video/tag/:tag_slug')
+  async getArticleCategoryVideoByTag(
+    @Query() query: ReqGetArticleCategoryVideo,
+    @Param('tag_slug') tag_slug: string,
+  ) {
+    if (!tag_slug || tag_slug === undefined) {
+      throw new BadRequestException('Slug Tag Required');
+    }
+
+    query.tag_slug = tag_slug;
+
+    return await this.serviceV1.getArticleVideoBlog(query);
   }
 }

@@ -4,9 +4,10 @@ import {
   PrimaryGeneratedColumn,
   OneToMany,
   JoinColumn,
+  ManyToOne,
 } from 'typeorm';
 
-@Entity({ name: 'wp_users' })
+@Entity({ name: 'wp2_users' })
 export class WpUsers {
   @PrimaryGeneratedColumn({ type: 'bigint' })
   ID: number;
@@ -38,14 +39,13 @@ export class WpUsers {
   @Column({ type: 'varchar', length: 250 })
   display_name: string;
 
-  @OneToMany(() => WpUserMeta, (userMeta) => userMeta.user_id)
-  @JoinColumn({ name: 'ID', referencedColumnName: 'user_id' })
+  @OneToMany(() => WpUserMeta, (userMeta) => userMeta.user)
   userMeta: WpUserMeta[];
 
   description: string; //Retrieve user bio data by joining the wp_usermeta table, filtering by meta_key = 'description', and selecting the meta_value column.
 }
 
-@Entity({ name: 'wp_usermeta' })
+@Entity({ name: 'wp2_usermeta' })
 export class WpUserMeta {
   @PrimaryGeneratedColumn({ type: 'bigint' })
   umeta_id: number;
@@ -58,4 +58,8 @@ export class WpUserMeta {
 
   @Column({ type: 'longtext' })
   meta_value: string;
+
+  @ManyToOne(() => WpUsers, (user) => user.userMeta)
+  @JoinColumn({ name: 'user_id', referencedColumnName: 'ID' })
+  user: WpUsers;
 }

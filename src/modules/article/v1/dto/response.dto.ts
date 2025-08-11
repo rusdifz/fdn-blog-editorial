@@ -218,3 +218,79 @@ export class ResArticleTagsV1 {
 export class ResArticleCategoriesV1 {
   [category_slug: string]: ResArticleListV1[];
 }
+
+export class ResArticleBrandsSimilar {
+  @ApiProperty()
+  id: number;
+
+  @ApiProperty()
+  post_date: string;
+
+  @ApiProperty()
+  post_title: string;
+
+  @ApiProperty()
+  guid: string;
+
+  @ApiProperty()
+  date_slug: string;
+
+  @ApiProperty()
+  post_name: string;
+
+  @ApiProperty()
+  thumbnail: string;
+
+  @ApiProperty()
+  slug2: string;
+
+  @ApiProperty()
+  url: string;
+
+  @ApiProperty()
+  thumbsquare: string;
+}
+
+export class ResArticleVideoBlog {
+  @ApiProperty()
+  id: number;
+
+  @ApiProperty()
+  title: string;
+
+  @ApiProperty()
+  thumbnail: string;
+
+  @ApiProperty()
+  link: string;
+
+  @ApiProperty()
+  channel_id: string;
+
+  @ApiProperty({ type: [Object] })
+  parent_category: {
+    slug: string;
+    name: string;
+  }[];
+
+  @ApiProperty({ type: [Object] })
+  category: {
+    slug: string;
+    name: string;
+  }[];
+
+  @ApiProperty({ type: [String] })
+  tags: string[];
+
+  @ApiProperty({ type: [String] })
+  tag_slug: string[];
+
+  @ApiProperty()
+  point: number;
+
+  @ApiProperty()
+  created_at: string;
+
+  @ApiProperty()
+  created_at_timestamp: number;
+}

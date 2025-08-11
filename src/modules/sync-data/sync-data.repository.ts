@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
+  Between,
   FindManyOptions,
   FindOneOptions,
   FindOptionsWhere,
@@ -48,7 +49,7 @@ export class SyncDataRepository extends BaseRepository {
           user_nicename: true,
           user_login: true,
           display_name: true,
-          userMeta: true
+          userMeta: true,
         },
         yoast: {
           open_graph_title: true,
@@ -74,17 +75,18 @@ export class SyncDataRepository extends BaseRepository {
       where: {
         post_parent: 0,
         post_type: 'post',
-        author: {
-          userMeta: {
-            meta_key: 'description'
-          }
-        }
       },
     };
 
     Object.assign(query.where, { ...where });
 
     const article = await this.posts.findOne(query);
+
+    if (article && article?.author?.userMeta.length > 0) {
+      article.author.userMeta = article.author.userMeta.filter(
+        (dt) => dt.meta_key === 'description',
+      );
+    }
 
     return article;
   }
@@ -108,6 +110,7 @@ export class SyncDataRepository extends BaseRepository {
           user_nicename: true,
           user_login: true,
           display_name: true,
+          userMeta: true,
         },
         yoast: {
           open_graph_title: true,
@@ -153,7 +156,36 @@ export class SyncDataRepository extends BaseRepository {
       Object.assign(query.where, { post_date: props.post_date });
     }
 
-    return await this.posts.find(query);
+    let startDate: Date | undefined;
+    let endDate: Date | undefined;
+
+    if (props.year && props.month) {
+      // Filter tahun & bulan
+      startDate = new Date(props.year, props.month - 1, 1, 0, 0, 0);
+      endDate = new Date(props.year, props.month, 0, 23, 59, 59);
+    } else if (props.year) {
+      // Filter hanya tahun
+      startDate = new Date(props.year, 0, 1, 0, 0, 0);
+      endDate = new Date(props.year, 11, 31, 23, 59, 59);
+    }
+
+    if (startDate && endDate) {
+      Object.assign(query.where, { post_date: Between(startDate, endDate) });
+    }
+
+    const posts = await this.posts.find(query);
+
+    if (posts.length > 0) {
+      posts.forEach((post) => {
+        if (post?.author?.userMeta.length > 0) {
+          post.author.userMeta = post.author.userMeta.filter(
+            (dt) => dt.meta_key === 'description',
+          );
+        }
+      });
+    }
+
+    return posts;
   }
 
   async findThumbnailPost(post_id: number): Promise<IArticleDB> {
@@ -198,48 +230,51 @@ export class SyncDataRepository extends BaseRepository {
     return await queryUpdate.execute();
   }
 
-  async findAudioPost(ids: number[]): Promise<Object[]>{
-
+  async findAudioPost(ids: number[]): Promise<Object[]> {
     const query: FindManyOptions<WpKnrPlayer> = {
       select: {
         id: true,
-        data: true
+        data: true,
       },
       where: {
-        id: In(ids)
-      }
-    }
+        id: In(ids),
+      },
+    };
 
-    const findData = await this.knrPlayer.find(query)
+    const findData = await this.knrPlayer.find(query);
 
-    return findData.length > 0 ? findData.map((dt:any)=>{ 
-      
-      let detailAudio:any = {}
+    return findData.length > 0
+      ? findData.map((dt: any) => {
+          let detailAudio: any = {};
 
-      for (const key in dt.data) {
-        if(key === 'audio') {
-         for (const childKey in dt.data[key]) {
-          detailAudio = dt.data[key][childKey]
-          detailAudio['id'] = childKey
-         }
-          
-        }
-      }
+          for (const key in dt.data) {
+            if (key === 'audio') {
+              for (const childKey in dt.data[key]) {
+                detailAudio = dt.data[key][childKey];
+                detailAudio['id'] = childKey;
+              }
+            }
+          }
 
-      return {
-        "playlist": dt.data.playlist,
-        "skin": dt.data.skin,
-        "author": detailAudio.author,
-        "volume": detailAudio.volume,
-        "id": dt.id,
-        "src": detailAudio.src.includes('https') ? detailAudio.src : detailAudio.src.replace('http', 'https'),
-        "autoplay": detailAudio.autoplay === 'false' ? false : true,
-        "image": detailAudio.image.includes('https:') || detailAudio.image.includes('http:') ? detailAudio.image : 'https:' + detailAudio.image,
-        "title": detailAudio.title,
-        "info": detailAudio.info
-      }
-
-     }) : []
+          return {
+            playlist: dt.data.playlist,
+            skin: dt.data.skin,
+            author: detailAudio.author,
+            volume: detailAudio.volume,
+            id: dt.id,
+            src: detailAudio.src.includes('https')
+              ? detailAudio.src
+              : detailAudio.src.replace('http', 'https'),
+            autoplay: detailAudio.autoplay === 'false' ? false : true,
+            image:
+              detailAudio.image.includes('https:') ||
+              detailAudio.image.includes('http:')
+                ? detailAudio.image
+                : 'https:' + detailAudio.image,
+            title: detailAudio.title,
+            info: detailAudio.info,
+          };
+        })
+      : [];
   }
-  
 }

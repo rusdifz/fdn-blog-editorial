@@ -2,7 +2,11 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 
 export function setContent(os: string, content: string): string {
-  const viewsPath = join(__dirname, '..', 'views');
+  const viewsPath = __dirname.replace(
+    '/dist/src/modules/article/helper',
+    '/views',
+  );
+
   let html = readFileSync(`${viewsPath}/article_detail_header.html`, 'utf-8');
   html += content;
   html += readFileSync(`${viewsPath}/article_detail_footer.html`, 'utf-8');
@@ -53,4 +57,31 @@ export function generateCat(cat_slugs: string[]) {
   } catch (e) {
     throw Error(e);
   }
+}
+
+export function extractFirstUrl(
+  base: string,
+  content: string,
+  toArray: boolean = false,
+): string {
+  if (!content || !content.includes(base)) return '';
+
+  const words = content.split(' ');
+  let resp: any = '';
+
+  for (const word of words) {
+    if (word.includes(base)) {
+      let result = word.slice(word.indexOf(base));
+      result = result.replace(/[^a-z0-9]+$/gi, '').replace(/"/g, '');
+
+      if (result.includes('>')) {
+        result = result.split('>')[0];
+      }
+
+      resp = toArray ? result.split(',') : result;
+      break;
+    }
+  }
+
+  return resp;
 }

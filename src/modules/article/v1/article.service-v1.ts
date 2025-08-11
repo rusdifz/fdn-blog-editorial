@@ -19,6 +19,7 @@ import {
   ResArticleSynergyMediaV1,
   ResArticleTagsV1,
   ResArticleV1,
+  ResArticleVideoBlog,
 } from './dto/response.dto';
 import {
   ReqGetQueryArticleListDTO,
@@ -31,6 +32,7 @@ import {
   ReqGetQueryArticleListByAuthorDTO,
   ReqGetQueryArticleListByDateDTO,
   ReqGetArticleByTagBrandSlug,
+  ReqGetArticleCategoryVideo,
 } from './dto/request.dto';
 
 import { ArticleMappingV1 } from './mappings/view.mapping';
@@ -168,14 +170,12 @@ export class ArticleServiceV1 {
       throw new NotFoundException('Not Found');
     }
 
-    article['content'] = setContent(
-      device == 1 ? 'ios' : 'android',
-      article.content,
-    );
+    const [content, getProfileFd] = await Promise.all([
+      setContent(device == 1 ? 'ios' : 'android', article.content),
+      this.userHttpService.getProfile(article.author.username),
+    ]);
 
-    const getProfileFd = await this.userHttpService.getProfile(
-      article.author.username,
-    );
+    article['content'] = content;
 
     if (getProfileFd && getProfileFd?.data?.picture?.medium) {
       article.author['image'] = getProfileFd.data.picture.medium;
@@ -412,13 +412,39 @@ export class ArticleServiceV1 {
 
     const respData =
       searchArticle[0].length > 0
-        ? await this.mappingV1.mapDbToResArticleOld(searchArticle[0])
+        ? await this.mappingV1.mapDbToResArticleBrandsSimilar(searchArticle[0])
         : [];
 
     return {
       data: respData,
       count: searchArticle[1],
       resp_old: true,
+    };
+  }
+
+  async getArticleVideoBlog(
+    props: ReqGetArticleCategoryVideo,
+  ): Promise<{
+    data: ResArticleListV1[] | ResArticleVideoBlog[];
+    count: number;
+  }> {
+    const searchArticleVideo = await this.elasticsearch.findVideoBlog(props);
+
+    let respData = [];
+
+    if (searchArticleVideo.data.length > 0) {
+      if (props.tag_slug) {
+        respData = searchArticleVideo.data;
+      } else {
+        respData = await this.mappingV1.mapEsToArticleVideoBlog(
+          searchArticleVideo.data,
+        );
+      }
+    }
+
+    return {
+      data: respData,
+      count: searchArticleVideo.count,
     };
   }
 }

@@ -16,26 +16,32 @@ export class QueryArticleDetailDTO extends PaginationDTO {}
 
 export class ReqGetQueryArticleListDTO extends PaginationDTO {
   @ApiPropertyOptional({ example: 'made-in-indonesia' })
+  @IsOptional()
   @IsString()
   @Transform(({ value }) => value.trim().replace(/-/g, '_'))
   cat_slug?: string;
 
   @ApiPropertyOptional()
+  @IsOptional()
   @IsString()
   date_from?: string;
 
   @ApiPropertyOptional()
+  @IsOptional()
   @IsString()
   date_until?: string;
 
   @ApiPropertyOptional({ example: 'biore' })
+  @IsOptional()
   @IsString()
   @Transform(({ value }) => value.trim().toLowerCase())
   search?: string;
 
+  @IsOptional()
   @IsBoolean()
   no_sponsored?: boolean = false;
 
+  @IsOptional()
   @IsNumber()
   device: number = 1;
 }
@@ -72,6 +78,7 @@ export class ReqGetQueryArticleReviewPageDTO extends PaginationDTO {
   cat_slug?: string;
 
   @ApiPropertyOptional({ example: 'biore' })
+  @IsOptional()
   @IsString()
   @Transform(({ value }) => value.trim().toLowerCase())
   search?: string;
@@ -95,6 +102,20 @@ export class ReqGetQueryArticleListByDateDTO extends PaginationDTO {
   @IsOptional()
   @IsString()
   date: string;
+}
+
+export class ReqGetArticleCategoryVideo extends PaginationDTO {
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @Transform(({ value }) => value.trim())
+  search: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @Transform(({ value }) => value.trim().replace(/-/g, '_'))
+  tag_slug: string;
 }
 
 export class ReqGetArticleByTagBrandSlug extends PaginationDTO {

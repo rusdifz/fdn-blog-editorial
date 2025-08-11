@@ -3,16 +3,47 @@ stages:
   - deploy-dev
   - deploy-stag
   - deploy-prod
+  - publish_docs
+
+publish_docs:
+  tags:
+    - 'fdn'
+  stage: publish_docs
+  image:
+    name: alpine/git:latest
+    entrypoint: ['']
+  only:
+    - development
+  script:
+    - git clone https://gitlab-ci-token:$BE_ACCESS_TOKEN@gitlab.com/fdnetworks/api/fdn-api-docs.git fdn-api-docs
+    - cp fdn-blog-girlsbeyond.json fdn-api-docs/src/swagger-docs
+    - cd fdn-api-docs
+    - >
+      if [ -n "$(git status --porcelain)" ]; then
+        git config user.email "backend@femaledaily.com"
+        git config user.name "fdbe"
+        git add src/swagger-docs/fdn-blog-girlsbeyond.json
+        git commit -m "feature(update docs fdn-blog-girlsbeyond)"
+        git push origin master
+      else
+        echo "No Changes"
+      fi
 
 build-docker:
   stage: build-docker
-  image: docker:19.03.0
+  image: docker:20-dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_DRIVER: overlay2
+    DOCKER_TLS_CERTDIR: ''
   services:
-    - docker:19.03.0-dind
+    - name: docker:20-dind
+      alias: docker
+      command: ['--tls=false']
   before_script:
     - docker info
   tags:
-    - fdn
+    - 'fdn-gcp'
   only:
     - development
     - staging
@@ -27,7 +58,7 @@ deploy_dev:
   when: on_success
   image: alpine:latest
   tags:
-    - fdn
+    - 'fdn-gcp'
   only:
     - development
   script:
@@ -39,7 +70,7 @@ deploy_stag:
   when: on_success
   image: alpine:latest
   tags:
-    - fdn
+    - 'fdn-gcp'
   only:
     - staging
   script:
@@ -51,7 +82,7 @@ deploy_prod:
   when: on_success
   image: alpine:latest
   tags:
-    - fdn
+    - 'fdn-gcp'
   only:
     - master
   script:
@@ -105,7 +136,7 @@ deploy_prod:
     helm repo add ${repo_name} ${chart_url} --username ${helm_user} --password "${helm_pass}"
     helm repo update
   }
-  
+
   function deploy_dev() {
     echo "========================================================"
     echo "Deploying to Dev..."

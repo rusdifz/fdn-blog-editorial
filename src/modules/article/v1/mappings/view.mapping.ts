@@ -4,11 +4,12 @@ import {
   IArticlePopularEditorialEs,
 } from '../../interfaces/article.interface';
 import {
+  ResArticleBrandsSimilar,
   ResArticleListV1,
   ResArticleSynergyMediaV1,
 } from '../dto/response.dto';
 
-import { generateCat } from '../../helper/article.helper';
+import { extractFirstUrl, generateCat } from '../../helper/article.helper';
 import { dayjs } from 'src/common/helpers/date';
 
 @Injectable()
@@ -24,8 +25,8 @@ export class ArticleMappingV1 {
         title: dt.title,
         slug: dt.slug,
         excerpt: dt.excerpt,
-        url: dt.url,
-        image: dt.image,
+        url: dt.url ?? '',
+        image: dt.image ?? '',
         comment_count: dt.comment_count,
         author: {
           id: dt.author.id,
@@ -99,7 +100,97 @@ export class ArticleMappingV1 {
     return resp;
   }
 
-  async mapDbToResArticleOld(db: any[]): Promise<any[]> {
+  async mapEsToArticleVideoBlog(data: IArticleEditorialES[]): Promise<any[]> {
+    const resp: any[] = data.map((dt) => {
+      let channelId = '';
+
+      let yTubeUrl = '';
+      let isShortLink = false;
+
+      if (dt.content.includes('https://www.youtube.com/')) {
+        yTubeUrl = 'https://www.youtube.com/';
+      } else if (dt.content.includes('https://youtu.be/')) {
+        isShortLink = true;
+        yTubeUrl = 'https://youtu.be/';
+      }
+
+      let link = extractFirstUrl(yTubeUrl, dt.content);
+
+      if (link.includes('\n')) {
+        link = link.split('\n')[0];
+      }
+
+      let youtubeId = isShortLink ? link.split('/')[3] : link.split('=')[1];
+
+      if (link.includes('embed')) {
+        if (link.includes('watch?v')) {
+          const toarr = link.split('/');
+          const getafterUrl = toarr.indexOf(toarr[2]);
+          if (getafterUrl > 0) {
+            youtubeId = link
+              .split('/')
+              [getafterUrl + 1].replace('watch?v=', '')
+              .replace('[', '');
+          }
+        } else {
+          if (isShortLink) {
+            youtubeId = youtubeId.replace('[', '');
+          } else {
+            youtubeId = link.split('/')[4];
+          }
+        }
+      }
+
+      if (link.includes('watch')) {
+        var queryUrl = link.split('?')[1];
+
+        var queryUrlArr = [];
+
+        if (queryUrl.includes('&amp;')) {
+          queryUrlArr = queryUrl.split('&amp;');
+        } else if (queryUrl.includes('&')) {
+          queryUrlArr = queryUrl.split('&');
+        }
+
+        for (var i in queryUrlArr) {
+          var query = queryUrlArr[i].split('=');
+          if (query[0] == 'v') {
+            youtubeId = query[1];
+            break;
+          }
+        }
+      }
+
+      let thumbnail = youtubeId
+        ? `https://img.youtube.com/vi/${youtubeId.split('?')[0]}/0.jpg`
+        : 'https://img.youtube.com/vi/0.jpg';
+
+      return {
+        id: dt.id,
+        title: dt.title,
+        thumbnail,
+        link,
+        channel_id: channelId,
+        parent_category:
+          dt.parent_category_slugs.length > 0
+            ? generateCat(dt.parent_category_slugs)
+            : [],
+        category:
+          dt.category_slugs.length > 0 ? generateCat(dt.category_slugs) : [],
+        tags: dt.tag_slugs,
+        tag_slug: dt.tag_slugs,
+        point: 0,
+        created_at: dt.created_at,
+        created_at_timestamp: dt.created_at_num,
+      };
+    });
+
+    return resp;
+  }
+
+  async mapDbToResArticleBrandsSimilar(
+    db: any[],
+  ): Promise<ResArticleBrandsSimilar[]> {
     const resp = db.map((dt) => {
       dt.thumbnail = dt.thumbnail.replace('http://', 'https://');
 

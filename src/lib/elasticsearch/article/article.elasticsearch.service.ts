@@ -12,6 +12,7 @@ import { ArticleElasticSearchRepository } from './article.elasticsearch.reposito
 import { SlugOrId } from 'src/common/custom-type/detail.type';
 
 import {
+  ReqGetArticleCategoryVideo,
   ReqGetQueryArticleListByAuthorDTO,
   ReqGetQueryArticleListByCategoryDTO,
   ReqGetQueryArticleListByDateDTO,
@@ -49,6 +50,10 @@ export class ArticleElasticSearchService extends BaseElasticSearchRepository {
       'doc',
       data,
     );
+  }
+
+  async deleteArticleOne(id: number): Promise<void> {
+    await this.delete(this.indexEditorial, id.toString(), 'data');
   }
 
   async resetArticlePopular() {
@@ -316,6 +321,31 @@ export class ArticleElasticSearchService extends BaseElasticSearchRepository {
     const [paginate, sort] = await Promise.all([
       this.paginate((props.page - 1) * props.limit, props.limit),
       this.sort(props.sort, 'ASC'),
+    ]);
+
+    //append query, pagination & sort to body
+    const esBody: ESBody = {
+      query: queryES,
+      ...paginate,
+      ...sort,
+    };
+
+    return await this.finds<IArticleEditorialES>(
+      this.indexEditorial,
+      esBody,
+      'data',
+    );
+  }
+
+  async findVideoBlog(
+    props: ReqGetArticleCategoryVideo,
+  ): Promise<{ data: IArticleEditorialES[]; count: number }> {
+    const queryES = await this.elasticsearchRepository.queryVideoBlog(props);
+
+    //setup sort & pagination
+    const [paginate, sort] = await Promise.all([
+      this.paginate((props.page - 1) * props.limit, props.limit),
+      this.sort('id', 'DESC'),
     ]);
 
     //append query, pagination & sort to body
