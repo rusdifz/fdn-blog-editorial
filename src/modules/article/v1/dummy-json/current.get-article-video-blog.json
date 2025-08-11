@@ -1,0 +1,99 @@
+[
+  {
+    "id": 309026,
+    "title": "Spill Belanjaan Skincare & Makeup di Surabaya x Beauty!",
+    "thumbnail": "https://img.youtube.com/vi/ji8mqcu9JxM/0.jpg",
+    "link": "https://www.youtube.com/embed/ji8mqcu9JxM",
+    "channel_id": "ji8mqcu9JxM",
+    "category": [
+      {
+        "slug": "video-blog",
+        "name": "Video Blog"
+      }
+    ],
+    "parent_category": [
+      {
+        "slug": "video_blog",
+        "name": "Video Blog"
+      }
+    ],
+    "tags": [
+      {
+        "slug": "skincare_lokal",
+        "name": "Skincare Lokal"
+      },
+      {
+        "slug": "makeup_lokal",
+        "name": "Makeup Lokal"
+      },
+      {
+        "slug": "shopping_haul",
+        "name": "Shopping Haul"
+      },
+      {
+        "slug": "surabaya_x-beauty-2025",
+        "name": "Surabaya X Beauty 2025"
+      }
+    ],
+    "point": 0,
+    "created_at": "2025-08-06T18:26:18.000Z",
+    "created_at_timestamp": 1754504778,
+    "tag_slug": "makeup-lokal"
+  },
+  {
+    "id": 306709,
+    "title": "Akhirnya Gajian! Ini 6 Makeup Lokal Baru yang Bisa Dijadiin Self Reward",
+    "thumbnail": "https://img.youtube.com/vi/0.jpg",
+    "link": "",
+    "channel_id": "",
+    "category": [
+      {
+        "slug": "makeup",
+        "name": "Makeup"
+      }
+    ],
+    "parent_category": [],
+    "tags": [
+      {
+        "slug": "makeup",
+        "name": "Makeup"
+      },
+      {
+        "slug": "rollover_reaction",
+        "name": "Rollover Reaction"
+      },
+      {
+        "slug": "rose_all-day",
+        "name": "Rose All Day"
+      },
+      {
+        "slug": "makeup_lokal",
+        "name": "Makeup Lokal"
+      },
+      {
+        "slug": "produk_lokal",
+        "name": "Produk Lokal"
+      },
+      {
+        "slug": "dear_me-beauty",
+        "name": "Dear Me Beauty"
+      },
+      {
+        "slug": "aeris",
+        "name": "Aeris"
+      },
+      {
+        "slug": "from_this-island",
+        "name": "From This Island"
+      },
+      {
+        "slug": "from_this-island-mangosteen-brightening-serum",
+        "name": "From This Island Mangosteen Brightening Serum"
+      }
+    ],
+    "point": 0,
+    "created_at": "2025-06-03T13:00:39.000Z",
+    "created_at_timestamp": 1748955639,
+    "tag_slug": "makeup-lokal"
+  }
+]

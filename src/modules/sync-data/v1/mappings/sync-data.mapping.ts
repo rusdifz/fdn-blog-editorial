@@ -126,7 +126,7 @@ export class SyncDataMappingV1 {
         image: postEntity.author.user_email
           ? `https://secure.gravatar.com/avatar/${createHash('md5').update(postEntity.author.user_email).digest('hex')}?s=192&d=mm&r=g`
           : '',
-        bio: postEntity.author.userMeta[0].meta_value ?? '',
+        bio: postEntity.author.userMeta[0]?.meta_value ?? '',
       },
       seo_meta: seoMeta,
       pages: mapContent.pages,

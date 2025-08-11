@@ -7,12 +7,14 @@ import {
 } from 'src/common/responses/common.response';
 
 import {
+  ResArticleBrandsSimilar,
   ResArticleCategoriesV1,
   ResArticleListV1,
   ResArticlePopularV1,
   ResArticleSynergyMediaV1,
   ResArticleTagsV1,
   ResArticleV1,
+  ResArticleVideoBlog,
 } from '../dto/response.dto';
 
 import * as getArticleDetailDummy from '../dummy-json/current.get-article-detail.json';
@@ -21,6 +23,8 @@ import * as getArticlePopularDummy from '../dummy-json/current.get-article-popul
 import * as getArticleSynergyMediaDummy from '../dummy-json/current.get-article-synergy-media.json';
 import * as getArticleTagsDummy from '../dummy-json/current.get-article-tags.json';
 import * as getArticleCategoriesDummy from '../dummy-json/current.get-article-categories.json';
+import * as getArticleBrandsSimilar from '../dummy-json/current.get-article-brands-similar.json';
+import * as getArticleVideoBlogDummy from '../dummy-json/current.get-article-video-blog.json';
 
 export class SwgDetailArticleV1 {
   @ApiProperty()
@@ -88,6 +92,44 @@ export class SwgArticleCategoriesV1 {
     example: getArticleCategoriesDummy,
   })
   data: ResArticleCategoriesV1;
+}
+
+export class SwgArticleListNoContent {
+  @ApiProperty({ example: { code: 204, msg: 'no content' } })
+  meta: Meta;
+
+  @ApiProperty({
+    example: [],
+  })
+  data: [];
+}
+
+export class SwgListArticleBrandsSimilarV1 {
+  @ApiProperty()
+  meta: Meta;
+
+  @ApiProperty({
+    type: [ResArticleBrandsSimilar],
+    example: getArticleBrandsSimilar,
+  })
+  data: ResArticleBrandsSimilar[];
+
+  @ApiProperty()
+  pagination: Pagination;
+}
+
+export class SwgListArticleVideoBlogV1 {
+  @ApiProperty()
+  meta: Meta;
+
+  @ApiProperty({
+    type: [ResArticleVideoBlog],
+    example: getArticleVideoBlogDummy,
+  })
+  data: ResArticleVideoBlog[];
+
+  @ApiProperty()
+  pagination: Pagination;
 }
 
 // export class SwgListArticleCampaignV1 {

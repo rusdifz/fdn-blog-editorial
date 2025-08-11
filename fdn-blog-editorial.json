@@ -1,0 +1,3998 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/blog/v1/article": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleList",
+        "summary": "Endpoint Article List",
+        "description": "Get Article List",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "cat_slug",
+            "required": false,
+            "in": "query",
+            "example": "made-in-indonesia",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_until",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "example": "biore",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "required": false,
+            "in": "header",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "version",
+            "required": false,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "required": false,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgListArticleV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/no_sponsored": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleListNoSponsored",
+        "summary": "Endpoint Article List No Sponsored",
+        "description": "Get Article List No Sponsored",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "cat_slug",
+            "required": false,
+            "in": "query",
+            "example": "made-in-indonesia",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_until",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "example": "biore",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "required": false,
+            "in": "header",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "version",
+            "required": false,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "required": false,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgListArticleV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/popular": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticlePopular",
+        "summary": "Endpoint Article Popular",
+        "description": "Get Article Popular",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgArticlePopularV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/synergy_media": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleSynergyMedia",
+        "summary": "Endpoint Article Synergy Media",
+        "description": "Get Article Synergy Media",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgArticleSynergyMediaV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/tag/{tag_slug}": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleByTag",
+        "summary": "Endpoint Article By Tag",
+        "description": "Get Article By Tag",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "tag_slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgListArticleV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/tags": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleTags",
+        "summary": "Endpoint Article By Tags Slugs",
+        "description": "Get Article By Tags Slugs",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "slugs",
+            "required": true,
+            "in": "query",
+            "example": "fashion",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgArticleTagsV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/review": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleReviewPage",
+        "summary": "Endpoint Article Review",
+        "description": "Get Article On Review Page",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "slugs",
+            "required": true,
+            "in": "query",
+            "example": "fashion",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgListArticleV1"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "List Empty",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgArticleListNoContent"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/category/{category_slug}": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleListByCategorySlug",
+        "summary": "Endpoint Article List Category",
+        "description": "Get Article By Category Slug",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "tag",
+            "required": false,
+            "in": "query",
+            "example": "fashion",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category_slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgListArticleV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/categories": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleCategories",
+        "summary": "Endpoint Article By Categories",
+        "description": "Get Article By Categories Slugs",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "slugs",
+            "required": true,
+            "in": "query",
+            "example": "made-in-indonesia",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgArticleCategoriesV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/author/{author}": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleListByAuthorName",
+        "summary": "Endpoint Article List Author",
+        "description": "Get Article By Author Name",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "author",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgListArticleV1"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "List Empty",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgArticleListNoContent"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/date": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleListByDate",
+        "summary": "Endpoint Article List Date",
+        "description": "Get Article By Date",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "year",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "month",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgListArticleV1"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "List Empty",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgArticleListNoContent"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/preview/{id}": {
+      "get": {
+        "operationId": "ArticleControllerV1_getPreviewArticle",
+        "summary": "Endpoint Article Preview",
+        "description": "Endpoint to get article preview data before publishing",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgDetailArticleV1"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgDetailArticleNotFound"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/{slugorid}": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleDetail",
+        "summary": "Article detail with slug or id",
+        "description": "Get detail Article  with slug or id",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "required": false,
+            "in": "header",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "version",
+            "required": false,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "required": false,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgDetailArticleV1"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgDetailArticleNotFound"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/brands/similar_article": {
+      "post": {
+        "operationId": "ArticleControllerV1_getArticleSlugTagByBody",
+        "summary": "Endpoint Article Tag Brand Slug Method POST",
+        "description": "Endpoint get article tag brand slug Method POST",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReqGetArticleByTagBrandSlug"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgListArticleBrandsSimilarV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      },
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleSlugTag",
+        "summary": "Endpoint Article Tag Brand Slug Method GET",
+        "description": "Endpoint get article tag brand slug Method GET",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "brands_slug",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgDetailArticleV1"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgDetailArticleNotFound"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/category/video": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleCategoryVideo",
+        "summary": "Endpoint Article Video Blog",
+        "description": "Endpoint get article video blog",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag_slug",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgListArticleVideoBlogV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/category/video/{slug}": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleCategoryVideoSlug",
+        "summary": "Endpoint Article Video Blog with slug",
+        "description": "Endpoint get article video blog with slug",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag_slug",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgListArticleVideoBlogV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/category/video/tag/{tag_slug}": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleCategoryVideoByTag",
+        "summary": "Endpoint Article Category Video Blog by Tag",
+        "description": "Endpoint get article category video blog by tag",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag_slug",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag_slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgListArticleV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/taxonomy/options": {
+      "get": {
+        "operationId": "TaxonomyControllerV1_getArticleOptions",
+        "summary": "Endpoint Get Options Blog",
+        "description": "Endpoint get blog options",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "keyword",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 5,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Taxonomy"
+        ]
+      }
+    },
+    "/blog/v1/sync/article/cron/future-post": {
+      "get": {
+        "operationId": "SyncDataControllerV1_cronPublishPostScheduled",
+        "summary": "Endpoint cronjob Sync Scheduled Article to Elasticsearch",
+        "description": "Endpoint cronjob Sync Scheduled Article to Elasticsearch",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Sync Data"
+        ]
+      }
+    },
+    "/blog/v1/sync/article/cron/popular": {
+      "get": {
+        "operationId": "SyncDataControllerV1_cronPopularGA",
+        "summary": "Endpoint cronjob Popular Article to Elasticsearch",
+        "description": "Endpoint cronjob Popular Article to Elasticsearch",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Sync Data"
+        ]
+      }
+    },
+    "/blog/v1/sync/article/{slug_or_id}": {
+      "get": {
+        "operationId": "SyncDataControllerV1_syncDbToEsArticle",
+        "summary": "Endpoint Sync Article to Elasticsearch",
+        "description": "Endpoint Sync Article to Elasticsearch by Slug or Id",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgSyncDataArticleV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Sync Data"
+        ]
+      }
+    },
+    "/blog/v1/sync/article/bulk/data": {
+      "get": {
+        "operationId": "SyncDataControllerV1_syncDbToEsArticleBulk",
+        "summary": "Endpoint Sync Article to Elasticsearch",
+        "description": "Endpoint Sync Article to Elasticsearch by Slug or Id",
+        "parameters": [
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgSyncDataArticleBulkV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Sync Data"
+        ]
+      }
+    },
+    "/blog/v1/sync/article/webhook/dashboard-wordpress": {
+      "post": {
+        "operationId": "SyncDataControllerV1_webhookWordpressSyncArticle",
+        "summary": "Endpoint Sync Article to Elasticsearch",
+        "description": "Endpoint Sync Article to Elasticsearch by Slug or Id",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReqBodyWebhookWordpress"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Sync Data"
+        ]
+      }
+    },
+    "/blog/v1/sync/article/webhook/dashboard-wordpress/delete": {
+      "post": {
+        "operationId": "SyncDataControllerV1_webhookWordpressDeleteArticle",
+        "summary": "Endpoint Sync Article to Elasticsearch",
+        "description": "Endpoint Sync Article to Elasticsearch by Slug or Id",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReqBodyWebhookWordpress"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Sync Data"
+        ]
+      }
+    },
+    "/blog/v1/author/{username}": {
+      "get": {
+        "operationId": "UserControllerV1_getArticleDetail",
+        "summary": "Get Author Detail",
+        "description": "Get author detail by username",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "username",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgDetailAuthorV1"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgDetailAuthorNotFound"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Author"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "API Editorial Blog",
+    "description": "Editorial API description <br><br>\n        **Base URL** <br><br>\n        **Development** <br>https://api-dev-new.femaledaily.net <br><br>\n        **Staging**     <br>https://api-canary-new.femaledaily.com <br><br>\n        **Production**  <br>https://api-new.femaledaily.com <br><br>",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [
+    {
+      "url": "https://api-dev-new.femaledaily.net/app",
+      "description": "Development"
+    },
+    {
+      "url": "https://api-canary-new.femaledaily.com/app",
+      "description": "Staging"
+    },
+    {
+      "url": "https://api-new.femaledaily.com/app",
+      "description": "Production"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "Meta": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "number",
+            "example": 200
+          },
+          "msg": {
+            "type": "string",
+            "example": "success"
+          }
+        },
+        "required": [
+          "code",
+          "msg"
+        ]
+      },
+      "ResArticleListV1": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "author": {
+            "type": "object"
+          },
+          "image": {
+            "type": "string"
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "comment_count": {
+            "type": "number"
+          },
+          "parent_category_slugs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category_slugs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tag_slugs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category_slug": {
+            "type": "string"
+          },
+          "category": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "parent_category": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "slug",
+          "url",
+          "author",
+          "image",
+          "excerpt",
+          "comment_count",
+          "parent_category_slugs",
+          "category_slugs",
+          "tag_slugs",
+          "category_slug",
+          "category",
+          "parent_category",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "Pagination": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "number",
+            "example": 1
+          },
+          "total": {
+            "type": "number",
+            "example": 2923
+          },
+          "total_page": {
+            "type": "number",
+            "example": 585
+          }
+        },
+        "required": [
+          "page",
+          "total",
+          "total_page"
+        ]
+      },
+      "SwgListArticleV1": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+            "example": [
+              {
+                "id": 309125,
+                "title": "Kolaborasi BLP Beauty dan Du Anyam Hadirkan Sinergi “Be The Strength in You: Berdaya Lewat Berbagi”",
+                "slug": "kolaborasi-blp-beauty-dan-du-anyam-hadirkan-sinergi-be-the-strength-in-you-berdaya-lewat-berbagi",
+                "excerpt": "BLP Beauty dan Du Anyam berkolaborasi untuk rayakan kecantikan dengan tujuan dan pemberdayaan perempuan Indonesia.",
+                "comment_count": 0,
+                "parent_category_slugs": [
+                  "lifestyle"
+                ],
+                "category_slugs": [
+                  "makeup",
+                  "lifestyle"
+                ],
+                "author": {
+                  "id": 101406,
+                  "email": "diaanapriliana@gmail.com",
+                  "username": "diaan_acil",
+                  "name": "diaan_acil"
+                },
+                "created_at": "2025-08-08 21:00:36",
+                "updated_at": "2025-08-08 20:34:34",
+                "tag_slugs": [
+                  "beauty",
+                  "makeup",
+                  "blp_beauty",
+                  "industry_news",
+                  "du_anyam"
+                ],
+                "url": "https://editorial.femaledaily.com/blog/2025/08/08/kolaborasi-blp-beauty-dan-du-anyam-hadirkan-sinergi-be-the-strength-in-you-berdaya-lewat-berbagi",
+                "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/BLP-Beauty-x-Du-Anyam.png",
+                "category": [
+                  {
+                    "slug": "makeup",
+                    "name": "Makeup"
+                  },
+                  {
+                    "slug": "lifestyle",
+                    "name": "Lifestyle"
+                  }
+                ],
+                "parent_category": [
+                  {
+                    "slug": "lifestyle",
+                    "name": "Lifestyle"
+                  }
+                ],
+                "category_slug": "makeup"
+              },
+              {
+                "id": 309124,
+                "title": "Black Eyed Peas Hingga Hearts2Hearts Siap Guncang Panggung LaLaLa Festival 2025!",
+                "slug": "black-eyed-peas-hingga-hearts2hearts-siap-guncang-panggung-lalala-festival-2025",
+                "excerpt": " Dari nostalgia Black Eyed Peas  hingga debut Hearts2Hearts, LaLaLa Festival 2025 nggak boleh kamu lewatkan.",
+                "comment_count": 0,
+                "parent_category_slugs": [
+                  "lifestyle"
+                ],
+                "category_slugs": [
+                  "entertainment",
+                  "lifestyle"
+                ],
+                "author": {
+                  "id": 16088,
+                  "email": "andien@femaledaily.com",
+                  "username": "annedean",
+                  "name": "annedean"
+                },
+                "created_at": "2025-08-08 19:00:36",
+                "updated_at": "2025-08-08 19:15:03",
+                "tag_slugs": [
+                  "konser_jakarta",
+                  "hearts2hearts",
+                  "lalala_festival_2025",
+                  "black_eyed_peas",
+                  "lany"
+                ],
+                "url": "https://editorial.femaledaily.com/blog/2025/08/08/black-eyed-peas-hingga-hearts2hearts-siap-guncang-panggung-lalala-festival-2025",
+                "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/PRESSCON-LALALA-32.jpg",
+                "category": [
+                  {
+                    "slug": "entertainment",
+                    "name": "Entertainment"
+                  },
+                  {
+                    "slug": "lifestyle",
+                    "name": "Lifestyle"
+                  }
+                ],
+                "parent_category": [
+                  {
+                    "slug": "lifestyle",
+                    "name": "Lifestyle"
+                  }
+                ],
+                "category_slug": "entertainment"
+              }
+            ],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResArticleListV1"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "required": [
+          "meta",
+          "data",
+          "pagination"
+        ]
+      },
+      "ResArticlePopularV1": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "author": {
+            "type": "object"
+          },
+          "parent_category_slugs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category_slug": {
+            "type": "string"
+          },
+          "sort": {
+            "type": "number"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "excerpt",
+          "url",
+          "image",
+          "author",
+          "parent_category_slugs",
+          "category_slug",
+          "sort",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "SwgArticlePopularV1": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+            "example": [
+              {
+                "id": 308939,
+                "slug": "lirik-4-skincare-dan-makeup-baru-dari-brand-lokal",
+                "title": "Formula dan Packaging-nya Juara, Lirik 4 Skincare dan Makeup Baru dari Brand Lokal!",
+                "excerpt": "Brand lokal nggak berhenti berinovasi! Mulai dari skincare sampai makeup lokal, semuanya makin menarik untuk dieksplor!",
+                "url": "https://editorial.femaledaily.com/blog/2025/08/05/lirik-4-skincare-dan-makeup-baru-dari-brand-lokal",
+                "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/brand-lokal-baru.png",
+                "author": {
+                  "id": 101007,
+                  "username": "salmanrh",
+                  "name": "salmanrh"
+                },
+                "category_slug": "makeup",
+                "sort": 7,
+                "created_at": "2025-08-05T20:00:27.000Z",
+                "updated_at": "2025-08-05T15:25:04.000Z"
+              },
+              {
+                "id": 309051,
+                "slug": "selain-packaging-yang-gemas-3-cushion-terbaru-ini-hasilnya-flawless-banget",
+                "title": "Selain Packaging yang Gemas, 3 Cushion Terbaru Ini Hasilnya Flawless Banget!",
+                "excerpt": "Siapa yang termasuk tim sat-set pakai cushion, dibanding tim pakai foundation? Kalau kamu salah satunya, wajib lirik 3 cushion terbaru ini!",
+                "url": "https://editorial.femaledaily.com/blog/2025/08/07/selain-packaging-yang-gemas-3-cushion-terbaru-ini-hasilnya-flawless-banget",
+                "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/cushion.png",
+                "author": {
+                  "id": 101007,
+                  "email": "salma@femaledaily.com",
+                  "username": "salmanrh",
+                  "name": "salmanrh"
+                },
+                "category_slug": "makeup",
+                "sort": 8,
+                "created_at": "2025-08-07T20:00:41.000Z",
+                "updated_at": "2025-08-07T14:28:05.000Z"
+              }
+            ],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResArticlePopularV1"
+            }
+          }
+        },
+        "required": [
+          "meta",
+          "data"
+        ]
+      },
+      "ResArticleSynergyMediaV1": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "primary_category": {
+            "type": "object"
+          },
+          "url": {
+            "type": "object"
+          },
+          "created_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "slug",
+          "image",
+          "primary_category",
+          "url",
+          "created_at"
+        ]
+      },
+      "SwgArticleSynergyMediaV1": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+            "example": [
+              {
+                "id": 308889,
+                "slug": "lirik-penampilan-luna-maya-yang-fun-dan-chic-di-after-party",
+                "title": "Lirik Penampilan Luna Maya yang Fun dan Chic di After Party!",
+                "primary_category": {
+                  "name": "style",
+                  "slug": "style"
+                },
+                "url": {
+                  "article": "/2025/08/04/lirik-penampilan-luna-maya-yang-fun-dan-chic-di-after-party",
+                  "category": "/category/style"
+                },
+                "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/Luna-maya-after-party.png",
+                "created_at": "2025-08-04T12:00:55.000Z"
+              },
+              {
+                "id": 308844,
+                "slug": "tampil-glam-dengan-glaze-skin-makeup-intip-gaya-luna-maya-saat-resepsi-di-jakarta",
+                "title": "Tampil Glam dengan Glaze Skin Makeup, Intip Gaya Luna Maya saat Resepsi di Jakarta!",
+                "primary_category": {
+                  "name": "style",
+                  "slug": "style"
+                },
+                "url": {
+                  "article": "/2025/08/01/tampil-glam-dengan-glaze-skin-makeup-intip-gaya-luna-maya-saat-resepsi-di-jakarta",
+                  "category": "/category/style"
+                },
+                "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/luna-maya-resepsi.jpg",
+                "created_at": "2025-08-01T18:35:23.000Z"
+              }
+            ],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResArticleSynergyMediaV1"
+            }
+          }
+        },
+        "required": [
+          "meta",
+          "data"
+        ]
+      },
+      "ResArticleTagsV1": {
+        "type": "object",
+        "properties": {}
+      },
+      "SwgArticleTagsV1": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+            "example": {
+              "fashion": [
+                {
+                  "id": 308999,
+                  "title": "Punya Desain yang Autentik, Intip 4 Brand Fashion Lokal dengan Nuansa Etnik!",
+                  "slug": "punya-desain-yang-autentik-intip-4-brand-fashion-lokal-dengan-nuansa-etnik",
+                  "excerpt": "Produk dengan makna di baliknya memang selalu spesial. Sama halnya dengan brand fashion lokal ini yang membawa cerita tentang Indonesia!",
+                  "comment_count": 0,
+                  "category_slugs": [
+                    "style"
+                  ],
+                  "tag_slugs": [
+                    "fashion",
+                    "sejauh_mata_memandang",
+                    "oemah_etnik",
+                    "brand_fashion_lokal"
+                  ],
+                  "author": {
+                    "id": 101007,
+                    "email": "salma@femaledaily.com",
+                    "username": "salmanrh",
+                    "name": "salmanrh"
+                  },
+                  "parent_category_slugs": [
+                    "style"
+                  ],
+                  "created_at": "2025-08-06T10:00:48.000Z",
+                  "updated_at": "2025-08-06T09:44:57.000Z",
+                  "url": "https://editorial.femaledaily.com/blog/2025/08/06/punya-desain-yang-autentik-intip-4-brand-fashion-lokal-dengan-nuansa-etnik",
+                  "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/brand-fashion-lokal.png",
+                  "category": [
+                    {
+                      "slug": "style",
+                      "name": "Style"
+                    }
+                  ],
+                  "parent_category": [
+                    {
+                      "slug": "style",
+                      "name": "Style"
+                    }
+                  ],
+                  "category_slug": "style"
+                },
+                {
+                  "id": 308889,
+                  "title": "Lirik Penampilan Luna Maya yang Fun dan Chic di After Party!",
+                  "slug": "lirik-penampilan-luna-maya-yang-fun-dan-chic-di-after-party",
+                  "excerpt": "Nggak berhenti bikin netizen terpukau, kali ini, Luna Maya dan Maxime Bouttier tampil dengan gaya yang lebih fun dan chic di after party!",
+                  "comment_count": 0,
+                  "category_slugs": [
+                    "makeup",
+                    "style"
+                  ],
+                  "tag_slugs": [
+                    "fashion",
+                    "wedding",
+                    "luna_maya",
+                    "celebrity_2",
+                    "makeup",
+                    "maxime_bouttier"
+                  ],
+                  "author": {
+                    "id": 101007,
+                    "email": "salma@femaledaily.com",
+                    "username": "salmanrh",
+                    "name": "salmanrh"
+                  },
+                  "parent_category_slugs": [
+                    "style"
+                  ],
+                  "created_at": "2025-08-04T12:00:55.000Z",
+                  "updated_at": "2025-08-04T11:52:32.000Z",
+                  "url": "https://editorial.femaledaily.com/blog/2025/08/04/lirik-penampilan-luna-maya-yang-fun-dan-chic-di-after-party",
+                  "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/Luna-maya-after-party.png",
+                  "category": [
+                    {
+                      "slug": "makeup",
+                      "name": "Makeup"
+                    },
+                    {
+                      "slug": "style",
+                      "name": "Style"
+                    }
+                  ],
+                  "parent_category": [
+                    {
+                      "slug": "style",
+                      "name": "Style"
+                    }
+                  ],
+                  "category_slug": "makeup"
+                }
+              ],
+              "wedding": [
+                {
+                  "id": 308889,
+                  "title": "Lirik Penampilan Luna Maya yang Fun dan Chic di After Party!",
+                  "slug": "lirik-penampilan-luna-maya-yang-fun-dan-chic-di-after-party",
+                  "excerpt": "Nggak berhenti bikin netizen terpukau, kali ini, Luna Maya dan Maxime Bouttier tampil dengan gaya yang lebih fun dan chic di after party!",
+                  "comment_count": 0,
+                  "category_slugs": [
+                    "makeup",
+                    "style"
+                  ],
+                  "tag_slugs": [
+                    "fashion",
+                    "wedding",
+                    "luna_maya",
+                    "celebrity_2",
+                    "makeup",
+                    "maxime_bouttier"
+                  ],
+                  "author": {
+                    "id": 101007,
+                    "email": "salma@femaledaily.com",
+                    "username": "salmanrh",
+                    "name": "salmanrh"
+                  },
+                  "parent_category_slugs": [
+                    "style"
+                  ],
+                  "created_at": "2025-08-04T12:00:55.000Z",
+                  "updated_at": "2025-08-04T11:52:32.000Z",
+                  "url": "https://editorial.femaledaily.com/blog/2025/08/04/lirik-penampilan-luna-maya-yang-fun-dan-chic-di-after-party",
+                  "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/Luna-maya-after-party.png",
+                  "category": [
+                    {
+                      "slug": "makeup",
+                      "name": "Makeup"
+                    },
+                    {
+                      "slug": "style",
+                      "name": "Style"
+                    }
+                  ],
+                  "parent_category": [
+                    {
+                      "slug": "style",
+                      "name": "Style"
+                    }
+                  ],
+                  "category_slug": "makeup"
+                },
+                {
+                  "id": 308844,
+                  "title": "Tampil Glam dengan Glaze Skin Makeup, Intip Gaya Luna Maya saat Resepsi di Jakarta!",
+                  "slug": "tampil-glam-dengan-glaze-skin-makeup-intip-gaya-luna-maya-saat-resepsi-di-jakarta",
+                  "excerpt": "Gaya Luna Maya di acara resepsi bersama Maxime Bouttier jadi salah satu highlight dari keseluruhan penampilannya di acara pernikahan!",
+                  "comment_count": 0,
+                  "category_slugs": [
+                    "makeup",
+                    "style"
+                  ],
+                  "tag_slugs": [
+                    "wedding",
+                    "luna_maya",
+                    "celebrity_2",
+                    "maxime_bouttier",
+                    "resepsi_pernikahan"
+                  ],
+                  "author": {
+                    "id": 101007,
+                    "email": "salma@femaledaily.com",
+                    "username": "salmanrh",
+                    "name": "salmanrh"
+                  },
+                  "parent_category_slugs": [
+                    "style"
+                  ],
+                  "created_at": "2025-08-01T18:35:23.000Z",
+                  "updated_at": "2025-08-01T18:33:29.000Z",
+                  "url": "https://editorial.femaledaily.com/blog/2025/08/01/tampil-glam-dengan-glaze-skin-makeup-intip-gaya-luna-maya-saat-resepsi-di-jakarta",
+                  "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/luna-maya-resepsi.jpg",
+                  "category": [
+                    {
+                      "slug": "makeup",
+                      "name": "Makeup"
+                    },
+                    {
+                      "slug": "style",
+                      "name": "Style"
+                    }
+                  ],
+                  "parent_category": [
+                    {
+                      "slug": "style",
+                      "name": "Style"
+                    }
+                  ],
+                  "category_slug": "makeup"
+                }
+              ]
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ResArticleTagsV1"
+              }
+            ]
+          }
+        },
+        "required": [
+          "meta",
+          "data"
+        ]
+      },
+      "SwgArticleListNoContent": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "example": {
+              "code": 204,
+              "msg": "no content"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Meta"
+              }
+            ]
+          },
+          "data": {
+            "example": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "meta",
+          "data"
+        ]
+      },
+      "ResArticleCategoriesV1": {
+        "type": "object",
+        "properties": {}
+      },
+      "SwgArticleCategoriesV1": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+            "example": {
+              "fashion": [
+                {
+                  "id": 308999,
+                  "title": "Punya Desain yang Autentik, Intip 4 Brand Fashion Lokal dengan Nuansa Etnik!",
+                  "slug": "punya-desain-yang-autentik-intip-4-brand-fashion-lokal-dengan-nuansa-etnik",
+                  "excerpt": "Produk dengan makna di baliknya memang selalu spesial. Sama halnya dengan brand fashion lokal ini yang membawa cerita tentang Indonesia!",
+                  "comment_count": 0,
+                  "category_slugs": [
+                    "style"
+                  ],
+                  "tag_slugs": [
+                    "fashion",
+                    "sejauh_mata_memandang",
+                    "oemah_etnik",
+                    "brand_fashion_lokal"
+                  ],
+                  "author": {
+                    "id": 101007,
+                    "email": "salma@femaledaily.com",
+                    "username": "salmanrh",
+                    "name": "salmanrh"
+                  },
+                  "parent_category_slugs": [
+                    "style"
+                  ],
+                  "created_at": "2025-08-06T10:00:48.000Z",
+                  "updated_at": "2025-08-06T09:44:57.000Z",
+                  "url": "https://editorial.femaledaily.com/blog/2025/08/06/punya-desain-yang-autentik-intip-4-brand-fashion-lokal-dengan-nuansa-etnik",
+                  "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/brand-fashion-lokal.png",
+                  "category": [
+                    {
+                      "slug": "style",
+                      "name": "Style"
+                    }
+                  ],
+                  "parent_category": [
+                    {
+                      "slug": "style",
+                      "name": "Style"
+                    }
+                  ],
+                  "category_slug": "style"
+                },
+                {
+                  "id": 308889,
+                  "title": "Lirik Penampilan Luna Maya yang Fun dan Chic di After Party!",
+                  "slug": "lirik-penampilan-luna-maya-yang-fun-dan-chic-di-after-party",
+                  "excerpt": "Nggak berhenti bikin netizen terpukau, kali ini, Luna Maya dan Maxime Bouttier tampil dengan gaya yang lebih fun dan chic di after party!",
+                  "comment_count": 0,
+                  "category_slugs": [
+                    "makeup",
+                    "style"
+                  ],
+                  "tag_slugs": [
+                    "fashion",
+                    "wedding",
+                    "luna_maya",
+                    "celebrity_2",
+                    "makeup",
+                    "maxime_bouttier"
+                  ],
+                  "author": {
+                    "id": 101007,
+                    "email": "salma@femaledaily.com",
+                    "username": "salmanrh",
+                    "name": "salmanrh"
+                  },
+                  "parent_category_slugs": [
+                    "style"
+                  ],
+                  "created_at": "2025-08-04T12:00:55.000Z",
+                  "updated_at": "2025-08-04T11:52:32.000Z",
+                  "url": "https://editorial.femaledaily.com/blog/2025/08/04/lirik-penampilan-luna-maya-yang-fun-dan-chic-di-after-party",
+                  "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/Luna-maya-after-party.png",
+                  "category": [
+                    {
+                      "slug": "makeup",
+                      "name": "Makeup"
+                    },
+                    {
+                      "slug": "style",
+                      "name": "Style"
+                    }
+                  ],
+                  "parent_category": [
+                    {
+                      "slug": "style",
+                      "name": "Style"
+                    }
+                  ],
+                  "category_slug": "makeup"
+                }
+              ],
+              "wedding": [
+                {
+                  "id": 308889,
+                  "title": "Lirik Penampilan Luna Maya yang Fun dan Chic di After Party!",
+                  "slug": "lirik-penampilan-luna-maya-yang-fun-dan-chic-di-after-party",
+                  "excerpt": "Nggak berhenti bikin netizen terpukau, kali ini, Luna Maya dan Maxime Bouttier tampil dengan gaya yang lebih fun dan chic di after party!",
+                  "comment_count": 0,
+                  "category_slugs": [
+                    "makeup",
+                    "style"
+                  ],
+                  "tag_slugs": [
+                    "fashion",
+                    "wedding",
+                    "luna_maya",
+                    "celebrity_2",
+                    "makeup",
+                    "maxime_bouttier"
+                  ],
+                  "author": {
+                    "id": 101007,
+                    "email": "salma@femaledaily.com",
+                    "username": "salmanrh",
+                    "name": "salmanrh"
+                  },
+                  "parent_category_slugs": [
+                    "style"
+                  ],
+                  "created_at": "2025-08-04T12:00:55.000Z",
+                  "updated_at": "2025-08-04T11:52:32.000Z",
+                  "url": "https://editorial.femaledaily.com/blog/2025/08/04/lirik-penampilan-luna-maya-yang-fun-dan-chic-di-after-party",
+                  "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/Luna-maya-after-party.png",
+                  "category": [
+                    {
+                      "slug": "makeup",
+                      "name": "Makeup"
+                    },
+                    {
+                      "slug": "style",
+                      "name": "Style"
+                    }
+                  ],
+                  "parent_category": [
+                    {
+                      "slug": "style",
+                      "name": "Style"
+                    }
+                  ],
+                  "category_slug": "makeup"
+                },
+                {
+                  "id": 308844,
+                  "title": "Tampil Glam dengan Glaze Skin Makeup, Intip Gaya Luna Maya saat Resepsi di Jakarta!",
+                  "slug": "tampil-glam-dengan-glaze-skin-makeup-intip-gaya-luna-maya-saat-resepsi-di-jakarta",
+                  "excerpt": "Gaya Luna Maya di acara resepsi bersama Maxime Bouttier jadi salah satu highlight dari keseluruhan penampilannya di acara pernikahan!",
+                  "comment_count": 0,
+                  "category_slugs": [
+                    "makeup",
+                    "style"
+                  ],
+                  "tag_slugs": [
+                    "wedding",
+                    "luna_maya",
+                    "celebrity_2",
+                    "maxime_bouttier",
+                    "resepsi_pernikahan"
+                  ],
+                  "author": {
+                    "id": 101007,
+                    "email": "salma@femaledaily.com",
+                    "username": "salmanrh",
+                    "name": "salmanrh"
+                  },
+                  "parent_category_slugs": [
+                    "style"
+                  ],
+                  "created_at": "2025-08-01T18:35:23.000Z",
+                  "updated_at": "2025-08-01T18:33:29.000Z",
+                  "url": "https://editorial.femaledaily.com/blog/2025/08/01/tampil-glam-dengan-glaze-skin-makeup-intip-gaya-luna-maya-saat-resepsi-di-jakarta",
+                  "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/luna-maya-resepsi.jpg",
+                  "category": [
+                    {
+                      "slug": "makeup",
+                      "name": "Makeup"
+                    },
+                    {
+                      "slug": "style",
+                      "name": "Style"
+                    }
+                  ],
+                  "parent_category": [
+                    {
+                      "slug": "style",
+                      "name": "Style"
+                    }
+                  ],
+                  "category_slug": "makeup"
+                }
+              ]
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ResArticleCategoriesV1"
+              }
+            ]
+          }
+        },
+        "required": [
+          "meta",
+          "data"
+        ]
+      },
+      "ResArticleV1": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "rendered_content": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "audio": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "quiz": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "image": {
+            "type": "string"
+          },
+          "parent_category_slugs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category_slugs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tag_slugs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "url": {
+            "type": "string"
+          },
+          "comment_count": {
+            "type": "number"
+          },
+          "author": {
+            "type": "object"
+          },
+          "seo_meta": {
+            "type": "object"
+          },
+          "pages": {
+            "type": "number"
+          },
+          "current_page": {
+            "type": "number"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "created_at_num": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "excerpt",
+          "content",
+          "rendered_content",
+          "audio",
+          "quiz",
+          "image",
+          "parent_category_slugs",
+          "category_slugs",
+          "tag_slugs",
+          "url",
+          "comment_count",
+          "author",
+          "seo_meta",
+          "pages",
+          "current_page",
+          "created_at",
+          "updated_at",
+          "created_at_num"
+        ]
+      },
+      "SwgDetailArticleV1": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+            "example": {
+              "id": 308889,
+              "title": "Lirik Penampilan Luna Maya yang Fun dan Chic di After Party!",
+              "slug": "lirik-penampilan-luna-maya-yang-fun-dan-chic-di-after-party",
+              "content": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->\n    <meta name=\"description\" content=\"\">\n    <meta name=\"author\" content=\"\">\n    <!--<link rel=\"icon\" href=\"/assets/favicon.ico\">-->\n\n    <title>Female Daily Network</title>\n\n    <!-- Bootstrap core CSS -->\n    <link href=\"/assets/bootstrap/css/bootstrap.min.css\" rel=\"stylesheet\">\n    <!-- Custom styles for this template -->\n    <link href=\"/assets/css/mystyle.css\" rel=\"stylesheet\">\n    <style>\n        body {\n            font-family: Roboto ;\n            margin: 0 16px\n        }\n        \n        img {\n            max-width: 100%; max-height: 100%; width: auto; height: auto;\n        }\n    </style>\n  </head>\n  <body>\n    <div class=\"container\"><blockquote><br><p style=\"text-align: center;\"><em><strong>Nggak berhenti bikin netizen terpukau, kali ini dua sejoli, Luna Maya dan Maxime Bouttier tampil dengan gaya yang lebih fun dan chic di after party-nya!</strong></em></p><br></blockquote><br><span style=\"font-weight: 400;\">Setelah penampilan elegan di acara resepsi utama, <a href=\"https://www.instagram.com/lunamaya/\">Luna Maya</a> dan <a href=\"https://www.instagram.com/bouttier_maxime/\">Maxime Bouttier</a> kembali mencuri perhatian saat after party yang digelar di malam hari. Suasana acaranya lebih intimate dan santai, tapi jangan salah, Luna tetap tampil maksimal dan memancarkan energi </span><i><span style=\"font-weight: 400;\">fun bride</span></i><span style=\"font-weight: 400;\"> yang super stylish. Penampilannya kali ini benar-benar mencerminkan transisi dari formal ke festive, tanpa kehilangan sentuhan glam yang jadi ciri khasnya!</span><br><br><em><strong>Baca juga:</strong></em> <a href=\"https://editorial.femaledaily.com/blog/2025/08/01/tampil-glam-dengan-glaze-skin-makeup-intip-gaya-luna-maya-saat-resepsi-di-jakarta\">Tampil Glam dengan Glaze Skin Makeup, Intip Gaya Luna Maya saat Resepsi di Jakarta!</a><br><h2><b>Makeup flawless yang tetap on point sampai malam</b></h2><br><img class=\"aligncenter wp-image-308901\" src=\"//editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love??After-Party-Dress-by-@mryogiepratama-225x300.jpg\" alt=\"luna maya\" width=\"675\" height=\"900\" /><br><br><span style=\"font-weight: 400;\">Meski suasana after party lebih relaxed, makeup Luna tetap terlihat on point. Look-nya kali ini terlihat lebih </span><i><span style=\"font-weight: 400;\">fresh</span></i><span style=\"font-weight: 400;\"> dengan vibe yang sedikit lebih playful dibanding resepsi formal sebelumnya. Glowy skin tetap jadi kunci utama, tapi dengan tambahan sentuhan shimmer di kelopak mata yang bikin matanya pop di bawah pencahayaan malam. Bibir nude glossy dan blush yang soft memberikan kesan youthful dan segar. Luna berhasil mempertahankan glam look yang benar-benar </span><i><span style=\"font-weight: 400;\">party-ready</span></i><span style=\"font-weight: 400;\">, tapi tetap elegan.</span><br><h2><b>Dress putih yang feminin dan elegan</b></h2><br><img class=\"aligncenter wp-image-308897\" src=\"//editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love??After-Party-Dress-by-@mryogiepratama-4-225x300.jpg\" alt=\"\" width=\"675\" height=\"900\" /><br><br><span style=\"font-weight: 400;\">Mini dress putih yang dikenakan Luna bukan sekadar dress biasa, karena ini adalah couture piece yang memadukan nuansa klasik dengan sentuhan modern feminin. Dress hasil rancangan Yogie Pratama tersebut didesain dengan potongan sheath silhouette yang membalut tubuhnya dengan presisi elegan, menciptakan bentuk yang sleek tapi tetap soft. </span><br><br><img class=\"aligncenter wp-image-308896\" src=\"//editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love??After-Party-Dress-by-@mryogiepratama-3-225x300.jpg\" alt=\"Luna Maya Maxime Bouttier\" width=\"675\" height=\"899\" /><br><br><span style=\"font-weight: 400;\">Detailnya juga sangat indah, dipenuhi dengan 3D floral appliqués dan taburan kristal yang berkilau . Semua ornamen pada dress ini dijahit tangan dengan sangat teliti, sehingga menciptakan siluet yang memikat<br></span><br><br><em><strong>Baca juga:</strong> </em><a href=\"https://editorial.femaledaily.com/blog/2025/05/09/ini-rahasia-di-balik-penampilan-stunning-luna-maya-saat-wdding-ceremony\">Ini Rahasia di Balik Penampilan Stunning Luna Maya saat Wedding Ceremony!</a><br><h2><b>Momen manis bareng Maxime yang bikin acara makin hangat</b></h2><br><img class=\"aligncenter wp-image-308898\" src=\"//editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love??After-Party-Dress-by-@mryogiepratama-5-225x300.jpg\" alt=\"Luna Maya Maxime Bouttier\" width=\"675\" height=\"899\" /><br><br><span style=\"font-weight: 400;\"><em>Yes,</em> malam itu semakin sempurna karena Luna ditemani Maxime Bouttier yang juga tampil fun, dengan outfit yang rapi</span><span style=\"font-weight: 400;\"> yang sleek. Di beberapa momen yang diabadikan, mereka terlihat sangat menikmati waktu bersama, mulai dance, sampai mingle dengan seluruh tamu yang hadir. </span><br><br><em><strong>Baca juga:</strong></em> <a href=\"https://editorial.femaledaily.com/blog/2025/07/31/nggak-hanya-makeup-rare-beauty-by-selena-gomez-rilis-parfum-yang-aromanya-personal\">Nggak Hanya Makeup, Rare Beauty by Selena Gomez Rilis Parfum yang Aromanya Personal!</a><br><br>Itu dia penampilan Luna Maya di acara after party bersama sang suami, Maxime Bouttier. Kamu setuju kan, kalau <span style=\"font-weight: 400;\">makeup dan dress yang ia pakai benar-benar menyulap penampilannya jadi sangat memukau? </span><br><br>&nbsp;<br><br><em>Image: Instagram @lunamaya</em>    </div><!-- /.container -->\n\n\n    <!-- Bootstrap core JavaScript\n    ================================================== -->\n    <!-- Placed at the end of the document so the pages load faster -->\n    <script src=\"https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js\"></script>\n    <script>window.jQuery || document.write('<script src=\"/assets/bootstrap/js/vendor/jquery.min.js\"></script>')</script>\n    <script src=\"/assets/bootstrap/js/bootstrap.min.js\"></script>\n  </body>\n</html>\n",
+              "rendered_content": "<div id=\"quiz-script\">\n            <blockquote>\n<p style=\"text-align: center;\"><em><strong>Nggak berhenti bikin netizen terpukau, kali ini dua sejoli, Luna Maya dan Maxime Bouttier tampil dengan gaya yang lebih fun dan chic di after party-nya!</strong></em></p>\n</blockquote>\n<p><span style=\"font-weight: 400;\">Setelah penampilan elegan di acara resepsi utama, <a href=\"https://www.instagram.com/lunamaya/\">Luna Maya</a> dan <a href=\"https://www.instagram.com/bouttier_maxime/\">Maxime Bouttier</a> kembali mencuri perhatian saat after party yang digelar di malam hari. Suasana acaranya lebih intimate dan santai, tapi jangan salah, Luna tetap tampil maksimal dan memancarkan energi </span><i><span style=\"font-weight: 400;\">fun bride</span></i><span style=\"font-weight: 400;\"> yang super stylish. Penampilannya kali ini benar-benar mencerminkan transisi dari formal ke festive, tanpa kehilangan sentuhan glam yang jadi ciri khasnya!</span></p>\n<p><em><strong>Baca juga:</strong></em> <a href=\"https://editorial.femaledaily.com/blog/2025/08/01/tampil-glam-dengan-glaze-skin-makeup-intip-gaya-luna-maya-saat-resepsi-di-jakarta\">Tampil Glam dengan Glaze Skin Makeup, Intip Gaya Luna Maya saat Resepsi di Jakarta!</a></p>\n<h2><b>Makeup flawless yang tetap on point sampai malam</b></h2>\n<p><img loading=\"lazy\" class=\"aligncenter wp-image-308901\" src=\"//editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-225x300.jpg\" alt=\"luna maya\" width=\"675\" height=\"900\" srcset=\"https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-225x300.jpg 225w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-600x800.jpg 600w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-768x1024.jpg 768w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-161x215.jpg 161w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-135x180.jpg 135w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama.jpg 1080w\" sizes=\"(max-width: 675px) 100vw, 675px\" ></p>\n<p><span style=\"font-weight: 400;\">Meski suasana after party lebih relaxed, makeup Luna tetap terlihat on point. Look-nya kali ini terlihat lebih </span><i><span style=\"font-weight: 400;\">fresh</span></i><span style=\"font-weight: 400;\"> dengan vibe yang sedikit lebih playful dibanding resepsi formal sebelumnya. Glowy skin tetap jadi kunci utama, tapi dengan tambahan sentuhan shimmer di kelopak mata yang bikin matanya pop di bawah pencahayaan malam. Bibir nude glossy dan blush yang soft memberikan kesan youthful dan segar. Luna berhasil mempertahankan glam look yang benar-benar </span><i><span style=\"font-weight: 400;\">party-ready</span></i><span style=\"font-weight: 400;\">, tapi tetap elegan.</span></p>\n<h2><b>Dress putih yang feminin dan elegan</b></h2>\n<p><img loading=\"lazy\" class=\"aligncenter wp-image-308897\" src=\"//editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-4-225x300.jpg\" alt=\"\" width=\"675\" height=\"900\" srcset=\"https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-4-225x300.jpg 225w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-4-600x800.jpg 600w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-4-768x1024.jpg 768w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-4-161x215.jpg 161w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-4-135x180.jpg 135w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-4.jpg 1080w\" sizes=\"(max-width: 675px) 100vw, 675px\" ></p>\n<p><span style=\"font-weight: 400;\">Mini dress putih yang dikenakan Luna bukan sekadar dress biasa, karena ini adalah couture piece yang memadukan nuansa klasik dengan sentuhan modern feminin. Dress hasil rancangan Yogie Pratama tersebut didesain dengan potongan sheath silhouette yang membalut tubuhnya dengan presisi elegan, menciptakan bentuk yang sleek tapi tetap soft. </span></p>\n<p><img loading=\"lazy\" class=\"aligncenter wp-image-308896\" src=\"//editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-3-225x300.jpg\" alt=\"Luna Maya Maxime Bouttier\" width=\"675\" height=\"899\" srcset=\"https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-3-225x300.jpg 225w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-3-600x800.jpg 600w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-3-768x1023.jpg 768w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-3-161x215.jpg 161w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-3-135x180.jpg 135w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-3.jpg 1080w\" sizes=\"(max-width: 675px) 100vw, 675px\" ></p>\n<p><span style=\"font-weight: 400;\">Detailnya juga sangat indah, dipenuhi dengan 3D floral appliqués dan taburan kristal yang berkilau . Semua ornamen pada dress ini dijahit tangan dengan sangat teliti, sehingga menciptakan siluet yang memikat<br>\n</span></p>\n<p><em><strong>Baca juga:</strong> </em><a href=\"https://editorial.femaledaily.com/blog/2025/05/09/ini-rahasia-di-balik-penampilan-stunning-luna-maya-saat-wdding-ceremony\">Ini Rahasia di Balik Penampilan Stunning Luna Maya saat Wedding Ceremony!</a></p>\n<h2><b>Momen manis bareng Maxime yang bikin acara makin hangat</b></h2>\n<p><img loading=\"lazy\" class=\"aligncenter wp-image-308898\" src=\"//editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-5-225x300.jpg\" alt=\"Luna Maya Maxime Bouttier\" width=\"675\" height=\"899\" srcset=\"https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-5-225x300.jpg 225w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-5-600x800.jpg 600w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-5-768x1023.jpg 768w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-5-161x215.jpg 161w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-5-135x180.jpg 135w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-5.jpg 1080w\" sizes=\"(max-width: 675px) 100vw, 675px\" ></p>\n<p><span style=\"font-weight: 400;\"><em>Yes,</em> malam itu semakin sempurna karena Luna ditemani Maxime Bouttier yang juga tampil fun, dengan outfit yang rapi</span><span style=\"font-weight: 400;\"> yang sleek. Di beberapa momen yang diabadikan, mereka terlihat sangat menikmati waktu bersama, mulai dance, sampai mingle dengan seluruh tamu yang hadir. </span></p>\n<p><em><strong>Baca juga:</strong></em> <a href=\"https://editorial.femaledaily.com/blog/2025/07/31/nggak-hanya-makeup-rare-beauty-by-selena-gomez-rilis-parfum-yang-aromanya-personal\">Nggak Hanya Makeup, Rare Beauty by Selena Gomez Rilis Parfum yang Aromanya Personal!</a></p>\n<p>Itu dia penampilan Luna Maya di acara after party bersama sang suami, Maxime Bouttier. Kamu setuju kan, kalau <span style=\"font-weight: 400;\">makeup dan dress yang ia pakai benar-benar menyulap penampilannya jadi sangat memukau? </span></p>\n<p>&nbsp;</p>\n<p><em>Image: Instagram @lunamaya</em></p>\n            </div>",
+              "pages": 1,
+              "excerpt": "Nggak berhenti bikin netizen terpukau, kali ini, Luna Maya dan Maxime Bouttier tampil dengan gaya yang lebih fun dan chic di after party!",
+              "comment_count": 0,
+              "parent_category_slugs": [
+                "style"
+              ],
+              "category_slugs": [
+                "makeup",
+                "style"
+              ],
+              "author": {
+                "id": 101007,
+                "email": "salma@femaledaily.com",
+                "username": "salmanrh",
+                "name": "salmanrh",
+                "image": "http://image.femaledaily.com/dyn/480/images/user-pics/93b946fed39e888c14623f9867cff889.jpg",
+                "bio": "Exploring new things becomes my passion. This includes trying out the latest beauty products and creating content. Trials and errors help me navigate through the industry better."
+              },
+              "created_at": "2025-08-04 12:00:55",
+              "updated_at": "2025-08-04 11:52:32",
+              "tag_slugs": [
+                "fashion",
+                "wedding",
+                "luna_maya",
+                "celebrity_2",
+                "makeup",
+                "maxime_bouttier"
+              ],
+              "seo_meta": {
+                "title": "Gaya Luna Maya dan Maxime Bouttier yang Fun dan Chic di After Party!",
+                "description": "Nggak berhenti bikin netizen terpukau, kali ini, Luna Maya dan Maxime Bouttier tampil dengan gaya yang lebih fun dan chic di after party!",
+                "created_at": "2025-08-04 03:51:19",
+                "updated_at": "2025-08-04 11:52:32",
+                "og": {
+                  "title": "Gaya Luna Maya dan Maxime Bouttier yang Fun dan Chic di After Party!",
+                  "description": "Nggak berhenti bikin netizen terpukau, kali ini, Luna Maya dan Maxime Bouttier tampil dengan gaya yang lebih fun dan chic di after party!",
+                  "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/Luna-maya-after-party.png",
+                  "image_source": "featured-image",
+                  "image_meta": {
+                    "width": 1640,
+                    "height": 924,
+                    "url": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/Luna-maya-after-party.png",
+                    "path": "/home/ubuntu/female-daily-2020/wp-content/uploads/2025/08/Luna-maya-after-party.png",
+                    "size": "full",
+                    "id": 308903,
+                    "alt": "",
+                    "pixels": 1515360,
+                    "type": "image/png"
+                  }
+                },
+                "twitter": {
+                  "title": "Gaya Luna Maya dan Maxime Bouttier yang Fun dan Chic di After Party!",
+                  "description": "Nggak berhenti bikin netizen terpukau, kali ini, Luna Maya dan Maxime Bouttier tampil dengan gaya yang lebih fun dan chic di after party!",
+                  "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/Luna-maya-after-party.png",
+                  "image_source": "featured-image"
+                }
+              },
+              "url": "https://editorial.femaledaily.com/blog/2025/08/04/lirik-penampilan-luna-maya-yang-fun-dan-chic-di-after-party",
+              "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/Luna-maya-after-party.png",
+              "quiz": [],
+              "audio": [],
+              "current_page": 1
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ResArticleV1"
+              }
+            ]
+          }
+        },
+        "required": [
+          "meta",
+          "data"
+        ]
+      },
+      "MetaNotFound": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "number",
+            "example": 404
+          },
+          "msg": {
+            "type": "string",
+            "example": "Not Found"
+          }
+        },
+        "required": [
+          "code",
+          "msg"
+        ]
+      },
+      "Function": {
+        "type": "object",
+        "properties": {}
+      },
+      "SwgDetailArticleNotFound": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/MetaNotFound"
+          },
+          "data": {
+            "example": null,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Function"
+              }
+            ]
+          }
+        },
+        "required": [
+          "meta",
+          "data"
+        ]
+      },
+      "ReqGetArticleByTagBrandSlug": {
+        "type": "object",
+        "properties": {
+          "sort": {
+            "type": "string"
+          },
+          "order": {
+            "type": "string"
+          },
+          "page": {
+            "type": "number",
+            "example": 1
+          },
+          "limit": {
+            "type": "number",
+            "example": 10
+          },
+          "brands_slug": {
+            "type": "string"
+          }
+        }
+      },
+      "ResArticleBrandsSimilar": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "post_date": {
+            "type": "string"
+          },
+          "post_title": {
+            "type": "string"
+          },
+          "guid": {
+            "type": "string"
+          },
+          "date_slug": {
+            "type": "string"
+          },
+          "post_name": {
+            "type": "string"
+          },
+          "thumbnail": {
+            "type": "string"
+          },
+          "slug2": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "thumbsquare": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "post_date",
+          "post_title",
+          "guid",
+          "date_slug",
+          "post_name",
+          "thumbnail",
+          "slug2",
+          "url",
+          "thumbsquare"
+        ]
+      },
+      "SwgListArticleBrandsSimilarV1": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+            "example": {
+              "meta": {
+                "total": 0,
+                "pages": null,
+                "limit": 15
+              },
+              "posts": [
+                {
+                  "id": 304073,
+                  "post_date": "2025-03-27T13:00:19.000Z",
+                  "post_title": "Lebaran Glow Up! Ini 5 Body Lotion untuk Bikin Kulit Glowing",
+                  "guid": "https://editorial.femaledaily.com/?p=304073",
+                  "date_slug": "2025/03/27",
+                  "post_name": "lebaran-glow-up-ini-5-body-lotion-untuk-bikin-kulit-glowing",
+                  "thumbnail": "https://editorial.femaledaily.com/wp-content/uploads/2025/03/8774.jpg",
+                  "slug2": "nivea",
+                  "url": "https://editorial.femaledaily.com/blog/2025/03/27/lebaran-glow-up-ini-5-body-lotion-untuk-bikin-kulit-glowing",
+                  "thumbsquare": "https://editorial.femaledaily.com/wp-content/uploads/2025/03/8774-150x150.jpg"
+                },
+                {
+                  "id": 299070,
+                  "post_date": "2024-11-23T20:00:41.000Z",
+                  "post_title": "5 Lip Balm Transparan yang Bisa Dicoba Cowok untuk Atasi Bibir Pecah-pecah",
+                  "guid": "https://editorial.femaledaily.com/?p=299070",
+                  "date_slug": "2024/11/23",
+                  "post_name": "5-lip-balm-transparan-yang-bisa-dicoba-cowok-untuk-atasi-bibir-pecah-pecah",
+                  "thumbnail": "https://editorial.femaledaily.com/wp-content/uploads/2024/11/17595.jpg",
+                  "slug2": "nivea",
+                  "url": "https://editorial.femaledaily.com/blog/2024/11/23/5-lip-balm-transparan-yang-bisa-dicoba-cowok-untuk-atasi-bibir-pecah-pecah",
+                  "thumbsquare": "https://editorial.femaledaily.com/wp-content/uploads/2024/11/17595-150x150.jpg"
+                }
+              ]
+            },
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResArticleBrandsSimilar"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "required": [
+          "meta",
+          "data",
+          "pagination"
+        ]
+      },
+      "ResArticleVideoBlog": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "thumbnail": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          },
+          "channel_id": {
+            "type": "string"
+          },
+          "parent_category": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "category": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tag_slug": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "point": {
+            "type": "number"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "created_at_timestamp": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "thumbnail",
+          "link",
+          "channel_id",
+          "parent_category",
+          "category",
+          "tags",
+          "tag_slug",
+          "point",
+          "created_at",
+          "created_at_timestamp"
+        ]
+      },
+      "SwgListArticleVideoBlogV1": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+            "example": [
+              {
+                "id": 309026,
+                "title": "Spill Belanjaan Skincare & Makeup di Surabaya x Beauty!",
+                "thumbnail": "https://img.youtube.com/vi/ji8mqcu9JxM/0.jpg",
+                "link": "https://www.youtube.com/embed/ji8mqcu9JxM",
+                "channel_id": "ji8mqcu9JxM",
+                "category": [
+                  {
+                    "slug": "video-blog",
+                    "name": "Video Blog"
+                  }
+                ],
+                "parent_category": [
+                  {
+                    "slug": "video_blog",
+                    "name": "Video Blog"
+                  }
+                ],
+                "tags": [
+                  {
+                    "slug": "skincare_lokal",
+                    "name": "Skincare Lokal"
+                  },
+                  {
+                    "slug": "makeup_lokal",
+                    "name": "Makeup Lokal"
+                  },
+                  {
+                    "slug": "shopping_haul",
+                    "name": "Shopping Haul"
+                  },
+                  {
+                    "slug": "surabaya_x-beauty-2025",
+                    "name": "Surabaya X Beauty 2025"
+                  }
+                ],
+                "point": 0,
+                "created_at": "2025-08-06T18:26:18.000Z",
+                "created_at_timestamp": 1754504778,
+                "tag_slug": "makeup-lokal"
+              },
+              {
+                "id": 306709,
+                "title": "Akhirnya Gajian! Ini 6 Makeup Lokal Baru yang Bisa Dijadiin Self Reward",
+                "thumbnail": "https://img.youtube.com/vi/0.jpg",
+                "link": "",
+                "channel_id": "",
+                "category": [
+                  {
+                    "slug": "makeup",
+                    "name": "Makeup"
+                  }
+                ],
+                "parent_category": [],
+                "tags": [
+                  {
+                    "slug": "makeup",
+                    "name": "Makeup"
+                  },
+                  {
+                    "slug": "rollover_reaction",
+                    "name": "Rollover Reaction"
+                  },
+                  {
+                    "slug": "rose_all-day",
+                    "name": "Rose All Day"
+                  },
+                  {
+                    "slug": "makeup_lokal",
+                    "name": "Makeup Lokal"
+                  },
+                  {
+                    "slug": "produk_lokal",
+                    "name": "Produk Lokal"
+                  },
+                  {
+                    "slug": "dear_me-beauty",
+                    "name": "Dear Me Beauty"
+                  },
+                  {
+                    "slug": "aeris",
+                    "name": "Aeris"
+                  },
+                  {
+                    "slug": "from_this-island",
+                    "name": "From This Island"
+                  },
+                  {
+                    "slug": "from_this-island-mangosteen-brightening-serum",
+                    "name": "From This Island Mangosteen Brightening Serum"
+                  }
+                ],
+                "point": 0,
+                "created_at": "2025-06-03T13:00:39.000Z",
+                "created_at_timestamp": 1748955639,
+                "tag_slug": "makeup-lokal"
+              }
+            ],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResArticleVideoBlog"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "required": [
+          "meta",
+          "data",
+          "pagination"
+        ]
+      },
+      "ResAuthorEditorialV1": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "email": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "bio": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "username",
+          "name",
+          "image",
+          "bio"
+        ]
+      },
+      "ResSyncDataArticleV1": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "rendered_content": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "audio": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "quiz": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "image": {
+            "type": "string"
+          },
+          "parent_category_slugs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category_slugs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tag_slugs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "url": {
+            "type": "string"
+          },
+          "comment_count": {
+            "type": "number"
+          },
+          "author": {
+            "$ref": "#/components/schemas/ResAuthorEditorialV1"
+          },
+          "seo_meta": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "created_at": {
+                "type": "string"
+              },
+              "updated_at": {
+                "type": "string"
+              },
+              "og": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "image": {
+                    "type": "string"
+                  },
+                  "image_source": {
+                    "type": "string"
+                  },
+                  "image_meta": {
+                    "type": "string"
+                  }
+                }
+              },
+              "twitter": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "image": {
+                    "type": "string"
+                  },
+                  "image_source": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "pages": {
+            "type": "number"
+          },
+          "current_page": {
+            "type": "number"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "created_at_num": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "excerpt",
+          "content",
+          "rendered_content",
+          "image",
+          "parent_category_slugs",
+          "category_slugs",
+          "tag_slugs",
+          "url",
+          "comment_count",
+          "author",
+          "seo_meta",
+          "pages",
+          "current_page",
+          "created_at",
+          "updated_at",
+          "created_at_num"
+        ]
+      },
+      "SwgSyncDataArticleV1": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+            "example": {
+              "id": 308889,
+              "title": "Lirik Penampilan Luna Maya yang Fun dan Chic di After Party!",
+              "slug": "lirik-penampilan-luna-maya-yang-fun-dan-chic-di-after-party",
+              "content": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->\n    <meta name=\"description\" content=\"\">\n    <meta name=\"author\" content=\"\">\n    <!--<link rel=\"icon\" href=\"/assets/favicon.ico\">-->\n\n    <title>Female Daily Network</title>\n\n    <!-- Bootstrap core CSS -->\n    <link href=\"/assets/bootstrap/css/bootstrap.min.css\" rel=\"stylesheet\">\n    <!-- Custom styles for this template -->\n    <link href=\"/assets/css/mystyle.css\" rel=\"stylesheet\">\n    <style>\n        body {\n            font-family: Roboto ;\n            margin: 0 16px\n        }\n        \n        img {\n            max-width: 100%; max-height: 100%; width: auto; height: auto;\n        }\n    </style>\n  </head>\n  <body>\n    <div class=\"container\"><blockquote><br><p style=\"text-align: center;\"><em><strong>Nggak berhenti bikin netizen terpukau, kali ini dua sejoli, Luna Maya dan Maxime Bouttier tampil dengan gaya yang lebih fun dan chic di after party-nya!</strong></em></p><br></blockquote><br><span style=\"font-weight: 400;\">Setelah penampilan elegan di acara resepsi utama, <a href=\"https://www.instagram.com/lunamaya/\">Luna Maya</a> dan <a href=\"https://www.instagram.com/bouttier_maxime/\">Maxime Bouttier</a> kembali mencuri perhatian saat after party yang digelar di malam hari. Suasana acaranya lebih intimate dan santai, tapi jangan salah, Luna tetap tampil maksimal dan memancarkan energi </span><i><span style=\"font-weight: 400;\">fun bride</span></i><span style=\"font-weight: 400;\"> yang super stylish. Penampilannya kali ini benar-benar mencerminkan transisi dari formal ke festive, tanpa kehilangan sentuhan glam yang jadi ciri khasnya!</span><br><br><em><strong>Baca juga:</strong></em> <a href=\"https://editorial.femaledaily.com/blog/2025/08/01/tampil-glam-dengan-glaze-skin-makeup-intip-gaya-luna-maya-saat-resepsi-di-jakarta\">Tampil Glam dengan Glaze Skin Makeup, Intip Gaya Luna Maya saat Resepsi di Jakarta!</a><br><h2><b>Makeup flawless yang tetap on point sampai malam</b></h2><br><img class=\"aligncenter wp-image-308901\" src=\"//editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love??After-Party-Dress-by-@mryogiepratama-225x300.jpg\" alt=\"luna maya\" width=\"675\" height=\"900\" /><br><br><span style=\"font-weight: 400;\">Meski suasana after party lebih relaxed, makeup Luna tetap terlihat on point. Look-nya kali ini terlihat lebih </span><i><span style=\"font-weight: 400;\">fresh</span></i><span style=\"font-weight: 400;\"> dengan vibe yang sedikit lebih playful dibanding resepsi formal sebelumnya. Glowy skin tetap jadi kunci utama, tapi dengan tambahan sentuhan shimmer di kelopak mata yang bikin matanya pop di bawah pencahayaan malam. Bibir nude glossy dan blush yang soft memberikan kesan youthful dan segar. Luna berhasil mempertahankan glam look yang benar-benar </span><i><span style=\"font-weight: 400;\">party-ready</span></i><span style=\"font-weight: 400;\">, tapi tetap elegan.</span><br><h2><b>Dress putih yang feminin dan elegan</b></h2><br><img class=\"aligncenter wp-image-308897\" src=\"//editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love??After-Party-Dress-by-@mryogiepratama-4-225x300.jpg\" alt=\"\" width=\"675\" height=\"900\" /><br><br><span style=\"font-weight: 400;\">Mini dress putih yang dikenakan Luna bukan sekadar dress biasa, karena ini adalah couture piece yang memadukan nuansa klasik dengan sentuhan modern feminin. Dress hasil rancangan Yogie Pratama tersebut didesain dengan potongan sheath silhouette yang membalut tubuhnya dengan presisi elegan, menciptakan bentuk yang sleek tapi tetap soft. </span><br><br><img class=\"aligncenter wp-image-308896\" src=\"//editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love??After-Party-Dress-by-@mryogiepratama-3-225x300.jpg\" alt=\"Luna Maya Maxime Bouttier\" width=\"675\" height=\"899\" /><br><br><span style=\"font-weight: 400;\">Detailnya juga sangat indah, dipenuhi dengan 3D floral appliqués dan taburan kristal yang berkilau . Semua ornamen pada dress ini dijahit tangan dengan sangat teliti, sehingga menciptakan siluet yang memikat<br></span><br><br><em><strong>Baca juga:</strong> </em><a href=\"https://editorial.femaledaily.com/blog/2025/05/09/ini-rahasia-di-balik-penampilan-stunning-luna-maya-saat-wdding-ceremony\">Ini Rahasia di Balik Penampilan Stunning Luna Maya saat Wedding Ceremony!</a><br><h2><b>Momen manis bareng Maxime yang bikin acara makin hangat</b></h2><br><img class=\"aligncenter wp-image-308898\" src=\"//editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love??After-Party-Dress-by-@mryogiepratama-5-225x300.jpg\" alt=\"Luna Maya Maxime Bouttier\" width=\"675\" height=\"899\" /><br><br><span style=\"font-weight: 400;\"><em>Yes,</em> malam itu semakin sempurna karena Luna ditemani Maxime Bouttier yang juga tampil fun, dengan outfit yang rapi</span><span style=\"font-weight: 400;\"> yang sleek. Di beberapa momen yang diabadikan, mereka terlihat sangat menikmati waktu bersama, mulai dance, sampai mingle dengan seluruh tamu yang hadir. </span><br><br><em><strong>Baca juga:</strong></em> <a href=\"https://editorial.femaledaily.com/blog/2025/07/31/nggak-hanya-makeup-rare-beauty-by-selena-gomez-rilis-parfum-yang-aromanya-personal\">Nggak Hanya Makeup, Rare Beauty by Selena Gomez Rilis Parfum yang Aromanya Personal!</a><br><br>Itu dia penampilan Luna Maya di acara after party bersama sang suami, Maxime Bouttier. Kamu setuju kan, kalau <span style=\"font-weight: 400;\">makeup dan dress yang ia pakai benar-benar menyulap penampilannya jadi sangat memukau? </span><br><br>&nbsp;<br><br><em>Image: Instagram @lunamaya</em>    </div><!-- /.container -->\n\n\n    <!-- Bootstrap core JavaScript\n    ================================================== -->\n    <!-- Placed at the end of the document so the pages load faster -->\n    <script src=\"https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js\"></script>\n    <script>window.jQuery || document.write('<script src=\"/assets/bootstrap/js/vendor/jquery.min.js\"></script>')</script>\n    <script src=\"/assets/bootstrap/js/bootstrap.min.js\"></script>\n  </body>\n</html>\n",
+              "rendered_content": "<div id=\"quiz-script\">\n            <blockquote>\n<p style=\"text-align: center;\"><em><strong>Nggak berhenti bikin netizen terpukau, kali ini dua sejoli, Luna Maya dan Maxime Bouttier tampil dengan gaya yang lebih fun dan chic di after party-nya!</strong></em></p>\n</blockquote>\n<p><span style=\"font-weight: 400;\">Setelah penampilan elegan di acara resepsi utama, <a href=\"https://www.instagram.com/lunamaya/\">Luna Maya</a> dan <a href=\"https://www.instagram.com/bouttier_maxime/\">Maxime Bouttier</a> kembali mencuri perhatian saat after party yang digelar di malam hari. Suasana acaranya lebih intimate dan santai, tapi jangan salah, Luna tetap tampil maksimal dan memancarkan energi </span><i><span style=\"font-weight: 400;\">fun bride</span></i><span style=\"font-weight: 400;\"> yang super stylish. Penampilannya kali ini benar-benar mencerminkan transisi dari formal ke festive, tanpa kehilangan sentuhan glam yang jadi ciri khasnya!</span></p>\n<p><em><strong>Baca juga:</strong></em> <a href=\"https://editorial.femaledaily.com/blog/2025/08/01/tampil-glam-dengan-glaze-skin-makeup-intip-gaya-luna-maya-saat-resepsi-di-jakarta\">Tampil Glam dengan Glaze Skin Makeup, Intip Gaya Luna Maya saat Resepsi di Jakarta!</a></p>\n<h2><b>Makeup flawless yang tetap on point sampai malam</b></h2>\n<p><img loading=\"lazy\" class=\"aligncenter wp-image-308901\" src=\"//editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-225x300.jpg\" alt=\"luna maya\" width=\"675\" height=\"900\" srcset=\"https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-225x300.jpg 225w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-600x800.jpg 600w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-768x1024.jpg 768w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-161x215.jpg 161w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-135x180.jpg 135w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama.jpg 1080w\" sizes=\"(max-width: 675px) 100vw, 675px\" ></p>\n<p><span style=\"font-weight: 400;\">Meski suasana after party lebih relaxed, makeup Luna tetap terlihat on point. Look-nya kali ini terlihat lebih </span><i><span style=\"font-weight: 400;\">fresh</span></i><span style=\"font-weight: 400;\"> dengan vibe yang sedikit lebih playful dibanding resepsi formal sebelumnya. Glowy skin tetap jadi kunci utama, tapi dengan tambahan sentuhan shimmer di kelopak mata yang bikin matanya pop di bawah pencahayaan malam. Bibir nude glossy dan blush yang soft memberikan kesan youthful dan segar. Luna berhasil mempertahankan glam look yang benar-benar </span><i><span style=\"font-weight: 400;\">party-ready</span></i><span style=\"font-weight: 400;\">, tapi tetap elegan.</span></p>\n<h2><b>Dress putih yang feminin dan elegan</b></h2>\n<p><img loading=\"lazy\" class=\"aligncenter wp-image-308897\" src=\"//editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-4-225x300.jpg\" alt=\"\" width=\"675\" height=\"900\" srcset=\"https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-4-225x300.jpg 225w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-4-600x800.jpg 600w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-4-768x1024.jpg 768w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-4-161x215.jpg 161w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-4-135x180.jpg 135w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-4.jpg 1080w\" sizes=\"(max-width: 675px) 100vw, 675px\" ></p>\n<p><span style=\"font-weight: 400;\">Mini dress putih yang dikenakan Luna bukan sekadar dress biasa, karena ini adalah couture piece yang memadukan nuansa klasik dengan sentuhan modern feminin. Dress hasil rancangan Yogie Pratama tersebut didesain dengan potongan sheath silhouette yang membalut tubuhnya dengan presisi elegan, menciptakan bentuk yang sleek tapi tetap soft. </span></p>\n<p><img loading=\"lazy\" class=\"aligncenter wp-image-308896\" src=\"//editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-3-225x300.jpg\" alt=\"Luna Maya Maxime Bouttier\" width=\"675\" height=\"899\" srcset=\"https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-3-225x300.jpg 225w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-3-600x800.jpg 600w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-3-768x1023.jpg 768w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-3-161x215.jpg 161w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-3-135x180.jpg 135w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-3.jpg 1080w\" sizes=\"(max-width: 675px) 100vw, 675px\" ></p>\n<p><span style=\"font-weight: 400;\">Detailnya juga sangat indah, dipenuhi dengan 3D floral appliqués dan taburan kristal yang berkilau . Semua ornamen pada dress ini dijahit tangan dengan sangat teliti, sehingga menciptakan siluet yang memikat<br>\n</span></p>\n<p><em><strong>Baca juga:</strong> </em><a href=\"https://editorial.femaledaily.com/blog/2025/05/09/ini-rahasia-di-balik-penampilan-stunning-luna-maya-saat-wdding-ceremony\">Ini Rahasia di Balik Penampilan Stunning Luna Maya saat Wedding Ceremony!</a></p>\n<h2><b>Momen manis bareng Maxime yang bikin acara makin hangat</b></h2>\n<p><img loading=\"lazy\" class=\"aligncenter wp-image-308898\" src=\"//editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-5-225x300.jpg\" alt=\"Luna Maya Maxime Bouttier\" width=\"675\" height=\"899\" srcset=\"https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-5-225x300.jpg 225w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-5-600x800.jpg 600w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-5-768x1023.jpg 768w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-5-161x215.jpg 161w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-5-135x180.jpg 135w, https://editorial.femaledaily.com/wp-content/uploads/2025/08/Second-celebration-second-look.-Still-celebrating-love💃🪩After-Party-Dress-by-@mryogiepratama-5.jpg 1080w\" sizes=\"(max-width: 675px) 100vw, 675px\" ></p>\n<p><span style=\"font-weight: 400;\"><em>Yes,</em> malam itu semakin sempurna karena Luna ditemani Maxime Bouttier yang juga tampil fun, dengan outfit yang rapi</span><span style=\"font-weight: 400;\"> yang sleek. Di beberapa momen yang diabadikan, mereka terlihat sangat menikmati waktu bersama, mulai dance, sampai mingle dengan seluruh tamu yang hadir. </span></p>\n<p><em><strong>Baca juga:</strong></em> <a href=\"https://editorial.femaledaily.com/blog/2025/07/31/nggak-hanya-makeup-rare-beauty-by-selena-gomez-rilis-parfum-yang-aromanya-personal\">Nggak Hanya Makeup, Rare Beauty by Selena Gomez Rilis Parfum yang Aromanya Personal!</a></p>\n<p>Itu dia penampilan Luna Maya di acara after party bersama sang suami, Maxime Bouttier. Kamu setuju kan, kalau <span style=\"font-weight: 400;\">makeup dan dress yang ia pakai benar-benar menyulap penampilannya jadi sangat memukau? </span></p>\n<p>&nbsp;</p>\n<p><em>Image: Instagram @lunamaya</em></p>\n            </div>",
+              "pages": 1,
+              "excerpt": "Nggak berhenti bikin netizen terpukau, kali ini, Luna Maya dan Maxime Bouttier tampil dengan gaya yang lebih fun dan chic di after party!",
+              "comment_count": 0,
+              "parent_category_slugs": [
+                "style"
+              ],
+              "category_slugs": [
+                "makeup",
+                "style"
+              ],
+              "author": {
+                "id": 101007,
+                "email": "salma@femaledaily.com",
+                "username": "salmanrh",
+                "name": "salmanrh",
+                "image": "http://image.femaledaily.com/dyn/480/images/user-pics/93b946fed39e888c14623f9867cff889.jpg",
+                "bio": "Exploring new things becomes my passion. This includes trying out the latest beauty products and creating content. Trials and errors help me navigate through the industry better."
+              },
+              "created_at": "2025-08-04 12:00:55",
+              "updated_at": "2025-08-04 11:52:32",
+              "tag_slugs": [
+                "fashion",
+                "wedding",
+                "luna_maya",
+                "celebrity_2",
+                "makeup",
+                "maxime_bouttier"
+              ],
+              "seo_meta": {
+                "title": "Gaya Luna Maya dan Maxime Bouttier yang Fun dan Chic di After Party!",
+                "description": "Nggak berhenti bikin netizen terpukau, kali ini, Luna Maya dan Maxime Bouttier tampil dengan gaya yang lebih fun dan chic di after party!",
+                "created_at": "2025-08-04 03:51:19",
+                "updated_at": "2025-08-04 11:52:32",
+                "og": {
+                  "title": "Gaya Luna Maya dan Maxime Bouttier yang Fun dan Chic di After Party!",
+                  "description": "Nggak berhenti bikin netizen terpukau, kali ini, Luna Maya dan Maxime Bouttier tampil dengan gaya yang lebih fun dan chic di after party!",
+                  "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/Luna-maya-after-party.png",
+                  "image_source": "featured-image",
+                  "image_meta": {
+                    "width": 1640,
+                    "height": 924,
+                    "url": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/Luna-maya-after-party.png",
+                    "path": "/home/ubuntu/female-daily-2020/wp-content/uploads/2025/08/Luna-maya-after-party.png",
+                    "size": "full",
+                    "id": 308903,
+                    "alt": "",
+                    "pixels": 1515360,
+                    "type": "image/png"
+                  }
+                },
+                "twitter": {
+                  "title": "Gaya Luna Maya dan Maxime Bouttier yang Fun dan Chic di After Party!",
+                  "description": "Nggak berhenti bikin netizen terpukau, kali ini, Luna Maya dan Maxime Bouttier tampil dengan gaya yang lebih fun dan chic di after party!",
+                  "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/Luna-maya-after-party.png",
+                  "image_source": "featured-image"
+                }
+              },
+              "url": "https://editorial.femaledaily.com/blog/2025/08/04/lirik-penampilan-luna-maya-yang-fun-dan-chic-di-after-party",
+              "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/Luna-maya-after-party.png",
+              "quiz": [],
+              "audio": [],
+              "current_page": 1
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ResSyncDataArticleV1"
+              }
+            ]
+          }
+        },
+        "required": [
+          "meta",
+          "data"
+        ]
+      },
+      "SwgSyncDataArticleBulkV1": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+            "example": [
+              {
+                "id": 309125,
+                "title": "Kolaborasi BLP Beauty dan Du Anyam Hadirkan Sinergi “Be The Strength in You: Berdaya Lewat Berbagi”",
+                "slug": "kolaborasi-blp-beauty-dan-du-anyam-hadirkan-sinergi-be-the-strength-in-you-berdaya-lewat-berbagi",
+                "excerpt": "BLP Beauty dan Du Anyam berkolaborasi untuk rayakan kecantikan dengan tujuan dan pemberdayaan perempuan Indonesia.",
+                "comment_count": 0,
+                "parent_category_slugs": [
+                  "lifestyle"
+                ],
+                "category_slugs": [
+                  "makeup",
+                  "lifestyle"
+                ],
+                "author": {
+                  "id": 101406,
+                  "email": "diaanapriliana@gmail.com",
+                  "username": "diaan_acil",
+                  "name": "diaan_acil"
+                },
+                "created_at": "2025-08-08 21:00:36",
+                "updated_at": "2025-08-08 20:34:34",
+                "tag_slugs": [
+                  "beauty",
+                  "makeup",
+                  "blp_beauty",
+                  "industry_news",
+                  "du_anyam"
+                ],
+                "url": "https://editorial.femaledaily.com/blog/2025/08/08/kolaborasi-blp-beauty-dan-du-anyam-hadirkan-sinergi-be-the-strength-in-you-berdaya-lewat-berbagi",
+                "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/BLP-Beauty-x-Du-Anyam.png",
+                "category": [
+                  {
+                    "slug": "makeup",
+                    "name": "Makeup"
+                  },
+                  {
+                    "slug": "lifestyle",
+                    "name": "Lifestyle"
+                  }
+                ],
+                "parent_category": [
+                  {
+                    "slug": "lifestyle",
+                    "name": "Lifestyle"
+                  }
+                ],
+                "category_slug": "makeup"
+              },
+              {
+                "id": 309124,
+                "title": "Black Eyed Peas Hingga Hearts2Hearts Siap Guncang Panggung LaLaLa Festival 2025!",
+                "slug": "black-eyed-peas-hingga-hearts2hearts-siap-guncang-panggung-lalala-festival-2025",
+                "excerpt": " Dari nostalgia Black Eyed Peas  hingga debut Hearts2Hearts, LaLaLa Festival 2025 nggak boleh kamu lewatkan.",
+                "comment_count": 0,
+                "parent_category_slugs": [
+                  "lifestyle"
+                ],
+                "category_slugs": [
+                  "entertainment",
+                  "lifestyle"
+                ],
+                "author": {
+                  "id": 16088,
+                  "email": "andien@femaledaily.com",
+                  "username": "annedean",
+                  "name": "annedean"
+                },
+                "created_at": "2025-08-08 19:00:36",
+                "updated_at": "2025-08-08 19:15:03",
+                "tag_slugs": [
+                  "konser_jakarta",
+                  "hearts2hearts",
+                  "lalala_festival_2025",
+                  "black_eyed_peas",
+                  "lany"
+                ],
+                "url": "https://editorial.femaledaily.com/blog/2025/08/08/black-eyed-peas-hingga-hearts2hearts-siap-guncang-panggung-lalala-festival-2025",
+                "image": "https://editorial.femaledaily.com/wp-content/uploads/2025/08/PRESSCON-LALALA-32.jpg",
+                "category": [
+                  {
+                    "slug": "entertainment",
+                    "name": "Entertainment"
+                  },
+                  {
+                    "slug": "lifestyle",
+                    "name": "Lifestyle"
+                  }
+                ],
+                "parent_category": [
+                  {
+                    "slug": "lifestyle",
+                    "name": "Lifestyle"
+                  }
+                ],
+                "category_slug": "entertainment"
+              }
+            ],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResSyncDataArticleV1"
+            }
+          }
+        },
+        "required": [
+          "meta",
+          "data"
+        ]
+      },
+      "ReqBodyWebhookWordpress": {
+        "type": "object",
+        "properties": {
+          "post": {
+            "type": "object"
+          },
+          "post_id": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "post",
+          "post_id"
+        ]
+      },
+      "SwgDetailAuthorV1": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+            "example": {
+              "id": 102218,
+              "email": "davitarahmi@gmail.com",
+              "username": "Rahmidav",
+              "name": "Rahmidav",
+              "image": "http://image.femaledaily.com/dyn/480/images/user-pics/72acded3acd45e4c8b6ed680854b8ab1q9kt31696559387123.jpeg",
+              "bio": "Hi... I'm Rahmi, Managing Editor for Female Daily!\r\nWhen I'm not writing about beauty or handling editorial projects, \r\nI usually just scroll through cat videos or binge watch my favorite series.\r\nOh, and I'm still struggling with adult acne :)"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ResAuthorEditorialV1"
+              }
+            ]
+          }
+        },
+        "required": [
+          "meta",
+          "data"
+        ]
+      },
+      "SwgDetailAuthorNotFound": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/MetaNotFound"
+          },
+          "data": {
+            "example": null,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Function"
+              }
+            ]
+          }
+        },
+        "required": [
+          "meta",
+          "data"
+        ]
+      }
+    }
+  }
+}

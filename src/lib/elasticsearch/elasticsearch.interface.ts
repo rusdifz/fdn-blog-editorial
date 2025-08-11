@@ -41,6 +41,7 @@ export interface ESQuery {
     analyze_wildcard?: boolean;
     fuzziness?: string;
   };
+  wildcard?: Object;
 }
 
 interface ESQueryBool {

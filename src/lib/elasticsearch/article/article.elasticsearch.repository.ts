@@ -1,6 +1,7 @@
 import { dayjs } from 'src/common/helpers/date';
 
 import {
+  ReqGetArticleCategoryVideo,
   ReqGetQueryArticleListByAuthorDTO,
   ReqGetQueryArticleListByCategoryDTO,
   ReqGetQueryArticleListByDateDTO,
@@ -61,12 +62,6 @@ export class ArticleElasticSearchRepository {
       },
     };
 
-    if (props.no_sponsored) {
-      query.bool.must_not.push({
-        match: { category_slugs: 'sponsored_post' },
-      });
-    }
-
     if (props.date_from && props.date_until) {
       query.bool.filter.push({
         range: {
@@ -82,6 +77,12 @@ export class ArticleElasticSearchRepository {
     if (props.cat_slug) {
       query.bool.must.push({
         terms: { category_slugs: [props.cat_slug] },
+      });
+    }
+
+    if (props.no_sponsored) {
+      query.bool.must_not.push({
+        match: { category_slugs: 'sponsored_post' },
       });
     }
 
@@ -363,6 +364,38 @@ export class ArticleElasticSearchRepository {
         },
       },
     };
+
+    return query;
+  }
+
+  async queryVideoBlog(props: ReqGetArticleCategoryVideo): Promise<ESQuery> {
+    const query: ESQuery = {
+      bool: {
+        must: [
+          {
+            match_phrase: {
+              parent_category_slugs: 'video_blog',
+            },
+          },
+        ],
+      },
+    };
+
+    if (props.tag_slug) {
+      query.bool.must.push({
+        term: {
+          tag_slugs: props.tag_slug,
+        },
+      });
+    }
+
+    if (props.search) {
+      Object.assign(query, {
+        wildcard: {
+          title: await validateKeyword(props.search, true),
+        },
+      });
+    }
 
     return query;
   }

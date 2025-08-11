@@ -20,6 +20,7 @@ import { TaxonomyServiceV1 } from '../../taxonomy/v1/taxonomy.service-v1';
 import { SyncDataMappingV1 } from './mappings/sync-data.mapping';
 import { SyncDataRepository } from '../sync-data.repository';
 import { extractAudioValues } from 'src/modules/article/helper/article.helper';
+import { QueryListSyncData, ReqBodyWebhookWordpress } from './dto/request.dto';
 
 @Injectable()
 export class SyncDataServiceV1 {
@@ -107,6 +108,65 @@ export class SyncDataServiceV1 {
     } catch (error) {
       console.log('error future post ', error);
       //nanti buat bot tele info error sync
+    }
+  }
+
+  async webhookWordpressUpsert(body: ReqBodyWebhookWordpress): Promise<void> {
+    const postId =
+      body.post.post_parent > 0 ? body.post.post_parent : body.post_id;
+
+    if (body.post.post_status === 'draft') {
+      await this.elasticsearch.deleteArticleOne(postId);
+    } else {
+      await this.syncArticleBySlugOrId(postId);
+    }
+  }
+
+  async webhookWordpressDelete(body: ReqBodyWebhookWordpress): Promise<void> {
+    const postId =
+      body.post.post_parent > 0 ? body.post.post_parent : body.post_id;
+
+    await this.elasticsearch.deleteArticleOne(postId);
+  }
+
+  async syncArticleBulk(
+    props: QueryListSyncData,
+  ): Promise<IArticleEditorialES[]> {
+    try {
+      //cek data publish
+      const findArticle = await this.repository.findPostList(props);
+
+      if (findArticle.length > 0) {
+        let articlesSchedule: IArticleEditorialES[] = [];
+
+        for (const article of findArticle) {
+          const mapContent = await this.mapDataContent(
+            article.ID,
+            article.post_name,
+            article.post_content,
+            false,
+          );
+
+          if (mapContent.thumbnail) {
+            article['guid'] = mapContent.thumbnail;
+          }
+
+          const setArticlePublish = await this.mappingV1.mapDbToES(
+            article,
+            mapContent,
+          );
+
+          await this.elasticsearch.createOrUpdate(setArticlePublish);
+          await this.repository.changeStatusPublishFuturePost(article.ID);
+
+          articlesSchedule.push(setArticlePublish);
+        }
+        return articlesSchedule;
+      }
+
+      return [];
+    } catch (error) {
+      throw new Error(`Error syncing article bulk: ${error.message}`);
     }
   }
 
