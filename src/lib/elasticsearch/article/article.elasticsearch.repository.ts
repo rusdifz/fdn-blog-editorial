@@ -374,7 +374,7 @@ export class ArticleElasticSearchRepository {
         must: [
           {
             match_phrase: {
-              parent_category_slugs: 'video_blog',
+              category_slugs: 'video_blog',
             },
           },
         ],

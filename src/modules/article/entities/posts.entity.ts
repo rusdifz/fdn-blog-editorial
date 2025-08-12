@@ -85,6 +85,8 @@ export class WpPosts {
   @Column({ type: 'bigint' })
   comment_count: number;
 
+  @Column({ type: 'boolean', default: false })
+  post_sync_elasticsearch?: boolean;
   //   @OneToMany(() => WpPostMeta, (post) => post.post_id, {})
   //   @JoinColumn({
   //     name: 'ID',

@@ -70,8 +70,11 @@ export class SyncDataServiceV1 {
     try {
       //cek data publish
       const checkPublish = await this.repository.findPostList({
-        post_status: PostStatus.FUTURE_POST,
-        post_date: dayjs().format('YYYY-MM-DD HH:mm:ss'),
+        // post_status: PostStatus.FUTURE_POST,
+        // post_date: dayjs().format('YYYY-MM-DD HH:mm:ss'),
+        post_status: PostStatus.PUBLISH,
+        page: 1,
+        limit: 100,
       });
 
       if (checkPublish.length > 0) {
@@ -86,19 +89,22 @@ export class SyncDataServiceV1 {
             false,
           );
 
-          if (mapContent.thumbnail) {
-            article['guid'] = mapContent.thumbnail;
+          if (mapContent) {
+            if (mapContent.thumbnail) {
+              article['guid'] = mapContent.thumbnail;
+            }
+
+            const setArticlePublish = await this.mappingV1.mapDbToES(
+              article,
+              mapContent,
+            );
+
+            await this.elasticsearch.createOrUpdate(setArticlePublish);
+            // await this.repository.changeStatusPublishFuturePost(article.ID);
+            await this.repository.changeStatusDoneSyncElasticsearch(article.ID);
+
+            articlesSchedule.push(setArticlePublish);
           }
-
-          const setArticlePublish = await this.mappingV1.mapDbToES(
-            article,
-            mapContent,
-          );
-
-          await this.elasticsearch.createOrUpdate(setArticlePublish);
-          await this.repository.changeStatusPublishFuturePost(article.ID);
-
-          articlesSchedule.push(setArticlePublish);
         }
 
         console.log('article scheduled ', articlesSchedule);
@@ -115,7 +121,7 @@ export class SyncDataServiceV1 {
     const postId =
       body.post.post_parent > 0 ? body.post.post_parent : body.post_id;
 
-    if (body.post.post_status === 'draft') {
+    if (body.post.post_status != 'publish') {
       await this.elasticsearch.deleteArticleOne(postId);
     } else {
       await this.syncArticleBySlugOrId(postId);
@@ -134,39 +140,46 @@ export class SyncDataServiceV1 {
   ): Promise<IArticleEditorialES[]> {
     try {
       //cek data publish
+      props.post_status = PostStatus.PUBLISH;
       const findArticle = await this.repository.findPostList(props);
 
       if (findArticle.length > 0) {
-        let articlesSchedule: IArticleEditorialES[] = [];
+        let articles: IArticleEditorialES[] = [];
 
         for (const article of findArticle) {
+          console.log('article ID ' + article.ID + ' Has content ');
+
           const mapContent = await this.mapDataContent(
             article.ID,
             article.post_name,
             article.post_content,
             false,
           );
+          console.log('map content', mapContent.primary_category);
 
-          if (mapContent.thumbnail) {
-            article['guid'] = mapContent.thumbnail;
+          if (mapContent) {
+            if (mapContent.thumbnail) {
+              article['guid'] = mapContent.thumbnail;
+            }
+
+            const setArticlePublish = await this.mappingV1.mapDbToES(
+              article,
+              mapContent,
+            );
+
+            await this.elasticsearch.createOrUpdate(setArticlePublish);
+            await this.repository.changeStatusDoneSyncElasticsearch(article.ID);
+
+            articles.push(setArticlePublish);
           }
-
-          const setArticlePublish = await this.mappingV1.mapDbToES(
-            article,
-            mapContent,
-          );
-
-          await this.elasticsearch.createOrUpdate(setArticlePublish);
-          await this.repository.changeStatusPublishFuturePost(article.ID);
-
-          articlesSchedule.push(setArticlePublish);
         }
-        return articlesSchedule;
+
+        return articles;
       }
 
       return [];
     } catch (error) {
-      throw new Error(`Error syncing article bulk: ${error.message}`);
+      throw new Error(`Error syncing article bulk: ${error}`);
     }
   }
 
@@ -191,16 +204,19 @@ export class SyncDataServiceV1 {
         false,
       );
 
-      if (mapContent.thumbnail) {
-        article['guid'] = mapContent.thumbnail;
+      if (mapContent) {
+        if (mapContent?.thumbnail) {
+          article['guid'] = mapContent.thumbnail;
+        }
+
+        const mapData = await this.mappingV1.mapDbToES(article, mapContent);
+
+        await this.elasticsearch.createOrUpdate(mapData);
+
+        return mapData;
       }
-
-      const mapData = await this.mappingV1.mapDbToES(article, mapContent);
-
-      await this.elasticsearch.createOrUpdate(mapData);
-
-      return mapData;
     }
+    // await this.elasticsearch.resetArticle();
     return null;
   }
 
@@ -213,91 +229,95 @@ export class SyncDataServiceV1 {
     const primaryCategoryId =
       await this.repository.findPrimaryCategoryIdPost(post_id);
 
-    if (primaryCategoryId.length > 0 && primaryCategoryId[0]?.meta_value) {
-      const [primaryCategory, categories, tags, thumbnail] = await Promise.all([
-        this.taxonomyService.getTaxonomy(
-          Number(primaryCategoryId[0]?.meta_value),
-        ),
-        this.taxonomyService.getCategoriesByPostID(post_id),
-        this.taxonomyService.getTagsByPostID(post_id),
-        this.repository.findThumbnailPost(post_id),
-      ]);
+    // if (primaryCategoryId.length > 0 && primaryCategoryId[0]?.meta_value) {
+    const [primaryCategory, categories, tags, thumbnail] = await Promise.all([
+      this.taxonomyService.getTaxonomy(
+        primaryCategoryId.length > 0
+          ? Number(primaryCategoryId[0].meta_value)
+          : 0,
+      ),
+      this.taxonomyService.getCategoriesByPostID(post_id),
+      this.taxonomyService.getTagsByPostID(post_id),
+      this.repository.findThumbnailPost(post_id),
+    ]);
 
-      let pages = 1;
-      let currentPage = 1;
+    let pages = 1;
+    let currentPage = 1;
 
-      const renderedContent = [];
-      const audio = [];
-      const quiz = [];
+    const renderedContent = [];
+    const audio = [];
+    const quiz = [];
 
-      if (!is_popular) {
-        const renderWp = await this.articleHttpService.renderArticleWordpress(
-          post_name,
-          1,
+    if (!is_popular) {
+      const renderWp = await this.articleHttpService.renderArticleWordpress(
+        post_name,
+        1,
+      );
+
+      const parseData = parseHtml(renderWp);
+
+      //setup rendered content
+      if (parseData.querySelector('div#quiz-script')) {
+        //parse data to string from WP
+        renderedContent.push(
+          parseData.querySelector('div#quiz-script').toString(),
+        );
+      } else {
+        renderedContent.push(post_content);
+      }
+
+      //setup pages content
+      if (parseData.querySelector('.pages')) {
+        pages = parseInt(
+          parseData.querySelector('.pages')?.childNodes[0]?.rawText,
         );
 
-        const parseData = parseHtml(renderWp);
+        if (pages > 1) {
+          for (let index = 2; index <= pages; index++) {
+            const renderWpPages =
+              await this.articleHttpService.renderArticleWordpress(
+                post_name,
+                index,
+              );
+            const parseDataPages = parseHtml(renderWpPages);
 
-        //setup rendered content
-        if (parseData.querySelector('div#quiz-script')) {
-          //parse data to string from WP
-          renderedContent.push(
-            parseData.querySelector('div#quiz-script').toString(),
-          );
-        } else {
-          renderedContent.push(post_content);
-        }
-
-        //setup pages content
-        if (parseData.querySelector('.pages')) {
-          pages = parseInt(
-            parseData.querySelector('.pages').childNodes[0].rawText,
-          );
-
-          if (pages > 1) {
-            for (let index = 2; index <= pages; index++) {
-              const renderWpPages =
-                await this.articleHttpService.renderArticleWordpress(
-                  post_name,
-                  index,
-                );
-              const parseDataPages = parseHtml(renderWpPages);
-
-              if (parseDataPages.querySelector('div#quiz-script')) {
-                renderedContent.push(
-                  parseDataPages.querySelector('div#quiz-script').toString(),
-                );
-              }
+            if (parseDataPages.querySelector('div#quiz-script')) {
+              renderedContent.push(
+                parseDataPages.querySelector('div#quiz-script').toString(),
+              );
             }
           }
         }
+      }
 
-        //setup current page content
+      //setup current page content
+      if (parseData.querySelector('.current_page')) {
         currentPage = parseInt(
-          parseData.querySelector('.current_page').childNodes[0].rawText,
+          parseData.querySelector('.current_page')?.childNodes[0]?.rawText,
+        );
+      }
+
+      if (post_content.match(/\[KNR_Player id=(.+?)\]/gi)) {
+        const audioIds = extractAudioValues(
+          post_content.match(/\[KNR_Player id=(.+?)\]/gi).toString(),
         );
 
-        if (post_content.match(/\[KNR_Player id=(.+?)\]/gi)) {
-          const audioIds = extractAudioValues(
-            post_content.match(/\[KNR_Player id=(.+?)\]/gi).toString(),
-          );
-
-          audio.push(await this.repository.findAudioPost(audioIds));
-        }
-
-        if (post_content.match(/\[viralQuiz id=(.+?)\]/gi)) {
-          // const quizIds = extractAudioValues(
-          //   post_content.match(/\[viralQuiz id=(.+?)\]/gi).toString(),
-          // );
-          // quiz.push(await findQuiz(quizIds.map((x) => (isNaN(+x) ? +x : 0))))
-        }
+        audio.push(await this.repository.findAudioPost(audioIds));
       }
+
+      if (post_content.match(/\[viralQuiz id=(.+?)\]/gi)) {
+        // const quizIds = extractAudioValues(
+        //   post_content.match(/\[viralQuiz id=(.+?)\]/gi).toString(),
+        // );
+        // quiz.push(await findQuiz(quizIds.map((x) => (isNaN(+x) ? +x : 0))))
+      }
+      // }
 
       return {
         primary_category: primaryCategory,
         categories: categories.data,
         tags: tags.data,
-        thumbnail: thumbnail.guid,
+        thumbnail: thumbnail?.guid ?? '',
         rendered_content: renderedContent,
         pages,
         current_page: currentPage,

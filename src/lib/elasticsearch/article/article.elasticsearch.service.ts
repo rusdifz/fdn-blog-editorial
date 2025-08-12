@@ -66,6 +66,16 @@ export class ArticleElasticSearchService extends BaseElasticSearchRepository {
     return await this.deleteByQuery(this.indexEditorialPopular, body, 'doc');
   }
 
+  async resetArticle() {
+    const body: ESBody = {
+      query: {
+        match_all: {},
+      },
+    };
+
+    return await this.deleteByQuery(this.indexEditorial, body, 'data');
+  }
+
   async findOneForPopular(slug: string): Promise<IArticleEditorialES> {
     //exclude tag sponsored post
     const queryES = await this.elasticsearchRepository.queryOneForPopular(slug);
