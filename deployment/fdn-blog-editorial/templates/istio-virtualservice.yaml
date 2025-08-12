@@ -70,9 +70,17 @@ spec:
         host: {{ include "fdn-blog-editorial.fullname" . }}
   - match:
     - uri:
-        prefix: /app/v2/blog/sync-data/popular
+        prefix: /fdn-blog-editorial/blog/v1/sync/article
     rewrite:
-      uri: /blog/article/sync/popular
+      uri: /blog/v1/sync/article
+    route:
+    - destination:
+        host: {{ include "fdn-blog-editorial.fullname" . }}
+  - match:
+    - uri:
+        prefix: /fdn-blog-editorial/blog/v1/article
+    rewrite:
+      uri: /blog/v1/article
     route:
     - destination:
         host: {{ include "fdn-blog-editorial.fullname" . }}

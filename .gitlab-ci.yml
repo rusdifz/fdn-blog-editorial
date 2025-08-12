@@ -16,14 +16,14 @@ publish_docs:
     - development
   script:
     - git clone https://gitlab-ci-token:$BE_ACCESS_TOKEN@gitlab.com/fdnetworks/api/fdn-api-docs.git fdn-api-docs
-    - cp fdn-blog-girlsbeyond.json fdn-api-docs/src/swagger-docs
+    - cp fdn-blog-editorial.json fdn-api-docs/src/swagger-docs
     - cd fdn-api-docs
     - >
       if [ -n "$(git status --porcelain)" ]; then
         git config user.email "backend@femaledaily.com"
         git config user.name "fdbe"
-        git add src/swagger-docs/fdn-blog-girlsbeyond.json
-        git commit -m "feature(update docs fdn-blog-girlsbeyond)"
+        git add src/swagger-docs/fdn-blog-editorial.json
+        git commit -m "feature(update docs fdn-blog-editorial)"
         git push origin master
       else
         echo "No Changes"
@@ -142,7 +142,7 @@ deploy_prod:
     echo "Deploying to Dev..."
     echo "========================================================"
     echo "Deploying release..."
-    helm upgrade --install -f ./deployment/env/dev-env.yaml fdn-blog-editorial ./deployment/fdn-blog-editorial \
+    helm upgrade --install -f ./deployment/env/dev-env.yaml fdn-blog-editorial ${repo_name}/fdn-blog-editorial \
      --namespace dev \
      --set env_gw=dev \
      --set gw=femaledaily-net-gw\
@@ -157,7 +157,7 @@ deploy_prod:
     echo "Deploying to Staging..."
     echo "========================================================"
     echo "Deploying release..."
-    helm upgrade --install -f ./deployment/env/staging-env.yaml fdn-blog-editorial ./deployment/fdn-blog-editorial \
+    helm upgrade --install -f ./deployment/env/staging-env.yaml fdn-blog-editorial ${repo_name}/fdn-blog-editorial \
      --namespace canary \
      --set env_gw=prod \
      --set gw=femaledaily-com-gw\
@@ -172,7 +172,7 @@ deploy_prod:
     echo "Deploying to Production..."
     echo "========================================================"
     echo "Deploying release..."
-    helm upgrade --install -f ./deployment/env/prod-env.yaml fdn-blog-editorial ./deployment/fdn-blog-editorial \
+    helm upgrade --install -f ./deployment/env/prod-env.yaml fdn-blog-editorial ${repo_name}/fdn-blog-editorial \
      --namespace prod \
      --set env_gw=prod \
      --set gw=femaledaily-com-gw\
