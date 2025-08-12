@@ -10,7 +10,7 @@ spec:
   hosts:
   - {{ .Values.host }}
   gateways:
-  - {{ .Values.env_gw}}/fdn-blog-editorial-{{ .Values.comnet }}-gw
+  - {{ .Values.env_gw}}/femaledaily-{{ .Values.comnet }}-gw
   http:
   - match:
     - uri:
