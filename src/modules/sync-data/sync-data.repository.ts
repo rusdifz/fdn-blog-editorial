@@ -43,6 +43,7 @@ export class SyncDataRepository extends BaseRepository {
         post_excerpt: true,
         post_date_gmt: true,
         post_modified_gmt: true,
+        comment_count: true,
         author: {
           ID: true,
           user_email: true,
@@ -69,7 +70,9 @@ export class SyncDataRepository extends BaseRepository {
         },
       },
       relations: {
-        author: true,
+        author: {
+          userMeta: true,
+        },
         yoast: true,
       },
       where: {
@@ -130,20 +133,23 @@ export class SyncDataRepository extends BaseRepository {
         },
       },
       relations: {
-        author: true,
+        author: {
+          userMeta: true,
+        },
         yoast: true,
       },
       where: {
         post_parent: 0,
         post_type: 'post',
+        post_sync_elasticsearch: false,
       },
+      // order: {
+      //   post_modified: 'DESC',
+      // },
       order: {
-        post_modified: 'DESC',
+        ID: 'ASC',
       },
     };
-
-    // sort & order query
-    query = await this.sort(query, props);
 
     // pagination query
     query = await this.pagination(query, props);
@@ -173,15 +179,16 @@ export class SyncDataRepository extends BaseRepository {
       Object.assign(query.where, { post_date: Between(startDate, endDate) });
     }
 
-    const posts = await this.posts.find(query);
+    let posts = await this.posts.find(query);
 
     if (posts.length > 0) {
-      posts.forEach((post) => {
+      posts = posts.map((post) => {
         if (post?.author?.userMeta.length > 0) {
           post.author.userMeta = post.author.userMeta.filter(
             (dt) => dt.meta_key === 'description',
           );
         }
+        return post;
       });
     }
 
@@ -191,7 +198,7 @@ export class SyncDataRepository extends BaseRepository {
   async findThumbnailPost(post_id: number): Promise<IArticleDB> {
     const queryThumbnail = this.postMeta
       .createQueryBuilder('mt')
-      .select('p.guid')
+      .select('guid')
       .innerJoin(WpPosts, 'p', 'p.ID = mt.meta_value')
       .where('mt.post_id = :id', { id: post_id })
       .andWhere('mt.meta_key = :meta_key', { meta_key: '_thumbnail_id' });
@@ -224,6 +231,18 @@ export class SyncDataRepository extends BaseRepository {
       .update()
       .set({
         post_status: PostStatus.PUBLISH,
+      })
+      .where(' ID = :id ', { id: post_id });
+
+    return await queryUpdate.execute();
+  }
+
+  async changeStatusDoneSyncElasticsearch(post_id: number) {
+    const queryUpdate = this.posts
+      .createQueryBuilder()
+      .update()
+      .set({
+        post_sync_elasticsearch: true,
       })
       .where(' ID = :id ', { id: post_id });
 

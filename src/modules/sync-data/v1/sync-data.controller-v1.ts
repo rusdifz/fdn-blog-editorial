@@ -17,7 +17,10 @@ import { CommonHeaders } from 'src/common/decorators/header.decorator';
 
 import { SyncDataServiceV1 } from './sync-data.service-v1';
 import { QueryListSyncData, ReqBodyWebhookWordpress } from './dto/request.dto';
-import { swgSyncDataArticleBulkV1OK, swgSyncDataArticleV1OK } from './swaggers/endpoint.swagger';
+import {
+  swgSyncDataArticleBulkV1OK,
+  swgSyncDataArticleV1OK,
+} from './swaggers/endpoint.swagger';
 
 // @Controller('sync-data')
 @Controller({ path: 'sync/article', version: '1' })
@@ -52,7 +55,7 @@ export class SyncDataControllerV1 {
   @CommonHeaders()
   @UseGuards(HeaderGuard)
   @Get(':slug_or_id')
-  async syncDbToEsArticle(@Param(':slug_or_id') slugorid: SlugOrId) {
+  async syncDbToEsArticle(@Param('slug_or_id') slugorid: SlugOrId) {
     return await this.service.syncArticleBySlugOrId(slugorid);
   }
 

@@ -104,7 +104,9 @@ export class SyncDataMappingV1 {
       audio: mapContent.audio,
       quiz: mapContent.quiz,
       image: getImageUrl(postEntity.guid),
-      parent_category_slugs: [mapContent.primary_category.slug],
+      parent_category_slugs: mapContent.primary_category
+        ? [mapContent.primary_category.slug]
+        : [],
       category_slugs: mapContent.categories.map((dt) => {
         return dt.slug;
       }),
@@ -117,7 +119,7 @@ export class SyncDataMappingV1 {
         dayjs(postEntity.post_date).format('YYYY/MM/DD') +
         '/' +
         postEntity.post_name,
-      comment_count: postEntity.comment_count,
+      comment_count: Number(postEntity.comment_count),
       author: {
         id: Number(postEntity.author.ID),
         email: postEntity.author.user_email,
@@ -126,11 +128,11 @@ export class SyncDataMappingV1 {
         image: postEntity.author.user_email
           ? `https://secure.gravatar.com/avatar/${createHash('md5').update(postEntity.author.user_email).digest('hex')}?s=192&d=mm&r=g`
           : '',
-        bio: postEntity.author.userMeta[0]?.meta_value ?? '',
+        bio: postEntity.author?.userMeta[0]?.meta_value ?? '',
       },
       seo_meta: seoMeta,
-      pages: mapContent.pages,
-      current_page: mapContent.current_page,
+      pages: Number(mapContent.pages),
+      current_page: Number(mapContent.current_page),
       created_at: globalDate(postEntity.post_date),
       updated_at: globalDate(postEntity.post_modified),
       created_at_num: dayjs(postEntity.post_date).unix(),
