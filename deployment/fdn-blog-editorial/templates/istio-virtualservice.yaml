@@ -59,7 +59,7 @@ spec:
       uri: /blog/v1/author
     route:
     - destination:
-        host: {{ include "editorial-blog.fullname" . }}
+        host: {{ include "fdn-blog-editorial.fullname" . }}
   - match:
     - uri:
         prefix: /app/v1/blog
