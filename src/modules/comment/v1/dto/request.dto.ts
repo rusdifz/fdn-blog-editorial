@@ -1,3 +1,4 @@
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import {
   IsNotEmpty,
@@ -6,9 +7,18 @@ import {
   IsString,
   MaxLength,
 } from 'class-validator';
+
 import { PaginationDTO } from 'src/common/dto/pagination.dto';
 
 export class ReqGetQueryCommentArticleListDTO extends PaginationDTO {
+  @ApiPropertyOptional()
+  @IsOptional()
+  sort: string = 'comment_ID';
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  order: string = 'desc';
+
   @IsOptional()
   @IsNumber()
   @Transform(({ value }) => Number(value.trim()))
@@ -24,14 +34,6 @@ export class ReqBodyCreateCommentArticleDTO {
   @IsNotEmpty()
   @IsNumber()
   article_id: number;
-
-  @IsOptional()
-  @IsString()
-  name: string;
-
-  @IsOptional()
-  @IsString()
-  email: string;
 
   @IsNotEmpty()
   @IsString()

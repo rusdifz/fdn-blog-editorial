@@ -62,9 +62,17 @@ spec:
         host: {{ include "fdn-blog-editorial.fullname" . }}
   - match:
     - uri:
-        prefix: /app/v1/blog
+        prefix: /app/v1/blog/article
     rewrite:
-      uri: /blog/v1
+      uri: /blog/v1/article
+    route:
+    - destination:
+        host: {{ include "fdn-blog-editorial.fullname" . }}
+  - match:
+    - uri:
+        prefix: /app/v1/blog/comment
+    rewrite:
+      uri: /blog/v1/comment
     route:
     - destination:
         host: {{ include "fdn-blog-editorial.fullname" . }}
@@ -78,9 +86,9 @@ spec:
         host: {{ include "fdn-blog-editorial.fullname" . }}
   - match:
     - uri:
-        prefix: /fdn-blog-editorial/blog/v1/article
+        prefix: /fdn-blog-editorial/blog/v1/
     rewrite:
-      uri: /blog/v1/article
+      uri: /blog/v1/
     route:
     - destination:
         host: {{ include "fdn-blog-editorial.fullname" . }}

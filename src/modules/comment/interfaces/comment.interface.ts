@@ -11,5 +11,5 @@ export interface ICommentArticle {
     avatar: string;
     user_wp_id: number;
   };
-  created_at: string;
+  created_at: Date;
 }

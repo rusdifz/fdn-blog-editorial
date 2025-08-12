@@ -10,6 +10,8 @@ import { WpTermRelationships } from 'src/modules/taxonomy/entities/term-relation
 
 import { WpKnrPlayer, WpYoastIndexable } from 'src/common/entities';
 
+import { WpComments } from 'src/modules/comment/entities/comment.entity';
+
 export const dbConfig = (): DbConfigInterface => ({
   db: {
     type: 'mysql',
@@ -31,6 +33,7 @@ export const dbConfig = (): DbConfigInterface => ({
       WpTermTaxonomy,
       WpTermRelationships,
       WpKnrPlayer,
+      WpComments,
     ],
     charset: 'utf8mb4_unicode_ci',
   },

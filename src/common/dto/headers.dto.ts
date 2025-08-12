@@ -1,6 +1,7 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import { IsOptional, IsString } from 'class-validator';
+import { IJwtUser } from '../interfaces/jwt.interface';
 
 export class HeadersDTO {
   @ApiPropertyOptional()
@@ -20,11 +21,5 @@ export class HeadersDTO {
 
   @ApiPropertyOptional()
   @IsOptional()
-  user?: {
-    post: {
-      user_id: number;
-      username: string;
-      email: string;
-    };
-  };
+  user?: IJwtUser;
 }

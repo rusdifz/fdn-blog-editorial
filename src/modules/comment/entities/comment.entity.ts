@@ -21,10 +21,10 @@ export class WpComments {
     type: 'bigint',
     unsigned: true,
   })
-  commentId: string;
+  commentId: number;
 
   @Column({ name: 'comment_post_ID', type: 'bigint', unsigned: true })
-  commentPostId: string;
+  commentPostId: number;
 
   @Column({ name: 'comment_author', type: 'text' })
   commentAuthor: string;
@@ -76,6 +76,6 @@ export class WpComments {
   commentSubscribe: 'Y' | 'N';
 
   @ManyToOne(() => WpUsers)
-  @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
+  @JoinColumn({ name: 'user_id', referencedColumnName: 'ID' })
   user?: WpUsers;
 }
