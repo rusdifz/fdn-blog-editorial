@@ -14,9 +14,65 @@ spec:
   http:
   - match:
     - uri:
+        prefix: /app/v1/blog/review_article
+    rewrite:
+      uri: /blog/v1/article/review
+    route:
+    - destination:
+        host: {{ include "fdn-blog-editorial.fullname" . }}
+  - match:
+    - uri:
+        prefix: /web/v1/brands/similar_article
+    rewrite:
+      uri: /blog/v1/article/brands/similar_article
+    route:
+    - destination:
+        host: {{ include "fdn-blog-editorial.fullname" . }}
+  - match:
+    - uri:
+        prefix: /app/v1/blog/article/noauth
+    rewrite:
+      uri: /blog/v1/article
+    route:
+    - destination:
+        host: {{ include "fdn-blog-editorial.fullname" . }}
+  - match:
+    - uri:
+        prefix: /app/v1/editorial/options
+    rewrite:
+      uri: /blog/v1/taxonomy/options
+    route:
+    - destination:
+        host: {{ include "fdn-blog-editorial.fullname" . }}
+  - match:
+    - uri:
+        prefix: /app/v1/discover/video
+    rewrite:
+      uri: /blog/v1/video
+    route:
+    - destination:
+        host: {{ include "fdn-blog-editorial.fullname" . }}
+  - match:
+    - uri:
+        prefix: /app/v1/blog/author
+    rewrite:
+      uri: /blog/v1/author
+    route:
+    - destination:
+        host: {{ include "editorial-blog.fullname" . }}
+  - match:
+    - uri:
+        prefix: /app/v1/blog
+    rewrite:
+      uri: /blog/v1
+    route:
+    - destination:
+        host: {{ include "fdn-blog-editorial.fullname" . }}
+  - match:
+    - uri:
         prefix: /app/v2/blog/sync-data/popular
     rewrite:
-      uri: /blog/sync-data/popular
+      uri: /blog/article/sync/popular
     route:
     - destination:
         host: {{ include "fdn-blog-editorial.fullname" . }}
