@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { createHash } from 'crypto';
 
 import { dayjs, globalDate } from 'src/common/helpers/date';
-import { replaceImage } from 'Src/common/helpers/image';
+import { replaceImage } from 'src/common/helpers/image';
 import { getImageUrl } from 'src/common/const/image.const';
 
 import { ITaxonomy } from 'src/modules/taxonomy/interfaces/taxonomy.interface';
