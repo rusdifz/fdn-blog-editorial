@@ -44,7 +44,7 @@ metadata:
 spec:
   concurrencyPolicy: Forbid
   startingDeadlineSeconds: 100
-  schedule: "* * * * *"
+  schedule: "*/5 * * * *"
   jobTemplate:
     spec:
       ttlSecondsAfterFinished: 0
