@@ -1796,6 +1796,22 @@
         ]
       }
     },
+    "/blog/v1/sync/article/cron/sync-bulk-model-new": {
+      "get": {
+        "operationId": "SyncDataControllerV1_cronSyncBulkModelNew",
+        "summary": "Endpoint cronjob Sync Scheduled Article to Elasticsearch",
+        "description": "Endpoint cronjob Sync Scheduled Article to Elasticsearch",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Sync Data"
+        ]
+      }
+    },
     "/blog/v1/sync/article/cron/popular": {
       "get": {
         "operationId": "SyncDataControllerV1_cronPopularGA",

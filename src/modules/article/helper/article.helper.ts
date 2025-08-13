@@ -3,8 +3,8 @@ import { join } from 'path';
 
 export function setContent(os: string, content: string): string {
   const viewsPath = __dirname.replace(
-    '/dist/src/modules/article/helper',
-    '/views',
+    '/modules/article/helper',
+    '/public/views',
   );
 
   let html = readFileSync(`${viewsPath}/article_detail_header.html`, 'utf-8');
@@ -33,7 +33,8 @@ export const extractAudioValues = (str: string) => {
   const ids = [];
   for (let i = 0; i < str.length; i++) {
     const cleanUp = str[i].match(/\d+/gi);
-    if (cleanUp.length > 0) {
+
+    if (cleanUp && cleanUp.length > 0) {
       ids.push(cleanUp[0]);
     }
   }

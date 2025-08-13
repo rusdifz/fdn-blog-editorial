@@ -77,6 +77,7 @@ export class SyncDataMappingV1 {
               })
             : '',
         },
+
         twitter: {
           title: postEntity.yoast.twitter_title
             ? postEntity.yoast.twitter_title

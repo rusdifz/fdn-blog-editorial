@@ -237,7 +237,7 @@ export class SyncDataRepository extends BaseRepository {
     return await queryUpdate.execute();
   }
 
-  async changeStatusDoneSyncElasticsearch(post_id: number) {
+  async changeStatusDoneSyncElasticsearchToMapNew(post_id: number) {
     const queryUpdate = this.posts
       .createQueryBuilder()
       .update()
@@ -262,38 +262,34 @@ export class SyncDataRepository extends BaseRepository {
 
     const findData = await this.knrPlayer.find(query);
 
-    return findData.length > 0
-      ? findData.map((dt: any) => {
-          let detailAudio: any = {};
+    let resp = [];
 
-          for (const key in dt.data) {
-            if (key === 'audio') {
-              for (const childKey in dt.data[key]) {
-                detailAudio = dt.data[key][childKey];
-                detailAudio['id'] = childKey;
-              }
-            }
-          }
+    if (findData.length > 0) {
+      resp = findData.map((dt: any) => {
+        const parseData = JSON.parse(dt.data);
+        const detailAudio = parseData.audio['1'];
 
-          return {
-            playlist: dt.data.playlist,
-            skin: dt.data.skin,
-            author: detailAudio.author,
-            volume: detailAudio.volume,
-            id: dt.id,
-            src: detailAudio.src.includes('https')
-              ? detailAudio.src
-              : detailAudio.src.replace('http', 'https'),
-            autoplay: detailAudio.autoplay === 'false' ? false : true,
-            image:
-              detailAudio.image.includes('https:') ||
-              detailAudio.image.includes('http:')
-                ? detailAudio.image
-                : 'https:' + detailAudio.image,
-            title: detailAudio.title,
-            info: detailAudio.info,
-          };
-        })
-      : [];
+        return {
+          playlist: parseData.playlist,
+          skin: parseData.skin,
+          author: detailAudio.author,
+          volume: detailAudio.volume,
+          id: dt.id,
+          src: detailAudio.src.includes('https')
+            ? detailAudio.src
+            : detailAudio.src.replace('http', 'https'),
+          autoplay: detailAudio.autoplay === 'false' ? false : true,
+          image:
+            detailAudio.image.includes('https:') ||
+            detailAudio.image.includes('http:')
+              ? detailAudio.image
+              : 'https:' + detailAudio.image,
+          title: detailAudio.title,
+          info: detailAudio.info,
+        };
+      });
+    }
+
+    return resp;
   }
 }

@@ -181,6 +181,12 @@ export class ArticleServiceV1 {
       article.author['image'] = getProfileFd.data.picture.medium;
     }
 
+    if (article.seo_meta?.og?.image_meta) {
+      article['seo_meta']['og']['image_meta'] = JSON.parse(
+        article.seo_meta.og.image_meta,
+      );
+    }
+
     return article;
   }
 
@@ -422,9 +428,7 @@ export class ArticleServiceV1 {
     };
   }
 
-  async getArticleVideoBlog(
-    props: ReqGetArticleCategoryVideo,
-  ): Promise<{
+  async getArticleVideoBlog(props: ReqGetArticleCategoryVideo): Promise<{
     data: ResArticleListV1[] | ResArticleVideoBlog[];
     count: number;
   }> {

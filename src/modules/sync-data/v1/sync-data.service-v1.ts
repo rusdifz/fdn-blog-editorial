@@ -70,11 +70,8 @@ export class SyncDataServiceV1 {
     try {
       //cek data publish
       const checkPublish = await this.repository.findPostList({
-        // post_status: PostStatus.FUTURE_POST,
-        // post_date: dayjs().format('YYYY-MM-DD HH:mm:ss'),
-        post_status: PostStatus.PUBLISH,
-        page: 1,
-        limit: 100,
+        post_status: PostStatus.FUTURE_POST,
+        post_date: dayjs().format('YYYY-MM-DD HH:mm:ss'),
       });
 
       if (checkPublish.length > 0) {
@@ -100,14 +97,67 @@ export class SyncDataServiceV1 {
             );
 
             await this.elasticsearch.createOrUpdate(setArticlePublish);
-            // await this.repository.changeStatusPublishFuturePost(article.ID);
-            await this.repository.changeStatusDoneSyncElasticsearch(article.ID);
+            await this.repository.changeStatusPublishFuturePost(article.ID);
 
             articlesSchedule.push(setArticlePublish);
           }
         }
 
         console.log('article scheduled ', articlesSchedule);
+      } else {
+        console.log('future post empty');
+      }
+    } catch (error) {
+      console.log('error future post ', error);
+      //nanti buat bot tele info error sync
+    }
+  }
+
+  async cronSyncArticleMapNew(): Promise<void> {
+    console.log('run cronjob SyncArticleMapNew');
+
+    try {
+      //cek data publish
+      const checkPublish = await this.repository.findPostList({
+        post_status: PostStatus.PUBLISH,
+        page: 1,
+        limit: 50,
+      });
+
+      if (checkPublish.length > 0) {
+        console.log(
+          checkPublish.length + ' run cronjob SyncArticleMapNew exist',
+        );
+        let articlesSchedule: IArticleEditorialES[] = [];
+
+        for (const article of checkPublish) {
+          const mapContent = await this.mapDataContent(
+            article.ID,
+            article.post_name,
+            article.post_content,
+            false,
+          );
+
+          if (mapContent) {
+            if (mapContent.thumbnail) {
+              article['guid'] = mapContent.thumbnail;
+            }
+
+            const setArticlePublish = await this.mappingV1.mapDbToES(
+              article,
+              mapContent,
+            );
+
+            await this.elasticsearch.createOrUpdate(setArticlePublish);
+            await this.repository.changeStatusDoneSyncElasticsearchToMapNew(
+              article.ID,
+            );
+
+            articlesSchedule.push(setArticlePublish);
+          }
+        }
+
+        console.log('run cronjob SyncArticleMapNew', articlesSchedule.length);
       } else {
         console.log('future post empty');
       }
@@ -155,7 +205,6 @@ export class SyncDataServiceV1 {
             article.post_content,
             false,
           );
-          console.log('map content', mapContent.primary_category);
 
           if (mapContent) {
             if (mapContent.thumbnail) {
@@ -168,7 +217,6 @@ export class SyncDataServiceV1 {
             );
 
             await this.elasticsearch.createOrUpdate(setArticlePublish);
-            await this.repository.changeStatusDoneSyncElasticsearch(article.ID);
 
             articles.push(setArticlePublish);
           }
@@ -302,7 +350,9 @@ export class SyncDataServiceV1 {
           post_content.match(/\[KNR_Player id=(.+?)\]/gi).toString(),
         );
 
-        audio.push(await this.repository.findAudioPost(audioIds));
+        const getAudio = await this.repository.findAudioPost(audioIds);
+
+        audio.push(getAudio);
       }
 
       if (post_content.match(/\[viralQuiz id=(.+?)\]/gi)) {

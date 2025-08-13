@@ -48,7 +48,7 @@ spec:
     - uri:
         prefix: /app/v1/discover/video
     rewrite:
-      uri: /blog/v1/video
+      uri: /blog/v1/article/category/video
     route:
     - destination:
         host: {{ include "fdn-blog-editorial.fullname" . }}

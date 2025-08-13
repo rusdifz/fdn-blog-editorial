@@ -34,7 +34,16 @@ export class SyncDataControllerV1 {
   })
   @Get('cron/future-post')
   async cronPublishPostScheduled() {
-    return await this.service.syncScheduledArticle();
+    await this.service.syncScheduledArticle();
+  }
+
+  @ApiOperation({
+    summary: 'Endpoint cronjob Sync Scheduled Article to Elasticsearch',
+    description: 'Endpoint cronjob Sync Scheduled Article to Elasticsearch',
+  })
+  @Get('cron/sync-bulk-model-new')
+  async cronSyncBulkModelNew() {
+    return await this.service.cronSyncArticleMapNew();
   }
 
   @ApiOperation({
