@@ -79,51 +79,55 @@ export class ArticleServiceV1 {
         const audio = [];
         const quiz = [];
 
-        const renderWp = await this.articleHttpService.renderArticleWordpress(
-          article.post_name,
-          1,
-        );
-
-        const parseData = parseHtml(renderWp);
-
-        //setup rendered content
-        if (parseData.querySelector('div#quiz-script')) {
-          //parse data to string from WP
-          renderedContent.push(
-            parseData.querySelector('div#quiz-script').toString(),
-          );
-        } else {
-          renderedContent.push(article.post_content);
-        }
-
-        //setup pages content
-        if (parseData.querySelector('.pages')) {
-          pages = parseInt(
-            parseData.querySelector('.pages').childNodes[0].rawText,
+        try {
+          const renderWp = await this.articleHttpService.renderArticleWordpress(
+            article.post_name,
+            1,
           );
 
-          if (pages > 1) {
-            for (let index = 2; index <= pages; index++) {
-              const renderWpPages =
-                await this.articleHttpService.renderArticleWordpress(
-                  article.post_name,
-                  index,
-                );
-              const parseDataPages = parseHtml(renderWpPages);
+          const parseData = parseHtml(renderWp);
 
-              if (parseDataPages.querySelector('div#quiz-script')) {
-                renderedContent.push(
-                  parseDataPages.querySelector('div#quiz-script').toString(),
-                );
+          //setup rendered content
+          if (parseData.querySelector('div#quiz-script')) {
+            //parse data to string from WP
+            renderedContent.push(
+              parseData.querySelector('div#quiz-script').toString(),
+            );
+          } else {
+            renderedContent.push(article.post_content);
+          }
+
+          //setup pages content
+          if (parseData.querySelector('.pages')) {
+            pages = parseInt(
+              parseData.querySelector('.pages').childNodes[0].rawText,
+            );
+
+            if (pages > 1) {
+              for (let index = 2; index <= pages; index++) {
+                const renderWpPages =
+                  await this.articleHttpService.renderArticleWordpress(
+                    article.post_name,
+                    index,
+                  );
+                const parseDataPages = parseHtml(renderWpPages);
+
+                if (parseDataPages.querySelector('div#quiz-script')) {
+                  renderedContent.push(
+                    parseDataPages.querySelector('div#quiz-script').toString(),
+                  );
+                }
               }
             }
           }
-        }
 
-        //setup current page content
-        currentPage = parseInt(
-          parseData.querySelector('.current_page').childNodes[0].rawText,
-        );
+          //setup current page content
+          currentPage = parseInt(
+            parseData.querySelector('.current_page').childNodes[0].rawText,
+          );
+        } catch (error) {
+          renderedContent.push(article.post_content);
+        }
 
         if (article.post_content.match(/\[KNR_Player id=(.+?)\]/gi)) {
           const audioIds = extractAudioValues(
@@ -146,7 +150,7 @@ export class ArticleServiceV1 {
           primary_category: primaryCategory,
           categories: categories.data,
           tags: tags.data,
-          rendered_content: renderedContent,
+          rendered_content: renderedContent.toString(),
           pages,
           current_page: currentPage,
           audio,

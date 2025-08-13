@@ -13,7 +13,7 @@ export interface IArticleEditorialES {
   title: string;
   excerpt: string;
   content: string;
-  rendered_content: string[];
+  rendered_content: string;
   audio?: any[];
   quiz?: any[];
   image: string;
@@ -102,7 +102,7 @@ export interface MapDataContent {
   categories: ITaxonomy[];
   tags: ITaxonomy[];
   thumbnail?: string;
-  rendered_content: string[];
+  rendered_content: string;
   pages: number;
   current_page: number;
   audio: any[];

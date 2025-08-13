@@ -152,6 +152,47 @@ export class ArticleControllerV1 {
   }
 
   @ApiOperation({
+    summary: 'Endpoint Article Video Blog',
+    description: 'Endpoint get article video blog',
+  })
+  @ApiOkResponse(swgGetListArticleVideoBlogV1OK)
+  @Get('/category/video')
+  async getArticleCategoryVideo(@Query() query: ReqGetArticleCategoryVideo) {
+    return await this.serviceV1.getArticleVideoBlog(query);
+  }
+
+  @ApiOperation({
+    summary: 'Endpoint Article Video Blog with slug',
+    description: 'Endpoint get article video blog with slug',
+  })
+  @ApiOkResponse(swgGetListArticleVideoBlogV1OK)
+  @Get('/category/video/:slug')
+  async getArticleCategoryVideoSlug(
+    @Query() query: ReqGetArticleCategoryVideo,
+  ) {
+    return await this.serviceV1.getArticleVideoBlog(query);
+  }
+
+  @ApiOperation({
+    summary: 'Endpoint Article Category Video Blog by Tag',
+    description: 'Endpoint get article category video blog by tag',
+  })
+  @ApiOkResponse(swgGetListArticleV1OK)
+  @Get('/category/video/tag/:tag_slug')
+  async getArticleCategoryVideoByTag(
+    @Query() query: ReqGetArticleCategoryVideo,
+    @Param('tag_slug') tag_slug: string,
+  ) {
+    if (!tag_slug || tag_slug === undefined) {
+      throw new BadRequestException('Slug Tag Required');
+    }
+
+    query.tag_slug = tag_slug;
+
+    return await this.serviceV1.getArticleVideoBlog(query);
+  }
+
+  @ApiOperation({
     summary: 'Endpoint Article List Category',
     description: 'Get Article By Category Slug',
   })
@@ -250,46 +291,5 @@ export class ArticleControllerV1 {
   @Get('/brands/similar_article')
   async getArticleSlugTag(@Query() query: ReqGetArticleByTagBrandSlug) {
     return await this.serviceV1.getArticleByTagBrandSlug(query);
-  }
-
-  @ApiOperation({
-    summary: 'Endpoint Article Video Blog',
-    description: 'Endpoint get article video blog',
-  })
-  @ApiOkResponse(swgGetListArticleVideoBlogV1OK)
-  @Get('/category/video')
-  async getArticleCategoryVideo(@Query() query: ReqGetArticleCategoryVideo) {
-    return await this.serviceV1.getArticleVideoBlog(query);
-  }
-
-  @ApiOperation({
-    summary: 'Endpoint Article Video Blog with slug',
-    description: 'Endpoint get article video blog with slug',
-  })
-  @ApiOkResponse(swgGetListArticleVideoBlogV1OK)
-  @Get('/category/video/:slug')
-  async getArticleCategoryVideoSlug(
-    @Query() query: ReqGetArticleCategoryVideo,
-  ) {
-    return await this.serviceV1.getArticleVideoBlog(query);
-  }
-
-  @ApiOperation({
-    summary: 'Endpoint Article Category Video Blog by Tag',
-    description: 'Endpoint get article category video blog by tag',
-  })
-  @ApiOkResponse(swgGetListArticleV1OK)
-  @Get('/category/video/tag/:tag_slug')
-  async getArticleCategoryVideoByTag(
-    @Query() query: ReqGetArticleCategoryVideo,
-    @Param('tag_slug') tag_slug: string,
-  ) {
-    if (!tag_slug || tag_slug === undefined) {
-      throw new BadRequestException('Slug Tag Required');
-    }
-
-    query.tag_slug = tag_slug;
-
-    return await this.serviceV1.getArticleVideoBlog(query);
   }
 }

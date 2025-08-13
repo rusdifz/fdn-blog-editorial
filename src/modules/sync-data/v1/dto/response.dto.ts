@@ -21,7 +21,7 @@ export class ResSyncDataArticleV1 implements IArticleEditorialES {
   content: string;
 
   @ApiProperty({ type: [String] })
-  rendered_content: string[];
+  rendered_content: string;
 
   @ApiProperty({ type: [Object], required: false })
   audio?: any[];

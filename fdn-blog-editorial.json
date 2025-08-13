@@ -699,6 +699,308 @@
         ]
       }
     },
+    "/blog/v1/article/category/video": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleCategoryVideo",
+        "summary": "Endpoint Article Video Blog",
+        "description": "Endpoint get article video blog",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag_slug",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgListArticleVideoBlogV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/category/video/{slug}": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleCategoryVideoSlug",
+        "summary": "Endpoint Article Video Blog with slug",
+        "description": "Endpoint get article video blog with slug",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag_slug",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgListArticleVideoBlogV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
+    "/blog/v1/article/category/video/tag/{tag_slug}": {
+      "get": {
+        "operationId": "ArticleControllerV1_getArticleCategoryVideoByTag",
+        "summary": "Endpoint Article Category Video Blog by Tag",
+        "description": "Endpoint get article category video blog by tag",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "example": 1,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "example": 10,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag_slug",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag_slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwgListArticleV1"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Article"
+        ]
+      }
+    },
     "/blog/v1/article/category/{category_slug}": {
       "get": {
         "operationId": "ArticleControllerV1_getArticleListByCategorySlug",
@@ -1402,308 +1704,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SwgDetailArticleNotFound"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Article"
-        ]
-      }
-    },
-    "/blog/v1/article/category/video": {
-      "get": {
-        "operationId": "ArticleControllerV1_getArticleCategoryVideo",
-        "summary": "Endpoint Article Video Blog",
-        "description": "Endpoint get article video blog",
-        "parameters": [
-          {
-            "name": "key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "version",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "device",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "sort",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "order",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "page",
-            "required": false,
-            "in": "query",
-            "example": 1,
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "limit",
-            "required": false,
-            "in": "query",
-            "example": 10,
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "search",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "tag_slug",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SwgListArticleVideoBlogV1"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Article"
-        ]
-      }
-    },
-    "/blog/v1/article/category/video/{slug}": {
-      "get": {
-        "operationId": "ArticleControllerV1_getArticleCategoryVideoSlug",
-        "summary": "Endpoint Article Video Blog with slug",
-        "description": "Endpoint get article video blog with slug",
-        "parameters": [
-          {
-            "name": "key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "version",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "device",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "sort",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "order",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "page",
-            "required": false,
-            "in": "query",
-            "example": 1,
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "limit",
-            "required": false,
-            "in": "query",
-            "example": 10,
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "search",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "tag_slug",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SwgListArticleVideoBlogV1"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Article"
-        ]
-      }
-    },
-    "/blog/v1/article/category/video/tag/{tag_slug}": {
-      "get": {
-        "operationId": "ArticleControllerV1_getArticleCategoryVideoByTag",
-        "summary": "Endpoint Article Category Video Blog by Tag",
-        "description": "Endpoint get article category video blog by tag",
-        "parameters": [
-          {
-            "name": "key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "version",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "device",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "sort",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "order",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "page",
-            "required": false,
-            "in": "query",
-            "example": 1,
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "limit",
-            "required": false,
-            "in": "query",
-            "example": 10,
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "search",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "tag_slug",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "tag_slug",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SwgListArticleV1"
                 }
               }
             }
@@ -2984,6 +2984,194 @@
           "data"
         ]
       },
+      "ResArticleVideoBlog": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "thumbnail": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          },
+          "channel_id": {
+            "type": "string"
+          },
+          "parent_category": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "category": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tag_slug": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "point": {
+            "type": "number"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "created_at_timestamp": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "thumbnail",
+          "link",
+          "channel_id",
+          "parent_category",
+          "category",
+          "tags",
+          "tag_slug",
+          "point",
+          "created_at",
+          "created_at_timestamp"
+        ]
+      },
+      "SwgListArticleVideoBlogV1": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+            "example": [
+              {
+                "id": 309026,
+                "title": "Spill Belanjaan Skincare & Makeup di Surabaya x Beauty!",
+                "thumbnail": "https://img.youtube.com/vi/ji8mqcu9JxM/0.jpg",
+                "link": "https://www.youtube.com/embed/ji8mqcu9JxM",
+                "channel_id": "ji8mqcu9JxM",
+                "category": [
+                  {
+                    "slug": "video-blog",
+                    "name": "Video Blog"
+                  }
+                ],
+                "parent_category": [
+                  {
+                    "slug": "video_blog",
+                    "name": "Video Blog"
+                  }
+                ],
+                "tags": [
+                  {
+                    "slug": "skincare_lokal",
+                    "name": "Skincare Lokal"
+                  },
+                  {
+                    "slug": "makeup_lokal",
+                    "name": "Makeup Lokal"
+                  },
+                  {
+                    "slug": "shopping_haul",
+                    "name": "Shopping Haul"
+                  },
+                  {
+                    "slug": "surabaya_x-beauty-2025",
+                    "name": "Surabaya X Beauty 2025"
+                  }
+                ],
+                "point": 0,
+                "created_at": "2025-08-06T18:26:18.000Z",
+                "created_at_timestamp": 1754504778,
+                "tag_slug": "makeup-lokal"
+              },
+              {
+                "id": 306709,
+                "title": "Akhirnya Gajian! Ini 6 Makeup Lokal Baru yang Bisa Dijadiin Self Reward",
+                "thumbnail": "https://img.youtube.com/vi/0.jpg",
+                "link": "",
+                "channel_id": "",
+                "category": [
+                  {
+                    "slug": "makeup",
+                    "name": "Makeup"
+                  }
+                ],
+                "parent_category": [],
+                "tags": [
+                  {
+                    "slug": "makeup",
+                    "name": "Makeup"
+                  },
+                  {
+                    "slug": "rollover_reaction",
+                    "name": "Rollover Reaction"
+                  },
+                  {
+                    "slug": "rose_all-day",
+                    "name": "Rose All Day"
+                  },
+                  {
+                    "slug": "makeup_lokal",
+                    "name": "Makeup Lokal"
+                  },
+                  {
+                    "slug": "produk_lokal",
+                    "name": "Produk Lokal"
+                  },
+                  {
+                    "slug": "dear_me-beauty",
+                    "name": "Dear Me Beauty"
+                  },
+                  {
+                    "slug": "aeris",
+                    "name": "Aeris"
+                  },
+                  {
+                    "slug": "from_this-island",
+                    "name": "From This Island"
+                  },
+                  {
+                    "slug": "from_this-island-mangosteen-brightening-serum",
+                    "name": "From This Island Mangosteen Brightening Serum"
+                  }
+                ],
+                "point": 0,
+                "created_at": "2025-06-03T13:00:39.000Z",
+                "created_at_timestamp": 1748955639,
+                "tag_slug": "makeup-lokal"
+              }
+            ],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResArticleVideoBlog"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "required": [
+          "meta",
+          "data",
+          "pagination"
+        ]
+      },
       "ResArticleCategoriesV1": {
         "type": "object",
         "properties": {}
@@ -3220,10 +3408,7 @@
             "type": "string"
           },
           "rendered_content": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+            "type": "string"
           },
           "audio": {
             "type": "array",
@@ -3551,194 +3736,6 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ResArticleBrandsSimilar"
-            }
-          },
-          "pagination": {
-            "$ref": "#/components/schemas/Pagination"
-          }
-        },
-        "required": [
-          "meta",
-          "data",
-          "pagination"
-        ]
-      },
-      "ResArticleVideoBlog": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "number"
-          },
-          "title": {
-            "type": "string"
-          },
-          "thumbnail": {
-            "type": "string"
-          },
-          "link": {
-            "type": "string"
-          },
-          "channel_id": {
-            "type": "string"
-          },
-          "parent_category": {
-            "type": "array",
-            "items": {
-              "type": "object"
-            }
-          },
-          "category": {
-            "type": "array",
-            "items": {
-              "type": "object"
-            }
-          },
-          "tags": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "tag_slug": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "point": {
-            "type": "number"
-          },
-          "created_at": {
-            "type": "string"
-          },
-          "created_at_timestamp": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "id",
-          "title",
-          "thumbnail",
-          "link",
-          "channel_id",
-          "parent_category",
-          "category",
-          "tags",
-          "tag_slug",
-          "point",
-          "created_at",
-          "created_at_timestamp"
-        ]
-      },
-      "SwgListArticleVideoBlogV1": {
-        "type": "object",
-        "properties": {
-          "meta": {
-            "$ref": "#/components/schemas/Meta"
-          },
-          "data": {
-            "example": [
-              {
-                "id": 309026,
-                "title": "Spill Belanjaan Skincare & Makeup di Surabaya x Beauty!",
-                "thumbnail": "https://img.youtube.com/vi/ji8mqcu9JxM/0.jpg",
-                "link": "https://www.youtube.com/embed/ji8mqcu9JxM",
-                "channel_id": "ji8mqcu9JxM",
-                "category": [
-                  {
-                    "slug": "video-blog",
-                    "name": "Video Blog"
-                  }
-                ],
-                "parent_category": [
-                  {
-                    "slug": "video_blog",
-                    "name": "Video Blog"
-                  }
-                ],
-                "tags": [
-                  {
-                    "slug": "skincare_lokal",
-                    "name": "Skincare Lokal"
-                  },
-                  {
-                    "slug": "makeup_lokal",
-                    "name": "Makeup Lokal"
-                  },
-                  {
-                    "slug": "shopping_haul",
-                    "name": "Shopping Haul"
-                  },
-                  {
-                    "slug": "surabaya_x-beauty-2025",
-                    "name": "Surabaya X Beauty 2025"
-                  }
-                ],
-                "point": 0,
-                "created_at": "2025-08-06T18:26:18.000Z",
-                "created_at_timestamp": 1754504778,
-                "tag_slug": "makeup-lokal"
-              },
-              {
-                "id": 306709,
-                "title": "Akhirnya Gajian! Ini 6 Makeup Lokal Baru yang Bisa Dijadiin Self Reward",
-                "thumbnail": "https://img.youtube.com/vi/0.jpg",
-                "link": "",
-                "channel_id": "",
-                "category": [
-                  {
-                    "slug": "makeup",
-                    "name": "Makeup"
-                  }
-                ],
-                "parent_category": [],
-                "tags": [
-                  {
-                    "slug": "makeup",
-                    "name": "Makeup"
-                  },
-                  {
-                    "slug": "rollover_reaction",
-                    "name": "Rollover Reaction"
-                  },
-                  {
-                    "slug": "rose_all-day",
-                    "name": "Rose All Day"
-                  },
-                  {
-                    "slug": "makeup_lokal",
-                    "name": "Makeup Lokal"
-                  },
-                  {
-                    "slug": "produk_lokal",
-                    "name": "Produk Lokal"
-                  },
-                  {
-                    "slug": "dear_me-beauty",
-                    "name": "Dear Me Beauty"
-                  },
-                  {
-                    "slug": "aeris",
-                    "name": "Aeris"
-                  },
-                  {
-                    "slug": "from_this-island",
-                    "name": "From This Island"
-                  },
-                  {
-                    "slug": "from_this-island-mangosteen-brightening-serum",
-                    "name": "From This Island Mangosteen Brightening Serum"
-                  }
-                ],
-                "point": 0,
-                "created_at": "2025-06-03T13:00:39.000Z",
-                "created_at_timestamp": 1748955639,
-                "tag_slug": "makeup-lokal"
-              }
-            ],
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ResArticleVideoBlog"
             }
           },
           "pagination": {

@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ScheduleModule } from '@nestjs/schedule';
 
 import { ElasticSearchModule } from 'src/lib/elasticsearch/elasticsearch.module';
 import { GoogleAnalyticModule } from 'src/lib/google-analytic/google-analytic.module';
@@ -16,6 +17,7 @@ import { SyncDataMappingV1 } from './v1/mappings/sync-data.mapping';
 
 @Module({
   imports: [
+    ScheduleModule.forRoot(),
     TypeOrmModule.forFeature([WpPosts, WpPostMeta, WpKnrPlayer]),
     ElasticSearchModule,
     GoogleAnalyticModule,

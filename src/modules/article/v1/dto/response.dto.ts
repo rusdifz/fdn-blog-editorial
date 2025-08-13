@@ -22,7 +22,7 @@ export class ResArticleV1 implements IArticleEditorialES {
   content: string;
 
   @ApiProperty()
-  rendered_content: string[];
+  rendered_content: string;
 
   @ApiProperty()
   audio?: any[];

@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { Cron, CronExpression } from '@nestjs/schedule';
 
 import { PostStatus } from 'src/common/enums/posts.enum';
 import { dayjs } from 'src/common/helpers/date';
@@ -64,7 +65,7 @@ export class SyncDataServiceV1 {
     return articles;
   }
 
-  async syncScheduledArticle(): Promise<void> {
+  async syncScheduledArticle(): Promise<boolean> {
     console.log('run cronjob post scheduled');
 
     try {
@@ -107,13 +108,16 @@ export class SyncDataServiceV1 {
       } else {
         console.log('future post empty');
       }
+      return true;
     } catch (error) {
       console.log('error future post ', error);
       //nanti buat bot tele info error sync
+      return false;
     }
   }
 
-  async cronSyncArticleMapNew(): Promise<void> {
+  @Cron(CronExpression.EVERY_MINUTE)
+  async cronSyncArticleMapNew(): Promise<boolean> {
     console.log('run cronjob SyncArticleMapNew');
 
     try {
@@ -161,9 +165,12 @@ export class SyncDataServiceV1 {
       } else {
         console.log('future post empty');
       }
+
+      return true;
     } catch (error) {
       console.log('error future post ', error);
       //nanti buat bot tele info error sync
+      return false;
     }
   }
 
@@ -277,7 +284,6 @@ export class SyncDataServiceV1 {
     const primaryCategoryId =
       await this.repository.findPrimaryCategoryIdPost(post_id);
 
-    // if (primaryCategoryId.length > 0 && primaryCategoryId[0]?.meta_value) {
     const [primaryCategory, categories, tags, thumbnail] = await Promise.all([
       this.taxonomyService.getTaxonomy(
         primaryCategoryId.length > 0
@@ -297,52 +303,56 @@ export class SyncDataServiceV1 {
     const quiz = [];
 
     if (!is_popular) {
-      const renderWp = await this.articleHttpService.renderArticleWordpress(
-        post_name,
-        1,
-      );
-
-      const parseData = parseHtml(renderWp);
-
-      //setup rendered content
-      if (parseData.querySelector('div#quiz-script')) {
-        //parse data to string from WP
-        renderedContent.push(
-          parseData.querySelector('div#quiz-script').toString(),
-        );
-      } else {
-        renderedContent.push(post_content);
-      }
-
-      //setup pages content
-      if (parseData.querySelector('.pages')) {
-        pages = parseInt(
-          parseData.querySelector('.pages')?.childNodes[0]?.rawText,
+      try {
+        const renderWp = await this.articleHttpService.renderArticleWordpress(
+          post_name,
+          1,
         );
 
-        if (pages > 1) {
-          for (let index = 2; index <= pages; index++) {
-            const renderWpPages =
-              await this.articleHttpService.renderArticleWordpress(
-                post_name,
-                index,
-              );
-            const parseDataPages = parseHtml(renderWpPages);
+        const parseData = parseHtml(renderWp);
 
-            if (parseDataPages.querySelector('div#quiz-script')) {
-              renderedContent.push(
-                parseDataPages.querySelector('div#quiz-script').toString(),
-              );
+        //setup rendered content
+        if (parseData.querySelector('div#quiz-script')) {
+          //parse data to string from WP
+          renderedContent.push(
+            parseData.querySelector('div#quiz-script').toString(),
+          );
+        } else {
+          renderedContent.push(post_content);
+        }
+
+        //setup pages content
+        if (parseData.querySelector('.pages')) {
+          pages = parseInt(
+            parseData.querySelector('.pages')?.childNodes[0]?.rawText,
+          );
+
+          if (pages > 1) {
+            for (let index = 2; index <= pages; index++) {
+              const renderWpPages =
+                await this.articleHttpService.renderArticleWordpress(
+                  post_name,
+                  index,
+                );
+              const parseDataPages = parseHtml(renderWpPages);
+
+              if (parseDataPages.querySelector('div#quiz-script')) {
+                renderedContent.push(
+                  parseDataPages.querySelector('div#quiz-script').toString(),
+                );
+              }
             }
           }
         }
-      }
 
-      //setup current page content
-      if (parseData.querySelector('.current_page')) {
-        currentPage = parseInt(
-          parseData.querySelector('.current_page')?.childNodes[0]?.rawText,
-        );
+        //setup current page content
+        if (parseData.querySelector('.current_page')) {
+          currentPage = parseInt(
+            parseData.querySelector('.current_page')?.childNodes[0]?.rawText,
+          );
+        }
+      } catch (error) {
+        renderedContent.push(post_content);
       }
 
       if (post_content.match(/\[KNR_Player id=(.+?)\]/gi)) {
@@ -356,19 +366,18 @@ export class SyncDataServiceV1 {
       }
 
       if (post_content.match(/\[viralQuiz id=(.+?)\]/gi)) {
-        // const quizIds = extractAudioValues(
-        //   post_content.match(/\[viralQuiz id=(.+?)\]/gi).toString(),
-        // );
+        const quizIds = extractAudioValues(
+          post_content.match(/\[viralQuiz id=(.+?)\]/gi).toString(),
+        );
         // quiz.push(await findQuiz(quizIds.map((x) => (isNaN(+x) ? +x : 0))))
       }
-      // }
 
       return {
         primary_category: primaryCategory,
         categories: categories.data,
         tags: tags.data,
         thumbnail: thumbnail?.guid ?? '',
-        rendered_content: renderedContent,
+        rendered_content: renderedContent.toString(),
         pages,
         current_page: currentPage,
         audio,
